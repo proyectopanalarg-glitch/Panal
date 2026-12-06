@@ -1,0 +1,11 @@
+# Mudanza 22/11/2026: el test, la ruta y los temas pasan a la celda Eslabones.
+# 301 = redirección permanente; Netlify conserva los parámetros (?prueba=1).
+/test              /eslabones/test/         301
+/test/*            /eslabones/test/:splat   301
+/ruta              /eslabones/ruta/         301
+/ruta/*            /eslabones/ruta/:splat   301
+/temas/*           /eslabones/temas/:splat  301
+
+# 06/12/2026: el campus de habilidades se mudó a GitHub Pages (separa su tráfico del sitio).
+/campus/habilidades     https://proyectopanalarg-glitch.github.io/Campus-Panal/  301
+/campus/habilidades/*   https://proyectopanalarg-glitch.github.io/Campus-Panal/  301

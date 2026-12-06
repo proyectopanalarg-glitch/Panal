@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · Tu ruta</title>
+<meta name="description" content="Tres preguntas: el avatar de Panal arma una ruta para tu PyME a partir de tu hexágono. Tus respuestas no salen de tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --sunk:#eceee9; --ink:#1d1f1c; --muted:#5b6159; --line:#d9ddd5;
+  --honey:#b87503; --honey-soft:#f7ead2;
+  --s1:#c0392b; --s2:#d9772b; --s3:#c9a227; --s5:#2f8a6b;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Verdana",system-ui,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141613; --surface:#1c1f1b; --sunk:#232722; --ink:#e9ebe6; --muted:#a3aa9f; --line:#323830;
+  --honey:#f0b443; --honey-soft:#3a2d12; --s1:#e06b5e; --s2:#ef9a55; --s3:#e3c45a; --s5:#6cc7a3; color-scheme:dark;}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--honey)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:6px}
+.wrap{max-width:780px;margin:0 auto}
+.brandbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px))}
+.brandbar .in{max-width:780px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.logo svg{width:24px;height:24px}
+.serie{font-family:var(--font-data);font-size:.8rem;color:var(--honey);font-weight:500}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.screen{display:none;padding-top:36px;gap:22px}
+.screen.on{display:grid;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;
+  background:var(--ink);color:var(--surface);font-family:var(--font-display);font-weight:700;font-size:1rem}
+.btn.honey{background:var(--honey);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.area b{font-family:var(--font-display)} .area span{font-size:.86rem;color:var(--muted)}
+@media (max-width:560px){.areas{grid-template-columns:1fr 1fr}}
+/* progreso */
+.prog{display:flex;align-items:center;gap:14px}
+.prog svg{width:54px;height:54px;flex:0 0 auto}
+.bar{flex:1;height:8px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--honey);transition:width .4s}
+.areaname{font-family:var(--font-data);font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+/* pregunta */
+.q{font-family:var(--font-display);font-size:clamp(1.3rem,4.2vw,1.7rem);font-weight:700;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.opt:hover{border-color:var(--honey);transform:translateX(3px)}
+.opt .k{width:30px;height:34px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--sunk);
+  font-family:var(--font-display);font-weight:800;font-size:.95rem}
+.opt[aria-pressed="true"]{border-color:var(--honey);background:var(--honey-soft)}
+.opt[aria-pressed="true"] .k{background:var(--honey);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hint{font-family:var(--font-data);font-size:.72rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:999px;font-family:var(--font-display);font-weight:700;
+  transition:opacity .3s,transform .3s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* resultado */
+.perfil{display:grid;gap:10px;background:var(--honey-soft);border:1px solid var(--honey);border-radius:18px;padding:24px}
+.perfil .nom{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,7vw,2.8rem);line-height:1.05}
+.perfil .idx{font-family:var(--font-data);font-size:.9rem;color:var(--muted)}
+.hexwrap{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:20px;align-items:center}
+@media (max-width:640px){.hexwrap{grid-template-columns:1fr}}
+#radar{width:100%;height:auto}
+#radar .poly{transform-origin:170px 170px;transform:scale(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#radar.go .poly{transform:scale(1)}
+.legend{display:grid;gap:8px}
+.lg{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.lg b{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.foco{display:grid;gap:10px}
+.f{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--honey);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.f .n{font-family:var(--font-data);font-size:.78rem;color:var(--honey)}
+.f .t{font-weight:700}
+.next{background:var(--sunk);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.sec-h{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+footer{margin-top:40px;font-size:.78rem;color:var(--muted);display:grid;gap:4px}
+</style>
+<style>
+.chk{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.chk[aria-pressed="true"]{border-color:var(--honey);background:var(--honey-soft)}
+.chk .k{width:26px;height:26px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.chk[aria-pressed="true"] .k{background:var(--honey);border-color:var(--honey);color:#fff}
+.diag{font-family:var(--font-display);font-size:clamp(1.15rem,3.6vw,1.4rem);font-weight:700;line-height:1.3}
+.prod{display:grid;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tag{font-family:var(--font-data);font-size:.75rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;justify-self:start}
+.opt-tag{font-family:var(--font-data);font-size:.72rem;color:var(--muted)}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Panal">
+<meta property="og:title" content="Tu ruta · Panal">
+<meta property="og:description" content="Tres preguntas y el avatar de Panal arma una ruta para tu PyME a partir de tu hexágono.">
+<meta property="og:url" content="https://proyectopanal.netlify.app/ruta/">
+<meta property="og:image" content="https://proyectopanal.netlify.app/og/panal-hexagono.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EBDD">
+<style id="paleta-cera">
+:root,:root[data-theme="light"]{
+--bg:#F3EBDD!important;--surface:#FBF6EC!important;--sunk:#EBE1D0!important;--ink:#2B1D14!important;--muted:#6B5A4A!important;--line:#DDD0BC!important;
+--honey:#B87503!important;--honey-soft:#F6E5C3!important;--polen:#E3B23C;
+--s1:#A8322A!important;--s2:#C2702C!important;--s3:#A88A1E!important;--s5:#5E8A5A!important;
+--mon:#3F7A80!important;--het:#A65A3C!important;--est:#3D6B45!important;
+--c1:#3F7A80!important;--c2:#A65A3C!important;--c3:#3D6B45!important;--c4:#7D6A92!important;--c5:#B87503!important;--gap:#B9AE9C!important;
+--celda-hector:#9A5B0A;--celda-matias:#3D6B45;--celda-rosalba:#A65A3C;--celda-girh:#3F7A80;
+color-scheme:light!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--bg:#1C1611!important;--surface:#251D16!important;--sunk:#2E241B!important;--ink:#F3EBDD!important;--muted:#B5A58F!important;--line:#3D3127!important;
+--honey:#E0A23A!important;--honey-soft:#3A2A12!important;--polen:#E3B23C;
+--s1:#D9675C!important;--s2:#E0954F!important;--s3:#D9BE55!important;--s5:#8DB585!important;
+--mon:#7FB3B8!important;--het:#D08A6A!important;--est:#86B08C!important;
+--c1:#7FB3B8!important;--c2:#D08A6A!important;--c3:#86B08C!important;--c4:#B3A0C9!important;--c5:#E0A23A!important;--gap:#6B5E50!important;
+color-scheme:dark!important}}
+</style>
+<style id="devolucion-css">
+.devol{display:none;gap:14px;background:var(--surface);border:2px solid var(--honey);border-radius:16px;padding:20px 22px;margin-top:8px}
+.devol.on{display:grid}
+.devol h3{font-family:var(--font-display);font-size:1.3rem;margin:0}
+.devol fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.devol legend{font-weight:700;margin-bottom:4px}
+.devol .opts-d{display:flex;flex-wrap:wrap;gap:8px}
+.devol .opts-d label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg);cursor:pointer;font-size:.95rem}
+.devol textarea,.devol select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.devol textarea{min-height:80px;resize:vertical}
+.devol .aviso{font-size:.85rem;color:var(--muted)}
+.devol .hp{position:absolute;left:-9999px}
+.devol .ok{font-weight:700;color:var(--honey)}
+.devol .req{font-weight:400;font-size:.8rem;color:var(--muted)}
+.devol-gracias{display:grid;gap:4px;background:var(--honey-soft);border:1px solid var(--honey);border-radius:16px;padding:18px 20px;margin-top:8px}
+.devol-gracias[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="in">
+  <a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z" fill="var(--honey)"/><path d="M7.4 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M16.6 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>Panal</a>
+  <span class="serie">Tu ruta</span>
+</div></div>
+
+<main class="wrap">
+
+<section class="screen" id="s-none">
+  <span class="serie">Tu ruta</span>
+  <h1>Primero, tu hexágono</h1>
+  <p class="muted" style="font-size:1.1rem;max-width:60ch">La ruta se arma a partir del resultado del test. Hacelo en 5 minutos y volvé: tus respuestas no salen de tu navegador.</p>
+  <div class="row"><a class="btn honey" href="/eslabones/test/">Hacer el test →</a></div>
+</section>
+
+<section class="screen" id="s-intro">
+  <span class="serie">Tu ruta</span>
+  <h1>Armemos tu ruta</h1>
+  <div class="perfil"><span class="serie">Tu hexágono</span><span class="nom" id="hp"></span><span class="idx" id="hi"></span></div>
+  <p class="muted" style="font-size:1.1rem;max-width:62ch">El hexágono dice cómo está tu empresa. Estas tres preguntas dicen cómo sos vos al frente de ella. Con las dos cosas, la ruta deja de ser genérica.</p>
+  <p class="small muted">20 segundos · 3 preguntas · Nada sale de tu navegador.</p>
+  <div class="row"><button class="btn honey" id="go">Empezar →</button><a class="btn ghost" href="/eslabones/test/">Volver al test</a></div>
+</section>
+
+<section class="screen" id="s-q" aria-live="polite">
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="hint" id="cnt"></span></div>
+  <span class="areaname" id="qlabel"></span>
+  <div class="card" style="display:grid;gap:18px">
+    <p class="q" id="qtext"></p>
+    <span class="opt-tag" id="qhint" hidden></span>
+    <div class="opts" role="group" aria-label="Opciones" id="opts"></div>
+  </div>
+  <div class="nav"><button class="btn ghost" id="back">← Anterior</button><button class="btn honey" id="next" hidden>Seguir →</button></div>
+</section>
+
+<section class="screen" id="s-r">
+  <div class="perfil">
+    <span class="serie">Tu perfil</span>
+    <span class="nom" id="rnom"></span>
+    <p class="diag" id="rdiag"></p>
+  </div>
+  <p id="rtono" style="font-size:1.08rem"></p>
+  <section style="display:grid;gap:14px">
+    <div class="sec-h"><span class="serie">Por dónde empezar</span><h2>Tus dos áreas a trabajar</h2></div>
+    <div class="foco" id="rfoco"></div>
+  </section>
+  <section style="display:grid;gap:14px">
+    <div class="sec-h"><span class="serie">El primer escenario</span><h2>Lo que te conviene probar primero</h2></div>
+    <div class="f"><span class="t" id="resc_t"></span><span id="resc"></span></div>
+  </section>
+  <section style="display:grid;gap:14px">
+    <div class="sec-h"><span class="serie">Tu próximo paso</span><h2 id="rprod_t"></h2></div>
+    <div class="prod"><span class="tag">Próximamente</span><p id="rprod"></p></div>
+  </section>
+  <div class="next">
+    <h3>Compartí o guardá tu ruta</h3>
+    <p class="muted">Muy pronto vas a poder recibirla por mail, con el primer paso para empezar. Por ahora podés copiarla.</p>
+    <div class="row">
+      <a class="btn honey" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <button class="btn ghost" id="copy">Copiar mi ruta</button>
+      <button class="btn ghost" id="again">Responder de nuevo</button>
+    </div>
+    <span class="hint" id="copied" hidden>Ruta copiada.</span>
+  </div>
+  <form class='devol' id='devol' method='POST' name='devolucion'>
+    <input type="hidden" name="form-name" value="devolucion">
+    <input type="hidden" name="origen" value="ruta">
+    <input type="hidden" name="perfil"><input type="hidden" name="indice"><input type="hidden" name="puntajes"><input type="hidden" name="ruta"><input type="hidden" name="situaciones">
+    <p class="hp"><label>No completar: <input name="campo-trampa"></label></p>
+    <span class="serie">Prueba con conocidos</span>
+    <h3>¿Nos das tu devolución?</h3>
+    <p class="aviso">Son 2 minutos y es anónimo. Junto con tus respuestas se envía tu resultado (perfil y puntajes), sin ningún dato tuyo. No escribas nombres, CUIT ni datos de tu empresa.</p>
+    <fieldset><legend>¿El perfil que te salió te representa?</legend><div class="opts-d">
+      <label><input type="radio" name="representa" value="Sí"> Sí</label><label><input type="radio" name="representa" value="Más o menos"> Más o menos</label><label><input type="radio" name="representa" value="No"> No</label></div></fieldset>
+    <fieldset><legend>¿Qué tan claras fueron las preguntas? (1 = nada, 5 = muy claras)</legend><div class="opts-d">
+      <label><input type="radio" name="claridad" value="1"> 1</label><label><input type="radio" name="claridad" value="2"> 2</label><label><input type="radio" name="claridad" value="3"> 3</label><label><input type="radio" name="claridad" value="4"> 4</label><label><input type="radio" name="claridad" value="5"> 5</label></div></fieldset>
+    <fieldset><legend>Tu empresa (opcional)</legend>
+      <select name="sector"><option value="">Sector…</option><option>Primario</option><option>Secundario (industria)</option><option>Terciario (comercio y servicios)</option><option>No tengo empresa</option></select>
+      <select name="actividad"><option value="">Qué hace…</option><option>Produce y/o fabrica</option><option>Compra y/o revende</option><option>Presta servicios</option><option>Todas las anteriores</option></select>
+      <select name="empleados"><option value="">Cantidad de personas…</option><option>Solo yo</option><option>2 a 9</option><option>10 a 49</option><option>50 a 199</option><option>200 o más</option></select></fieldset>
+    <fieldset><legend>¿Qué te gustaría recibir después del test? (podés marcar varias)</legend><div class="opts-d">
+      <label><input type="checkbox" name="interes" value="Planilla de caja"> Una planilla de caja</label><label><input type="checkbox" name="interes" value="Plan 90 dias"> Un plan de 90 días</label><label><input type="checkbox" name="interes" value="Seguimiento mensual"> Seguimiento mensual</label><label><input type="checkbox" name="interes" value="Nada"> Nada por ahora</label></div></fieldset>
+    <fieldset><legend>¿Todas las preguntas aplican a tu empresa? <span class="req">(obligatoria)</span></legend><div class="opts-d">
+      <label><input type="radio" name="aplica" value="Sí" required> Sí</label><label><input type="radio" name="aplica" value="No"> No</label></div>
+      <div id="aplica-no" hidden><textarea name="no_aplica" maxlength="600" placeholder="¿Cuál no aplica y por qué?"></textarea></div></fieldset>
+    <fieldset><legend>Comentarios y/o sugerencias</legend><textarea name="comentario" maxlength="1200"></textarea></fieldset>
+    <div class="row"><button class="btn honey" type="submit">Enviar devolución</button></div>
+    <span class="ok" id="devol-ok" hidden>¡Gracias! Tu devolución llegó.</span>
+  </form>
+  <div class="devol-gracias" id="devol-gracias" hidden><b>¡Gracias por tu devolución!</b><span>Nos sirve muchísimo para mejorar el test.</span></div>
+  <footer>
+    <span>Tus respuestas se procesan solo en tu navegador: no se envían ni se guardan en ningún servidor.</span>
+    <span>Panal · Tu ruta. Herramienta orientativa: no reemplaza un análisis con los números de tu empresa.</span>
+  </footer>
+</section>
+</main>
+
+<script>
+const AREAS=[
+ {n:"Rumbo",rec:"Definí tres objetivos para el trimestre, cada uno con una meta medible y un responsable, y que la agenda de cada semana salga de ahí."},
+ {n:"Caja",rec:"Armá un flujo de fondos a 13 semanas y calculá el margen real de cada producto o servicio, incluyendo costos indirectos."},
+ {n:"Mercado",rec:"Medí cuánto de tu facturación depende de tus cinco clientes más grandes y definí en qué no competís por precio."},
+ {n:"Equipo",rec:"Escribí los tres procesos críticos de la empresa y abrí un espacio fijo, cada quince días, para proponer mejoras."},
+ {n:"Aprendizaje",rec:"Instalá una revisión mensual corta: qué salió mal, qué dicen los números y qué cambiamos."},
+ {n:"Contexto",rec:"Fijá reglas de precios y de financiamiento en términos reales, no nominales: costo de reposición para precios y tasa real para el crédito."}
+];
+const PQ=[
+ {id:"O",l:"Origen",q:"¿Cómo llegaste a estar al frente de la empresa?",o:["La fundé yo.","La heredé o la tomé de mi familia.","La compré o entré como inversor.","La fundamos entre varios."]},
+ {id:"I",l:"Información",q:"¿Cómo te enterás de cómo te fue el mes?",o:["Me lo cuenta el contador cuando cierra.","Miro el saldo del banco.","Tengo una planilla o un tablero que reviso.","Lo intuyo por cómo viene el movimiento."]},
+ {id:"D",l:"Desvelo",q:"¿Qué es lo que hoy más te quita el sueño?",o:["Llegar a fin de mes con la caja.","Que los costos se coman el margen.","Conseguir o retener a la gente que necesito.","El dólar y la inflación.","Depender de pocos clientes.","Que la competencia me corra con el precio."]}
+];
+const CORTO={"Velero sin timón":"Velero","Bombero":"Bombero","Navegante con brújula":"Navegante","Piloto de tormentas":"Piloto"};
+const ORIG=["fundador","heredero","inversor","entre varios"];
+const DESV=["la caja","el margen","la gente","el dólar","los clientes","la competencia"];
+const TONO=[
+ "Lo que te trajo hasta acá no es lo que te lleva al próximo escalón. Vamos a discutir algunos atajos.",
+ "La empresa funciona; la idea es que funcione también cuando no estés mirando. Ordenar sin romper lo que ya anda.",
+ "Pensalo como cartera: qué rinde, qué consume caja y qué está en riesgo. Vamos a eso.",
+ "Antes de discutir qué hacer, pónganse de acuerdo en qué número miran. Sin eso, cada uno tiene razón en su planilla."
+];
+// DIAG[información][desvelo]
+const DIAG=[
+ ["Te enterás de la caja cuando cierra el contador: para entonces el mes ya pasó y la plata ya se fue.","Te enterás del margen cuando cierra el contador: un mes tarde para corregir precios.","El balance te dice cuánto cuesta tu equipo, pero no cuánto te cuesta perder a alguien.","Con inflación, un número de hace un mes ya es otro número: el cierre llega tarde para remarcar.","El contador te muestra cuánto vendiste, no cuánto dependés de quién te compra.","Cuando el cierre confirma que bajó el margen, la guerra de precios ya empezó hace rato."],
+ ["Mirás el banco para saber cómo estás, pero el banco no te muestra lo que ya comprometiste.","El saldo puede crecer mientras el margen se achica: el banco no distingue plata que entra de plata que queda.","El banco te muestra los sueldos que salen, no lo que vale la gente que los cobra.","Un saldo en pesos que no se mueve es un saldo que pierde: el banco no te lo muestra en términos reales.","Un saldo sano puede depender de un solo depósito. El banco no te dice cuán frágil es.","Si bajás precios para no perder clientes, el banco te lo va a mostrar tarde y de a poco."],
+ ["Tenés planilla: el paso es mirarla hacia adelante, semana por semana, y no solo hacia atrás.","Tenés los números; falta abrirlos por producto para ver cuál paga la fiesta y cuál la consume.","Tu tablero mide plata. Sumale una pregunta de gente: quién sabe qué y quién lo reemplaza.","Tenés tablero: el paso siguiente es leerlo en términos reales, no nominales.","Tenés tablero, pero si un cliente pesa demasiado, el tablero te muestra el riesgo y no te lo resuelve.","Con tus números podés saber en qué no competís por precio. Usalos antes que la lista del competidor."],
+ ["Tu olfato te avisa que algo viene mal; los números te dicen cuándo y por cuánto.","Tu olfato te dice que el margen se achica. Ponerle números te dice dónde cortar.","Conocés a tu gente de memoria. El problema es que la empresa también la conoce solo de memoria.","Tenés buen olfato para el movimiento, pero el dólar no se huele: se calcula.","Sabés quién es tu mejor cliente. Lo que falta es medir cuánto te pega si se va.","La intuición te dice que bajes el precio. Los números te pueden mostrar que no hace falta."]
+];
+const ESC=[
+ ["Atraso de un cliente grande","Simulá que tu cliente más grande te paga treinta días más tarde y mirá en qué semana se te pone roja la caja."],
+ ["Inflación con lista fija","Mirá cuánto margen real perdés por cada mes que tu lista de precios queda quieta mientras los costos se mueven."],
+ ["Se va alguien clave","Calculá cuánto de lo que facturás depende de una sola persona y cuántas semanas te lleva reemplazarla."],
+ ["Suba del dólar de 15%","Calculá cuánto se te come del margen si tus costos dolarizados suben 15% y tus precios tardan un mes en acompañar."],
+ ["Se va tu mejor cliente","Simulá que tu cliente más grande deja de comprarte y mirá cuántas semanas aguanta la caja con los costos de hoy."],
+ ["Bajar 10% el precio","Calculá cuánto más tendrías que vender para compensar una baja de 10% en el precio, antes de decidir si te conviene."]
+];
+const PROD={"Velero sin timón":["Kit de rumbo","Una planilla de flujo de fondos a 13 semanas, un checklist de tres prioridades y siete mails cortos, uno por día, para ponerla en marcha con tus números."],
+ "Bombero":["Plan de 90 días","Cargás tus números una vez y recibís un diagnóstico con un plan para los próximos 90 días, ordenado por lo que más te urge."],
+ "Navegante con brújula":["Suscripción mensual","Un tablero que se actualiza con lo que cargás cada mes, un informe mensual y acceso al módulo de tu área más floja."],
+ "Piloto de tormentas":["Data Readiness","Una autoevaluación de tus datos y procesos, con una guía de qué conviene automatizar primero."]};
+const KEY="panal_hexagono_resultado_v1";
+const $=id=>document.getElementById(id);
+let H=null;try{H=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}
+let A={},cur=0;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function valid(){return H&&typeof H.idx==="number"&&Array.isArray(H.low)&&H.low.length===2&&PROD[H.perfil]}
+function render(){const q=PQ[cur];$("qlabel").textContent=q.l;$("qtext").textContent=q.q;$("cnt").textContent=(cur+1)+" / "+PQ.length;
+ $("pbar").style.width=(cur/PQ.length*100)+"%";$("back").disabled=cur===0;
+ $("qhint").hidden=!(q.multi||q.opt);$("qhint").textContent=q.multi?"Podés marcar varias.":"Pregunta opcional: podés saltearla.";
+ const o=$("opts");o.innerHTML="";
+ q.o.forEach((t,i)=>{const b=document.createElement("button");b.type="button";b.className=q.multi?"chk":"opt";
+  const sel=q.multi?(A.X||[]).includes(i):A[q.id]===i;b.setAttribute("aria-pressed",String(sel));
+  b.innerHTML=q.multi?`<span class="k">${sel?"✓":""}</span><span>${t}</span>`:`<span class="k">${i+1}</span><span>${t}</span>`;
+  b.addEventListener("click",()=>pick(i));o.appendChild(b)});
+ $("next").hidden=!(q.multi||q.opt);$("next").textContent=cur===PQ.length-1?"Ver mi ruta →":"Seguir →";
+ if(q.multi)$("next").disabled=!(A.X&&A.X.length)}
+function pick(i){const q=PQ[cur];
+ if(q.multi){let s=A.X||[];if(i===4)s=s.includes(4)?[]:[4];else{s=s.filter(x=>x!==4);s=s.includes(i)?s.filter(x=>x!==i):s.concat(i)}A.X=s;render();return}
+ A[q.id]=i;if(q.opt){render();return}render();setTimeout(()=>{if(cur<PQ.length-1){cur++;render()}else result()},220)}
+function advance(){if(cur<PQ.length-1){cur++;render()}else result()}
+function escenario(){return A.D}
+function result(){const nom=`${CORTO[H.perfil]} ${ORIG[A.O]} · ${DESV[A.D]}`;
+ $("rnom").textContent=nom;$("rdiag").textContent=DIAG[A.I][A.D];$("rtono").textContent=TONO[A.O];
+ $("rfoco").innerHTML=H.low.map((i,k)=>`<div class="f"><span class="n">Área ${k+1} a trabajar · ${H.sc[i]} de 100</span><span class="t">${AREAS[i].n}</span><span>${AREAS[i].rec}</span></div>`).join("");
+ const e=ESC[escenario()];$("resc_t").textContent=e[0];$("resc").textContent=e[1];
+ const p=PROD[H.perfil];$("rprod_t").textContent=p[0];$("rprod").textContent=p[1];
+ window._res=`Mi ruta en Panal: ${nom}\n${DIAG[A.I][A.D]}\nÁreas a trabajar: ${H.low.map(i=>AREAS[i].n).join(" y ")}\nPrimer escenario: ${e[0]}\nPróximo paso: ${p[0]}\n${location.origin}/eslabones/test/`;
+ $("wa").href="https://wa.me/?text="+encodeURIComponent(`Mi perfil en Panal: ${nom}. Armá el tuyo en 5 minutos: ${location.origin}/eslabones/test/`);
+ window.panalDevol&&panalDevol({situaciones:H.sit||"",perfil:H.perfil,indice:H.idx,puntajes:H.sc.map((v,i)=>AREAS[i].n+" "+v).join(" | "),ruta:nom+" / "+e[0]});
+ show("s-r")}
+$("go").addEventListener("click",()=>{A={};cur=0;show("s-q");render()});
+$("back").addEventListener("click",()=>{if(cur>0){cur--;render()}});
+$("next").addEventListener("click",advance);
+$("again").addEventListener("click",()=>{A={};cur=0;show("s-q");render()});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window._res||"");$("copied").textContent="Ruta copiada.";$("copied").hidden=false;setTimeout(()=>$("copied").hidden=true,2000)}catch(e){$("copied").textContent="No se pudo copiar en este navegador.";$("copied").hidden=false}});
+if(valid()){$("hp").textContent=H.perfil;$("hi").textContent="Índice general: "+H.idx+" de 100";show("s-intro")}else show("s-none");
+</script>
+<script>
+(function(){
+ const q=new URLSearchParams(location.search);
+ try{if(q.has("prueba"))sessionStorage.setItem("panal_prueba","1")}catch(e){}
+ let on=false;try{on=q.has("prueba")||sessionStorage.getItem("panal_prueba")==="1"}catch(e){on=q.has("prueba")}
+ const f=document.getElementById("devol");if(!f)return;
+ if(on){f.classList.add("on");document.querySelectorAll('a[href^="/eslabones/ruta/"],a[href="/eslabones/test/"]').forEach(a=>{if(!a.href.includes("prueba"))a.href+=(a.href.includes("?")?"&":"?")+"prueba=1"})}
+ window.panalDevol=function(d){for(const k in d){const el=f.elements[k];if(el)el.value=d[k]}};
+ f.querySelectorAll('input[name="aplica"]').forEach(r=>r.addEventListener("change",()=>{const no=f.elements.aplica.value==="No";document.getElementById("aplica-no").hidden=!no;f.elements.no_aplica.required=no}));
+ f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const fd=new FormData(f);
+  fd.set("interes",fd.getAll("interes").join(", "));
+  try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});
+   if(!r.ok)throw 0;f.reset();f.classList.remove("on");f.hidden=true;const g=document.getElementById("devol-gracias");g.hidden=false;g.scrollIntoView({behavior:"smooth",block:"center"})}
+  catch(err){alert("No se pudo enviar. Probá de nuevo en un rato.")}});
+})();
+</script>
+</body>
+</html>
+
