@@ -1,8 +1,10 @@
-# Campus Panal · Capacitación para pymes
+# Sitio de Panal
 
-Campus de microaprendizaje de Panal: 37 lecciones de 5 a 7 minutos en seis rutas
-(cultura y onboarding, comunicación, liderazgo, autogestión, análisis transaccional
-en la empresa familiar y profesionalización para dueños), más dos tests de autoconocimiento.
+Sitio completo de Panal publicado con GitHub Pages: inicio, Eslabones, La Mano Escondida y Campus
+(incluye el Campus de habilidades en `campus/habilidades/`).
 
-Sitio estático publicado con GitHub Pages. Se enlaza desde https://proyectopanal.netlify.app/campus/
-El avance de cada persona se guarda en su navegador. El seguimiento con notas está en Google Classroom.
+- Todas las rutas internas son relativas: el sitio funciona igual en `proyectopanalarg-glitch.github.io/Campus-Panal/`
+  y en un dominio propio, si más adelante se configura uno.
+- Las direcciones viejas (`/test/`, `/ruta/`, `/temas/...`) redirigen a `eslabones/`.
+- Las devoluciones del test y de la ruta se envían a una app web de Google Apps Script
+  (constante `DEVOL_URL` en `eslabones/test/index.html` y `eslabones/ruta/index.html`).

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · El hexágono de tu PyME</title>
+<meta name="description" content="12 situaciones reales, 5 minutos: descubrí tu perfil de gestión y el hexágono de tu PyME en seis áreas. Tus respuestas no salen de tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f5f2; --surface:#ffffff; --sunk:#eceee9; --ink:#1d1f1c; --muted:#5b6159; --line:#d9ddd5;
+  --honey:#b87503; --honey-soft:#f7ead2;
+  --s1:#c0392b; --s2:#d9772b; --s3:#c9a227; --s5:#2f8a6b;
+  --font-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible","Verdana",system-ui,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,"Consolas",monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#141613; --surface:#1c1f1b; --sunk:#232722; --ink:#e9ebe6; --muted:#a3aa9f; --line:#323830;
+  --honey:#f0b443; --honey-soft:#3a2d12; --s1:#e06b5e; --s2:#ef9a55; --s3:#e3c45a; --s5:#6cc7a3; color-scheme:dark;}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:64px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.35rem,4vw,1.8rem);font-weight:800}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0}
+a{color:var(--honey)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--honey);outline-offset:3px;border-radius:6px}
+.wrap{max-width:780px;margin:0 auto}
+.brandbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);
+  margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:8px max(16px,env(safe-area-inset-right,0px))}
+.brandbar .in{max-width:780px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.logo svg{width:24px;height:24px}
+.serie{font-family:var(--font-data);font-size:.8rem;color:var(--honey);font-weight:500}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+.screen{display:none;padding-top:36px;gap:22px}
+.screen.on{display:grid;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.btn{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;
+  background:var(--ink);color:var(--surface);font-family:var(--font-display);font-weight:700;font-size:1rem}
+.btn.honey{background:var(--honey);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.areas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.area{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:2px}
+.area b{font-family:var(--font-display)} .area span{font-size:.86rem;color:var(--muted)}
+@media (max-width:560px){.areas{grid-template-columns:1fr 1fr}}
+/* progreso */
+.prog{display:flex;align-items:center;gap:14px}
+.prog svg{width:54px;height:54px;flex:0 0 auto}
+.bar{flex:1;height:8px;background:var(--sunk);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--honey);transition:width .4s}
+.areaname{font-family:var(--font-data);font-size:.78rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+/* pregunta */
+.q{font-family:var(--font-display);font-size:clamp(1.3rem,4.2vw,1.7rem);font-weight:700;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.opt:hover{border-color:var(--honey);transform:translateX(3px)}
+.opt .k{width:30px;height:34px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--sunk);
+  font-family:var(--font-display);font-weight:800;font-size:.95rem}
+.opt[aria-pressed="true"]{border-color:var(--honey);background:var(--honey-soft)}
+.opt[aria-pressed="true"] .k{background:var(--honey);color:#fff}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hint{font-family:var(--font-data);font-size:.72rem;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--surface);padding:12px 18px;border-radius:999px;font-family:var(--font-display);font-weight:700;
+  transition:opacity .3s,transform .3s;z-index:20;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* resultado */
+.perfil{display:grid;gap:10px;background:var(--honey-soft);border:1px solid var(--honey);border-radius:18px;padding:24px}
+.perfil .nom{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,7vw,2.8rem);line-height:1.05}
+.perfil .idx{font-family:var(--font-data);font-size:.9rem;color:var(--muted)}
+.hexwrap{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:20px;align-items:center}
+@media (max-width:640px){.hexwrap{grid-template-columns:1fr}}
+#radar{width:100%;height:auto}
+#radar .poly{transform-origin:170px 170px;transform:scale(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#radar.go .poly{transform:scale(1)}
+.legend{display:grid;gap:8px}
+.lg{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.lg b{font-family:var(--font-data);font-variant-numeric:tabular-nums}
+.foco{display:grid;gap:10px}
+.f{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--honey);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.f .n{font-family:var(--font-data);font-size:.78rem;color:var(--honey)}
+.f .t{font-weight:700}
+.next{background:var(--sunk);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.sec-h{display:grid;gap:6px;border-top:2px solid var(--ink);padding-top:14px}
+footer{margin-top:40px;font-size:.78rem;color:var(--muted);display:grid;gap:4px}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Panal">
+<meta property="og:title" content="El hexágono de tu PyME">
+<meta property="og:description" content="12 situaciones reales, 5 minutos: descubrí tu perfil de gestión y cómo está tu empresa en seis áreas.">
+<meta property="og:url" content="https://proyectopanal.netlify.app/test/">
+<meta property="og:image" content="https://proyectopanal.netlify.app/og/panal-hexagono.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EBDD">
+<style id="paleta-cera">
+:root,:root[data-theme="light"]{
+--bg:#F3EBDD!important;--surface:#FBF6EC!important;--sunk:#EBE1D0!important;--ink:#2B1D14!important;--muted:#6B5A4A!important;--line:#DDD0BC!important;
+--honey:#B87503!important;--honey-soft:#F6E5C3!important;--polen:#E3B23C;
+--s1:#A8322A!important;--s2:#C2702C!important;--s3:#A88A1E!important;--s5:#5E8A5A!important;
+--mon:#3F7A80!important;--het:#A65A3C!important;--est:#3D6B45!important;
+--c1:#3F7A80!important;--c2:#A65A3C!important;--c3:#3D6B45!important;--c4:#7D6A92!important;--c5:#B87503!important;--gap:#B9AE9C!important;
+--celda-hector:#9A5B0A;--celda-matias:#3D6B45;--celda-rosalba:#A65A3C;--celda-girh:#3F7A80;
+color-scheme:light!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+--bg:#1C1611!important;--surface:#251D16!important;--sunk:#2E241B!important;--ink:#F3EBDD!important;--muted:#B5A58F!important;--line:#3D3127!important;
+--honey:#E0A23A!important;--honey-soft:#3A2A12!important;--polen:#E3B23C;
+--s1:#D9675C!important;--s2:#E0954F!important;--s3:#D9BE55!important;--s5:#8DB585!important;
+--mon:#7FB3B8!important;--het:#D08A6A!important;--est:#86B08C!important;
+--c1:#7FB3B8!important;--c2:#D08A6A!important;--c3:#86B08C!important;--c4:#B3A0C9!important;--c5:#E0A23A!important;--gap:#6B5E50!important;
+color-scheme:dark!important}}
+</style>
+<style id="devolucion-css">
+.devol{display:none;gap:14px;background:var(--surface);border:2px solid var(--honey);border-radius:16px;padding:20px 22px;margin-top:8px}
+.devol.on{display:grid}
+.devol h3{font-family:var(--font-display);font-size:1.3rem;margin:0}
+.devol fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.devol legend{font-weight:700;margin-bottom:4px}
+.devol .opts-d{display:flex;flex-wrap:wrap;gap:8px}
+.devol .opts-d label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--bg);cursor:pointer;font-size:.95rem}
+.devol textarea,.devol select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.devol textarea{min-height:80px;resize:vertical}
+.devol .aviso{font-size:.85rem;color:var(--muted)}
+.devol .hp{position:absolute;left:-9999px}
+.devol .ok{font-weight:700;color:var(--honey)}
+.devol .req{font-weight:400;font-size:.8rem;color:var(--muted)}
+.devol-gracias{display:grid;gap:4px;background:var(--honey-soft);border:1px solid var(--honey);border-radius:16px;padding:18px 20px;margin-top:8px}
+.devol-gracias[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="brandbar"><div class="in">
+  <a class="logo" href="../../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z" fill="var(--honey)"/><path d="M7.4 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M16.6 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>Panal</a>
+  <span class="serie">El hexágono de tu PyME</span>
+</div></div>
+
+<main class="wrap">
+<section class="screen on" id="s-intro" aria-labelledby="t-intro">
+  <span class="serie">Panal · Economía para PyMEs</span>
+  <h1 id="t-intro">El hexágono de tu PyME</h1>
+  <p class="muted" style="font-size:1.1rem;max-width:62ch">Doce situaciones que cualquier PyME argentina vive tarde o temprano. Elegí lo que de verdad hacés hoy, no lo que te gustaría hacer. Al final ves tu perfil y cómo queda el hexágono de tu empresa en seis áreas.</p>
+  <div class="areas">
+    <div class="area"><b>Rumbo</b><span>Hacia dónde va la empresa</span></div>
+    <div class="area"><b>Caja</b><span>Plata, márgenes y flujo</span></div>
+    <div class="area"><b>Mercado</b><span>Clientes y competencia</span></div>
+    <div class="area"><b>Equipo</b><span>Personas y procesos</span></div>
+    <div class="area"><b>Aprendizaje</b><span>Cómo corregís el rumbo</span></div>
+    <div class="area"><b>Contexto</b><span>Inflación, dólar y crédito</span></div>
+  </div>
+  <p class="small muted">5 minutos · 12 situaciones · Tus respuestas no salen de tu navegador.</p>
+  <div class="row"><button class="btn honey" id="go">Empezar →</button><button class="btn ghost" id="resume" hidden>Seguir donde quedé</button></div>
+</section>
+
+<section class="screen" id="s-q" aria-live="polite">
+  <div class="prog"><svg viewBox="0 0 54 54" aria-hidden="true" id="mini"></svg><div class="bar"><i id="pbar"></i></div><span class="hint" id="cnt"></span></div>
+  <span class="areaname" id="area"></span>
+  <div class="card" style="display:grid;gap:18px">
+    <p class="q" id="qtext"></p>
+    <div class="opts" role="group" aria-label="Opciones" id="opts"></div>
+  </div>
+  <div class="nav"><button class="btn ghost" id="back">← Anterior</button><span class="hint">Atajos: teclas 1 a 4 · ← volver</span></div>
+</section>
+
+<section class="screen" id="s-r">
+  <div class="perfil">
+    <span class="serie">Tu perfil</span>
+    <span class="nom" id="pnom"></span>
+    <p id="pdesc"></p>
+    <span class="idx" id="pidx"></span>
+  </div>
+  <section style="display:grid;gap:14px">
+    <div class="sec-h"><span class="serie">Tu hexágono</span><h2>Cómo está cada área</h2></div>
+    <div class="hexwrap">
+      <svg id="radar" viewBox="0 0 340 340" role="img" aria-label="Hexágono de gestión"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+  <section style="display:grid;gap:14px">
+    <div class="sec-h"><span class="serie">Por dónde empezar</span><h2>Tus dos áreas a trabajar</h2></div>
+    <div class="foco" id="foco"></div>
+  </section>
+  <div class="next">
+    <h3>Próximo paso</h3>
+    <p id="nexttxt"></p>
+    <div class="row">
+      <a class="btn honey" href="../../eslabones/ruta/" id="cta">Quiero trabajar mi hexágono →</a>
+      <a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+      <button class="btn ghost" id="copy">Copiar mi resultado</button>
+      <button class="btn ghost" id="again">Hacerlo de nuevo</button>
+    </div>
+    <span class="hint" id="copied" hidden>Resultado copiado.</span>
+  </div>
+  <form class='devol' id='devol' method='POST' name='devolucion'>
+    <input type="hidden" name="form-name" value="devolucion">
+    <input type="hidden" name="origen" value="test">
+    <input type="hidden" name="perfil"><input type="hidden" name="indice"><input type="hidden" name="puntajes"><input type="hidden" name="ruta"><input type="hidden" name="situaciones">
+    <p class="hp"><label>No completar: <input name="campo-trampa"></label></p>
+    <span class="serie">Prueba con conocidos</span>
+    <h3>¿Nos das tu devolución?</h3>
+    <p class="aviso">Son 2 minutos y es anónimo. Junto con tus respuestas se envía tu resultado (perfil y puntajes), sin ningún dato tuyo. No escribas nombres, CUIT ni datos de tu empresa.</p>
+    <fieldset><legend>¿El perfil que te salió te representa?</legend><div class="opts-d">
+      <label><input type="radio" name="representa" value="Sí"> Sí</label><label><input type="radio" name="representa" value="Más o menos"> Más o menos</label><label><input type="radio" name="representa" value="No"> No</label></div></fieldset>
+    <fieldset><legend>¿Qué tan claras fueron las preguntas? (1 = nada, 5 = muy claras)</legend><div class="opts-d">
+      <label><input type="radio" name="claridad" value="1"> 1</label><label><input type="radio" name="claridad" value="2"> 2</label><label><input type="radio" name="claridad" value="3"> 3</label><label><input type="radio" name="claridad" value="4"> 4</label><label><input type="radio" name="claridad" value="5"> 5</label></div></fieldset>
+    <fieldset><legend>Tu empresa (opcional)</legend>
+      <select name="sector"><option value="">Sector…</option><option>Primario</option><option>Secundario (industria)</option><option>Terciario (comercio y servicios)</option><option>No tengo empresa</option></select>
+      <select name="actividad"><option value="">Qué hace…</option><option>Produce y/o fabrica</option><option>Compra y/o revende</option><option>Presta servicios</option><option>Todas las anteriores</option></select>
+      <select name="empleados"><option value="">Cantidad de personas…</option><option>Solo yo</option><option>2 a 9</option><option>10 a 49</option><option>50 a 199</option><option>200 o más</option></select></fieldset>
+    <fieldset><legend>¿Qué te gustaría recibir después del test? (podés marcar varias)</legend><div class="opts-d">
+      <label><input type="checkbox" name="interes" value="Planilla de caja"> Una planilla de caja</label><label><input type="checkbox" name="interes" value="Plan 90 dias"> Un plan de 90 días</label><label><input type="checkbox" name="interes" value="Seguimiento mensual"> Seguimiento mensual</label><label><input type="checkbox" name="interes" value="Nada"> Nada por ahora</label></div></fieldset>
+    <fieldset><legend>¿Todas las preguntas aplican a tu empresa? <span class="req">(obligatoria)</span></legend><div class="opts-d">
+      <label><input type="radio" name="aplica" value="Sí" required> Sí</label><label><input type="radio" name="aplica" value="No"> No</label></div>
+      <div id="aplica-no" hidden><textarea name="no_aplica" maxlength="600" placeholder="¿Cuál no aplica y por qué?"></textarea></div></fieldset>
+    <fieldset><legend>Comentarios y/o sugerencias</legend><textarea name="comentario" maxlength="1200"></textarea></fieldset>
+    <div class="row"><button class="btn honey" type="submit">Enviar devolución</button></div>
+    <span class="ok" id="devol-ok" hidden>¡Gracias! Tu devolución llegó.</span>
+  </form>
+  <div class="devol-gracias" id="devol-gracias" hidden><b>¡Gracias por tu devolución!</b><span>Nos sirve muchísimo para mejorar el test.</span></div>
+  <footer>
+    <span>Tus respuestas se procesan solo en tu navegador: no se envían ni se guardan en ningún servidor. Tu resultado queda guardado en este navegador para armar tu ruta.</span>
+    <span>Panal · El hexágono de tu PyME. Herramienta orientativa: no reemplaza un análisis con los números de tu empresa.</span>
+  </footer>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const AREAS=[
+ {n:"Rumbo",rec:"Definí tres objetivos para el trimestre, cada uno con una meta medible y un responsable, y que la agenda de cada semana salga de ahí.",link:null},
+ {n:"Caja",rec:"Armá un flujo de fondos a 13 semanas y calculá el margen real de cada producto o servicio, incluyendo costos indirectos.",link:null},
+ {n:"Mercado",rec:"Medí cuánto de tu facturación depende de tus cinco clientes más grandes y definí en qué no competís por precio.",link:null},
+ {n:"Equipo",rec:"Escribí los tres procesos críticos de la empresa y abrí un espacio fijo, cada quince días, para proponer mejoras.",link:null},
+ {n:"Aprendizaje",rec:"Instalá una revisión mensual corta: qué salió mal, qué dicen los números y qué cambiamos.",link:null},
+ {n:"Contexto",rec:"Fijá reglas de precios y de financiamiento en términos reales, no nominales: costo de reposición para precios y tasa real para el crédito.",link:[["Inflación y emisión","/eslabones/temas/1-emision.html"],["Crédito PyME","/eslabones/temas/4-bancos.html"]]}
+];
+// Banco v5: [área, situación, [opciones de 0 a 3 puntos]]; ids por área: R1-R4, C1-C4, M1-M4, E1-E4, A1-A4, X1-X4
+const BANK=[
+ [0,"Es lunes a las 8. ¿Qué tenés en la cabeza para esta semana?",["Lo que vaya surgiendo: la semana se arma apagando incendios.","Una lista larga de pendientes, y todos parecen urgentes.","Tres prioridades claras, aunque a veces se me desarman.","Prioridades que salen de objetivos del trimestre que el equipo conoce."]],
+ [0,"Te vas quince días de vacaciones y sin celular. ¿Qué pasa en la empresa?",["Imposible: no me puedo ir.","Se frena casi todo hasta que vuelvo.","Funciona, pero me esperan varias decisiones trabadas.","Funciona: cada área sabe qué puede decidir sola."]],
+ [1,"Si te pregunto ahora cuánta plata vas a tener en la cuenta dentro de 60 días…",["Ni idea: depende de cómo cobremos.","Tengo una idea aproximada, de cabeza.","Tengo una planilla, pero no siempre está al día.","Tengo el flujo de fondos proyectado y lo actualizo cada semana."]],
+ [1,"¿Cuál es el producto o servicio que más plata te deja? No el que más vendés: el que más deja.",["Supongo que el que más vendemos.","Tengo una intuición, pero no la verifiqué con números.","Lo sé, aunque sin contar los costos indirectos.","Lo sé con el margen de cada línea, y lo reviso seguido."]],
+ [2,"Tu mejor cliente deja de comprarte mañana. ¿Cuánto de tu facturación se va con él?",["Más de la mitad.","Entre un 30% y la mitad.","Entre un 15% y un 30%.","Menos del 15%."]],
+ [2,"Aparece un competidor, o un producto importado, un 20% más barato que vos. ¿Qué hacés?",["Bajo el precio para no perder clientes.","Espero a ver qué pasa.","Hablo con mis clientes para entender qué valoran de mí.","Ya sé en qué no compito por precio y lo refuerzo."]],
+ [3,"Alguien del equipo propone cambiar cómo se hace algo. ¿Qué suele pasar?",["Casi nunca pasa.","Lo escucho, pero queda en la nada.","Lo probamos, si no cuesta mucho.","Hay un espacio fijo para proponer y probar mejoras."]],
+ [3,"Se va una persona clave del equipo. ¿Cuánto tarda la empresa en reponerse?",["Meses: se lleva todo en la cabeza.","Semanas, y con mucho esfuerzo.","Algunos días: hay cosas documentadas.","Poco: los procesos están escritos y hay alguien preparado."]],
+ [4,"Perdiste una venta importante. ¿Qué pasa después?",["Mala suerte: a lo próximo.","Me enojo y busco quién tuvo la culpa.","Lo charlamos con el equipo, sin mucho método.","Analizamos por qué se perdió y cambiamos algo concreto."]],
+ [4,"¿Cuándo fue la última vez que cambiaste una forma de trabajar porque los números lo indicaban?",["No me acuerdo.","Hace más de un año.","En los últimos meses.","Es habitual: miramos datos todos los meses y ajustamos."]],
+ [5,"El dólar oficial sube 15% en una semana. ¿Qué hacés con tus precios?",["Remarco todo un 15%, por las dudas.","No toco nada hasta ver qué hacen los demás.","Ajusto según lo que me aumentan los proveedores.","Tengo una regla: ajusto según el costo de reposición de cada producto."]],
+ [5,"Te ofrecen un crédito en pesos a tasa fija. ¿Cómo lo evaluás?",["Si me lo dan, lo tomo.","Me fijo si la cuota me entra hoy.","Comparo la tasa con la inflación que se espera.","Comparo la tasa real con lo que me va a rendir lo que financio, y armo escenarios."]],
+ [0,"Te ofrecen un negocio nuevo que no tiene nada que ver con lo que hacés. ¿Cómo decidís?",["Si deja plata, lo agarro.","Lo charlo con alguien de confianza y voy viendo.","Me fijo si me saca tiempo de lo principal.","Lo comparo con los objetivos del año: si no suma a ninguno, no va."]],
+ [0,"¿Dónde querés que esté la empresa dentro de tres años?",["No lo pensé: alcanza con llegar a fin de año.","Tengo una idea, pero no la escribí ni la compartí.","Lo tengo claro y lo hablé con el equipo, sin metas concretas.","Está escrito, con metas por año, y el equipo sabe qué le toca."]],
+ [1,"Un cliente grande te pide pasar de 30 a 90 días de pago. ¿Qué hacés?",["Acepto: no lo puedo perder.","Acepto, y después veo cómo lo financio.","Calculo cuánto me cuesta financiarlo y negocio algo a cambio.","Calculo el costo, lo traslado al precio o propongo un descuento por pronto pago, y miro cómo queda mi caja semana por semana."]],
+ [1,"¿Cuánta plata tenés inmovilizada en stock o en trabajos sin terminar?",["No sé.","Sé cuánto stock hay, pero no cuánto vale hoy.","Lo sé, a lo que lo pagué.","Lo sé a costo de reposición y tengo un tope de días de stock."]],
+ [2,"¿Por qué te eligen tus clientes en vez de a la competencia?",["Por el precio.","No sé bien; supongo que por la atención.","Tengo una idea por lo que me dicen algunos.","Se lo pregunto de forma sistemática y lo uso para decidir en qué invertir."]],
+ [2,"En el último año, ¿cuántos clientes importantes nuevos sumaste?",["Ninguno: vivimos de los de siempre.","Alguno, más por suerte que por búsqueda.","Varios, por recomendación.","Varios, y sé de qué canal vino cada uno y cuánto me costó."]],
+ [3,"Entra una persona nueva. ¿Cómo aprende el trabajo?",["Mirando, y preguntando cuando puede.","Alguien le explica cuando tiene tiempo.","Tiene a alguien asignado las primeras semanas.","Hay un plan de entrada, con los procesos escritos y una revisión al mes."]],
+ [3,"¿Tu equipo sabe cómo le va a la empresa?",["No: eso es cosa mía.","Se enteran cuando hay problemas.","A algunos les cuento, de vez en cuando.","Todos los meses compartimos los números que les tocan y qué hacemos con ellos."]],
+ [4,"Un cliente se queja. ¿Qué pasa con esa queja?",["Se resuelve como se puede y se olvida.","La resuelvo yo y me queda en la cabeza.","Se resuelve y se comenta con el equipo.","Se registra, se busca la causa y se cambia algo para que no se repita."]],
+ [4,"¿Cuándo fue la última vez que aprendiste algo nuevo para la empresa: un curso, un libro, una charla con otro empresario?",["No me acuerdo.","Hace más de un año.","En los últimos meses, pero todavía no lo apliqué.","Hace poco, y ya cambié algo a partir de eso."]],
+ [5,"Se viene una paritaria con un aumento fuerte. ¿Qué hacés?",["Me entero cuando llega y veo cómo lo pago.","La espero, y después ajusto precios.","La estimo y la incluyo en los costos del trimestre.","La tengo en el presupuesto con escenarios y defino antes cómo y cuándo la traslado a precios."]],
+ [5,"Tenés pesos que no vas a usar este mes. ¿Qué hacés con ellos?",["Quedan en la cuenta corriente.","Compro dólares por las dudas.","Los pongo en un plazo fijo o un fondo.","Los coloco según cuándo los voy a necesitar, comparando el rendimiento con la inflación esperada."]]
+];
+const PERFILES=[
+ {min:75,n:"Piloto de tormentas",d:"Sabés hacia dónde vas y tenés instrumentos para leer el clima. Cuando la economía se mueve, ajustás con método y no a ciegas."},
+ {min:50,n:"Navegante con brújula",d:"Tenés rumbo y varias herramientas funcionando, pero algunos instrumentos fallan. Si los ajustás, la próxima tormenta te encuentra mejor parado."},
+ {min:25,n:"Bombero",d:"La empresa funciona a pulmón: buena parte del día se va en apagar incendios. Hay energía, pero falta un tablero que te deje anticiparte."},
+ {min:0,n:"Velero sin timón",d:"Hoy el viento decide por vos. No es falta de esfuerzo: faltan rumbo y números para tomar decisiones con tiempo."}
+];
+const LET="RCMEAX";
+const BANKID=(()=>{const c=[0,0,0,0,0,0];return BANK.map(q=>LET[q[0]]+(++c[q[0]]))})();
+const SELKEY="panal_hexagono_sel_v5";
+function draw(){const sel=[];for(let a=0;a<6;a++){const ix=BANK.map((q,i)=>q[0]===a?i:-1).filter(i=>i>=0);for(let i=ix.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ix[i],ix[j]]=[ix[j],ix[i]]}sel.push(...ix.slice(0,2).sort((x,y)=>x-y))}try{localStorage.setItem(SELKEY,JSON.stringify(sel))}catch(e){}return sel}
+function getSel(){try{const s=JSON.parse(localStorage.getItem(SELKEY)||"null");if(Array.isArray(s)&&s.length===12&&s.every(i=>BANK[i]))return s}catch(e){}return draw()}
+let SEL=getSel(), Q=SEL.map(i=>BANK[i]);
+function situaciones(){return SEL.map(i=>BANKID[i]).join(" ")}
+const N=12, KEY="panal_hexagono_v5";
+let ans=new Array(N).fill(null), cur=0, busy=false, order=[];
+const $=id=>document.getElementById(id);
+function shuffleOrders(){order=Q.map(()=>{const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a})}
+function store(){try{localStorage.setItem(KEY,JSON.stringify({ans,cur,order,sel:SEL}))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.ans)&&s.ans.length===N&&Array.isArray(s.order)&&s.order.length===N&&JSON.stringify(s.sel)===JSON.stringify(SEL))return s}catch(e){}return null}
+function clear(){try{localStorage.removeItem(KEY)}catch(e){}}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id));window.scrollTo({top:0,behavior:"smooth"})}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1600)}
+
+// hexágono chico de progreso: un lado por área
+function hexPts(cx,cy,r){return [...Array(6)].map((_,i)=>{const a=Math.PI/180*(60*i-90);return[cx+r*Math.cos(a),cy+r*Math.sin(a)]})}
+function paintMini(){const p=hexPts(27,27,22);let s="";for(let i=0;i<6;i++){const a=p[i],b=p[(i+1)%6];
+  const done=Q.every((q,k)=>q[0]!==i||ans[k]!=null);const now=Q[cur]&&Q[cur][0]===i;
+  s+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${done?'var(--honey)':now?'var(--ink)':'var(--line)'}" stroke-width="${done||now?4:3}" stroke-linecap="round"/>`}
+  $("mini").innerHTML=s}
+
+function render(){const q=Q[cur];$("qtext").textContent=q[1];$("area").textContent=AREAS[q[0]].n;$("cnt").textContent=(cur+1)+" / "+N;
+  $("pbar").style.width=(ans.filter(v=>v!=null).length/N*100)+"%";$("back").disabled=cur===0;
+  const o=$("opts");o.innerHTML="";order[cur].forEach((pts,pos)=>{const b=document.createElement("button");b.type="button";b.className="opt";
+    b.setAttribute("aria-pressed",String(ans[cur]===pts));b.innerHTML=`<span class="k">${pos+1}</span><span>${q[2][pts]}</span>`;
+    b.addEventListener("click",()=>pick(pts));o.appendChild(b)});paintMini()}
+
+function pick(pts){if(busy)return;busy=true;ans[cur]=pts;store();
+  document.querySelectorAll(".opt").forEach((b,pos)=>b.setAttribute("aria-pressed",String(order[cur][pos]===pts)));
+  setTimeout(()=>{busy=false;const a=Q[cur][0];if(cur===N-1){finish();return}cur++;
+    if(Q[cur][0]!==a)toast("Área lista: "+AREAS[a].n);store();render()},280)}
+
+const areaScore=k=>{const v=Q.map((q,i)=>q[0]===k?ans[i]:null).filter(x=>x!=null);return Math.round(v.reduce((s,x)=>s+x,0)/(3*v.length)*100)};
+function color(x){return x>=75?"var(--s5)":x>=50?"var(--s3)":x>=25?"var(--s2)":"var(--s1)"}
+
+function radar(sc){const cx=170,cy=170,R=118;let s="";
+  [1/3,2/3,1].forEach(f=>{s+=`<polygon points="${hexPts(cx,cy,R*f).map(p=>p.join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="1"/>`});
+  hexPts(cx,cy,R).forEach((p,i)=>{s+=`<line x1="${cx}" y1="${cy}" x2="${p[0]}" y2="${p[1]}" stroke="var(--line)"/>`;
+    const lp=hexPts(cx,cy,R+30)[i];s+=`<text x="${lp[0]}" y="${lp[1]}" text-anchor="middle" dominant-baseline="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">${AREAS[i].n}</text>`});
+  const pts=hexPts(0,0,1).map((u,i)=>[cx+u[0]*R*Math.max(sc[i],4)/100,cy+u[1]*R*Math.max(sc[i],4)/100]);
+  s+=`<g class="poly"><polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="var(--honey)" fill-opacity=".28" stroke="var(--honey)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--honey)"/>`});s+="</g>";
+  $("radar").innerHTML=s;$("radar").classList.remove("go");requestAnimationFrame(()=>requestAnimationFrame(()=>$("radar").classList.add("go")))}
+
+function finish(){clear();const sc=AREAS.map((_,k)=>areaScore(k));const idx=Math.round(sc.reduce((s,x)=>s+x,0)/6);
+  const p=PERFILES.find(x=>idx>=x.min);show("s-r");
+  $("pnom").textContent=p.n;$("pdesc").textContent=p.d;$("pidx").textContent="Índice general: "+idx+" de 100";
+  radar(sc);
+  $("legend").innerHTML=sc.map((v,i)=>`<div class="lg"><span>${AREAS[i].n}</span><b style="color:${color(v)}">${v}</b></div>`).join("");
+  const low=sc.map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v||a.i-b.i).slice(0,2);
+  $("foco").innerHTML=low.map((o,k)=>{const A=AREAS[o.i];const l=A.link?`<span class="small">Para profundizar: ${A.link.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join(" · ")}</span>`:"";
+    return `<div class="f"><span class="n">Área ${k+1} a trabajar · ${o.v} de 100</span><span class="t">${A.n}</span><span>${A.rec}</span>${l}</div>`}).join("");
+  $("nexttxt").textContent=idx>=75?"Tu base es sólida. El desafío es sostenerla: un seguimiento mensual con indicadores te ayuda a no perder lo ganado."
+    :idx>=50?"Tenés base. Un diagnóstico con tus números y un seguimiento mensual te ayudan a cerrar las áreas flojas."
+    :"Lo primero es ordenar. Un diagnóstico con tus números te dice qué atacar primero y qué puede esperar.";
+  try{localStorage.setItem("panal_hexagono_resultado_v1",JSON.stringify({v:1,perfil:p.n,idx,sc,low:low.map(o=>o.i),sit:situaciones(),fecha:new Date().toISOString().slice(0,10)}))}catch(e){}
+  $("wa").href="https://wa.me/?text="+encodeURIComponent(`Hice el test del hexágono de mi PyME en Panal: me salió ${p.n} (${idx}/100). Hacelo vos en 5 minutos: ${new URL("../../",location.href).href}eslabones/test/`);
+  window.panalDevol&&panalDevol({situaciones:situaciones(),perfil:p.n,indice:idx,puntajes:sc.map((v,i)=>AREAS[i].n+" "+v).join(" | ")});
+  window._res=`Mi perfil en El hexágono de tu PyME (Panal): ${p.n} · ${idx}/100\n`+sc.map((v,i)=>`• ${AREAS[i].n}: ${v}`).join("\n")+`\n${location.origin}${location.pathname}`}
+
+$("go").addEventListener("click",()=>{ans=new Array(N).fill(null);cur=0;shuffleOrders();store();show("s-q");render()});
+$("resume").addEventListener("click",()=>{show("s-q");render()});
+$("back").addEventListener("click",()=>{if(cur>0){cur--;store();render()}});
+$("again").addEventListener("click",()=>{SEL=draw();Q=SEL.map(i=>BANK[i]);ans=new Array(N).fill(null);cur=0;clear();try{localStorage.removeItem("panal_hexagono_resultado_v1")}catch(e){}show("s-intro");$("resume").hidden=true});
+$("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(window._res||"");$("copied").hidden=false;setTimeout(()=>$("copied").hidden=true,2000)}catch(e){$("copied").textContent="No se pudo copiar en este navegador.";$("copied").hidden=false}});
+document.addEventListener("keydown",e=>{if(!$("s-q").classList.contains("on"))return;
+  if(e.key>="1"&&e.key<="4"){pick(order[cur][+e.key-1])}else if(e.key==="ArrowLeft"||e.key==="Backspace"){if(cur>0){e.preventDefault();cur--;store();render()}}});
+const saved=load();if(saved&&saved.ans.some(v=>v!=null)&&saved.ans.some(v=>v==null)){ans=saved.ans;cur=Math.min(saved.cur,N-1);order=saved.order;$("resume").hidden=false}
+</script>
+<script>
+(function(){
+ const q=new URLSearchParams(location.search);
+ try{if(q.has("prueba"))sessionStorage.setItem("panal_prueba","1")}catch(e){}
+ let on=false;try{on=q.has("prueba")||sessionStorage.getItem("panal_prueba")==="1"}catch(e){on=q.has("prueba")}
+ const DEVOL_URL=""; /* URL de la app web de Google Apps Script que guarda las devoluciones */
+ const f=document.getElementById("devol");if(!f)return;
+ if(on){f.classList.add("on");document.querySelectorAll('a[href^="/eslabones/ruta/"],a[href="../../eslabones/test/"]').forEach(a=>{if(!a.href.includes("prueba"))a.href+=(a.href.includes("?")?"&":"?")+"prueba=1"})}
+ window.panalDevol=function(d){for(const k in d){const el=f.elements[k];if(el)el.value=d[k]}};
+ f.querySelectorAll('input[name="aplica"]').forEach(r=>r.addEventListener("change",()=>{const no=f.elements.aplica.value==="No";document.getElementById("aplica-no").hidden=!no;f.elements.no_aplica.required=no}));
+ f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const fd=new FormData(f);
+  fd.set("interes",fd.getAll("interes").join(", "));
+  try{if(!DEVOL_URL){alert("El envío de devoluciones se está configurando. Probá de nuevo en unos días.");return}
+   fd.delete("form-name");fd.delete("campo-trampa");fd.set("fecha",new Date().toISOString());
+   await fetch(DEVOL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});f.reset();f.classList.remove("on");f.hidden=true;const g=document.getElementById("devol-gracias");g.hidden=false;g.scrollIntoView({behavior:"smooth",block:"center"})}
+  catch(err){alert("No se pudo enviar. Probá de nuevo en un rato.")}});
+})();
+</script>
+</body>
+</html>
+
