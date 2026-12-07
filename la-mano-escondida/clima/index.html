@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · El clima que no aparece en el balance</title>
+<meta name="description" content="Nadie renunció ni hubo una pelea. Pero algo cambió en el equipo. Qué pasa según cómo lo leés. Todo queda en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/decision.js"></script>
+<script>
+(function(){
+"use strict";
+const C={
+ "serie": "Escenario 16",
+ "titulo": "El clima que no aparece en el balance",
+ "lede": "No pasó nada grave. Nadie renunció, nadie se peleó. Pero las reuniones son más cortas, nadie propone nada y los mates de la mañana se toman en silencio.",
+ "causas": [
+  "un clima interno que no ayuda"
+ ],
+ "campus": [
+  "../../campus/habilidades/#curso-equipos",
+  "En el Campus: Equipos que funcionan"
+ ],
+ "espejo": {
+  "intro": "Pensá en tu equipo en el último mes.",
+  "items": [
+   "Reconozco lo que se hace bien con nombre y en el momento, no solo lo que sale mal.",
+   "En las reuniones, el equipo propone ideas y no solo responde preguntas.",
+   "Cuando hay un conflicto entre dos personas, lo hablamos antes de que se vuelva personal."
+  ]
+ },
+ "escena": {
+  "titulo": "¿Qué hacés?",
+  "intro": "Reunión del lunes. Preguntás si alguien tiene algo para proponer. Silencio. Después de la reunión, se te acerca una de las personas más antiguas.",
+  "quien": "Marta · administración, doce años en la empresa · Vos",
+  "lineas": [
+   [
+    "M",
+    "No sé si corresponde decirlo… pero desde que se fue Luis la gente está cansada. Hacen el doble y nadie dice nada."
+   ],
+   [
+    "Vos",
+    "…"
+   ]
+  ],
+  "pregunta": "¿Qué hacés?",
+  "opciones": [
+   {
+    "txt": "«Gracias por decírmelo. ¿Me ayudás a ver qué tareas de Luis se repartieron y a quién?» Y esta semana hablo uno por uno con el equipo.",
+    "mejor": true,
+    "alternativa": "Si escuchabas y hablabas con cada uno",
+    "titular": "Escuchaste el aviso y fuiste a buscar el resto.",
+    "sigue": [
+     [
+      "Esta semana",
+      "Ves que dos personas absorbieron casi todo lo de Luis. Redistribuís y decís en qué orden se cubre el puesto."
+     ],
+     [
+      "En dos meses",
+      "El cansancio no desaparece, pero el equipo sabe que lo viste y que hay un plan."
+     ],
+     [
+      "En seis meses",
+      "Las reuniones vuelven a tener propuestas. El que reemplaza a Luis entra a un equipo que lo espera."
+     ]
+    ]
+   },
+   {
+    "txt": "Organizo un asado el viernes para levantar el ánimo.",
+    "titular": "Un buen gesto que no toca el problema.",
+    "sigue": [
+     [
+      "El viernes",
+      "El asado está bien. El lunes, el doble de trabajo sigue igual."
+     ],
+     [
+      "En dos meses",
+      "El equipo lee que el problema no se habló. El asado se recuerda como un parche."
+     ],
+     [
+      "En seis meses",
+      "El clima vuelve a donde estaba, con menos confianza en que se vaya a escuchar."
+     ]
+    ]
+   },
+   {
+    "txt": "«Estamos todos cansados, Marta. Es un momento difícil, ya va a pasar.»",
+    "titular": "Cerraste la conversación. El cansancio sigue ahí.",
+    "sigue": [
+     [
+      "Esta semana",
+      "Marta no vuelve a tocar el tema. Le cuenta al resto que no sirvió decirlo."
+     ],
+     [
+      "En dos meses",
+      "Los errores aumentan. Una persona pide licencia por estrés."
+     ],
+     [
+      "En seis meses",
+      "Renuncia alguien que no pensabas perder. Te enterás de los motivos en la entrevista de salida."
+     ]
+    ]
+   }
+  ]
+ },
+ "tituloResultado": "Cómo sigue la historia",
+ "porque": "<p><b>El clima no empeora de golpe: se enfría de a poco y casi nadie lo dice.</b> Cuando alguien lo dice, es el momento de escuchar. Si la respuesta cierra la conversación, el equipo aprende que no sirve hablar.</p><p>Un gesto lindo no reemplaza ocuparse de la causa. Primero el problema; el asado, después.</p>",
+ "introPalancas": "Son hábitos, no soluciones mágicas: elegí los que harías de verdad. El tiempo es una estimación.",
+ "palancas": [
+  {
+   "id": "l1",
+   "titulo": "Reconocer con nombre, cada semana",
+   "desc": "Decir qué hizo bien alguien, de forma concreta y delante del equipo. Lo que salió mal, en privado.",
+   "minutos": 10,
+   "cambia": "El equipo sabe que se ve lo que hace, no solo lo que falla."
+  },
+  {
+   "id": "l2",
+   "titulo": "Una charla uno a uno por mes",
+   "desc": "Media hora con cada persona: cómo está, qué la traba y qué necesita. No es para revisar tareas. En un equipo de ocho, son unos 60 minutos por semana.",
+   "minutos": 60,
+   "cambia": "Te enterás del cansancio antes de que se vuelva una renuncia."
+  },
+  {
+   "id": "l3",
+   "titulo": "Los conflictos, en la semana",
+   "desc": "Cuando dos personas chocan, hablar con cada una por separado y después juntas, esa misma semana.",
+   "minutos": 30,
+   "cambia": "Los desacuerdos sobre el trabajo no se vuelven personales."
+  }
+ ],
+ "enlaces": [
+  [
+   "../temor-al-error/",
+   "Escenario 12: el error que nadie quiere contar"
+  ],
+  [
+   "../alguien-clave/",
+   "Escenario 11: se va alguien clave"
+  ]
+ ]
+};
+const L=["Te describís con un clima que pide atención. Que lo veas ya es la mitad del trabajo.", "Te describís con un clima a mitad de camino: bueno en algunos momentos y frío en otros.", "Te describís con un buen clima en el equipo. Ahora mirá la escena."];
+C.espejo.lectura=n=>L[n];
+const LP={"l1": "<p><b>Reconocer con nombre</b> es lo más barato y lo que más se nota. Un «bien ahí» se olvida; decir qué se hizo bien enseña qué repetir.</p>", "l2": "<p><b>La charla uno a uno</b> es el espacio donde aparece lo que no se dice en la reunión del lunes.</p>", "l3": "<p><b>Atender los conflictos rápido</b> evita que un desacuerdo sobre una tarea termine siendo un problema entre personas.</p>"};
+C.lectura=ids=>ids.map(i=>LP[i]).join("")+`<p><b>La pregunta de fondo:</b> ¿Cuándo fue la última vez que alguien del equipo te dijo algo que no querías escuchar? ¿Qué hiciste con eso?</p>`;
+PanalDecision.escenario(C);
+})();
+</script>
+</body></html>
