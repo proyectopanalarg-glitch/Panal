@@ -1,0 +1,4 @@
+# Publicación en Netlify: se arma _sitio/ con solo los archivos públicos (ver tools/armar-sitio.sh).
+[build]
+  command = "sh tools/armar-sitio.sh"
+  publish = "_sitio"

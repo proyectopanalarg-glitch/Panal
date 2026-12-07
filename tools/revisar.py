@@ -6,12 +6,12 @@ También se puede correr a mano desde la carpeta del repo:  python3 tools/revisa
 
 Revisa:
   1. Links internos rotos (href y src relativos que no apuntan a un archivo existente).
-  2. Rutas internas absolutas ("/algo"), que se rompen en GitHub Pages.
+  2. Rutas internas absolutas ("/algo"), que se rompen si el sitio cambia de carpeta.
   3. Palabras prohibidas: consultor/consultora/consultoría y socio/socios.
   4. Autores nombrados en el contenido (lista en tools/autores.txt).
   5. Dependencias externas de fuentes o librerías (Google Fonts, CDNs).
   6. Códigos de invitación de Classroom publicados.
-  7. Referencias a la publicación vieja en Netlify.
+  7. Referencias a la publicación vieja en GitHub Pages (el sitio vive en Netlify).
   8. Que los escenarios de La Mano Escondida no guarden datos y que solo medicion.js pueda enviar
      (la apuesta anónima, con consentimiento). Leer el resultado del test sí está permitido.
 """
@@ -67,8 +67,8 @@ for f in sorted(archivos(".html")):
             mal("dependencia externa", f, dom)
     if re.search(r"cjc=[a-z0-9]+", s):
         mal("código de Classroom", f, "hay un link con código de invitación (cjc=)")
-    if "netlify.app" in s:
-        mal("Netlify", f, "referencia a la publicación vieja")
+    if "github.io" in s:
+        mal("Publicación", f, "referencia a la publicación vieja en GitHub Pages")
 
 for f in sorted(archivos(".js")):
     s = open(f, encoding="utf-8").read()
@@ -93,4 +93,4 @@ if problemas:
     print(f"Se encontraron {len(problemas)} problemas:\n")
     print("\n".join(problemas))
     sys.exit(1)
-print("Revisión OK: links, vocabulario, autores, dependencias, Classroom, Netlify y privacidad.")
+print("Revisión OK: links, vocabulario, autores, dependencias, Classroom, publicación y privacidad.")
