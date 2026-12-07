@@ -1,0 +1,22 @@
+# Autores que no se nombran en el contenido de Panal (uno por línea; se distinguen mayúsculas).
+# Sumá acá cualquier nombre nuevo. fuentes.md queda afuera porque es la bibliografía.
+Bozzo
+Kertész
+Kertesz
+Berne
+Eisenhower
+Diamand
+Friedman
+Olivera
+Hirschman
+Prebisch
+Keynes
+Marx
+Klein
+Covey
+Drucker
+Schvarzer
+Basualdo
+Latour
+Weinstein
+Ferrer

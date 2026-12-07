@@ -157,3 +157,6 @@ color-scheme:light!important}
 --mon:#7FB3B8!important;--het:#D08A6A!important;--est:#86B08C!important;
 --c1:#7FB3B8!important;--c2:#D08A6A!important;--c3:#86B08C!important;--c4:#B3A0C9!important;--c5:#E0A23A!important;--gap:#6B5E50!important;
 color-scheme:dark!important}}
+
+/* Sección actual en la barra de navegación */
+.toc a[aria-current="page"]{color:var(--ink);background:var(--sunk)}

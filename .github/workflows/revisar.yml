@@ -1,0 +1,12 @@
+name: Revisión del sitio
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar links, vocabulario, autores y privacidad
+        run: python3 tools/revisar.py
