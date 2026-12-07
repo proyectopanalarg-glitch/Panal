@@ -1,0 +1,150 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · El error que nadie quiere contar</title>
+<meta name="description" content="Alguien de tu equipo se equivocó y tiene que decidir si te lo cuenta. Qué pasa según cómo reaccionás vos. Todo queda en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/decision.js"></script>
+<script>
+(function(){
+"use strict";
+const C={
+ "serie": "Escenario 12",
+ "titulo": "El error que nadie quiere contar",
+ "lede": "En tu empresa alguien se equivoca todas las semanas, como en cualquier otra. La pregunta es cuándo te enterás: el mismo día o cuando el cliente reclama.",
+ "causas": [
+  "el temor a reconocer errores"
+ ],
+ "campus": [
+  "../../campus/habilidades/#curso-equipos",
+  "En el Campus: Confianza y seguridad psicológica"
+ ],
+ "espejo": {
+  "intro": "Respondé pensando en los últimos tres meses, no en cómo te gustaría ser.",
+  "items": [
+   "Cuando alguien me cuenta un error, lo primero que hago es preguntar qué pasó, no quién fue.",
+   "Yo cuento mis propios errores delante del equipo.",
+   "Me entero de los problemas por mi equipo antes que por los clientes."
+  ]
+ },
+ "escena": {
+  "titulo": "¿Qué le decís?",
+  "intro": "Viernes, 18 h. Un encargado se acerca antes de irse.",
+  "quien": "Julián · encargado de depósito · Vos",
+  "lineas": [
+   [
+    "J",
+    "Che, una cosa… el martes despaché mal un pedido. Le mandé a Ferretería Sur lo de otro cliente. Recién me doy cuenta."
+   ],
+   [
+    "Vos",
+    "…"
+   ]
+  ],
+  "pregunta": "¿Qué hacés?",
+  "opciones": [
+   {
+    "txt": "«¿El martes? ¿Y me lo decís ahora? Es la segunda vez este mes. Esto lo vamos a hablar.»",
+    "titular": "Julián aprendió algo: que la próxima vez conviene no decir nada.",
+    "sigue": [
+     [
+      "El lunes",
+      "Llamás al cliente. Se arregla, con un costo de flete y un mal momento."
+     ],
+     [
+      "En un mes",
+      "Otro error en el depósito. Esta vez nadie avisa: lo descubre el cliente."
+     ],
+     [
+      "En tres meses",
+      "Los problemas te llegan por reclamos. Pasás más tiempo apagando incendios que antes."
+     ]
+    ]
+   },
+   {
+    "txt": "«Gracias por avisar. Llamemos ahora a Ferretería Sur y el lunes vemos juntos por qué pasó.»",
+    "mejor": true,
+    "alternativa": "Si agradecías y buscabas la causa",
+    "titular": "Julián aprendió que avisar rápido sirve.",
+    "sigue": [
+     [
+      "Esta tarde",
+      "El cliente recibe un llamado antes de reclamar. Le molesta menos un error avisado que uno descubierto."
+     ],
+     [
+      "El lunes",
+      "Ven juntos que las etiquetas de dos clientes se parecen. Cambian la forma de rotular."
+     ],
+     [
+      "En tres meses",
+      "Los errores siguen pasando, pero te enterás el mismo día y se repiten menos."
+     ]
+    ]
+   },
+   {
+    "txt": "«Bueno, no pasa nada, ya fue.»",
+    "titular": "El error se olvidó, pero la causa sigue ahí.",
+    "sigue": [
+     [
+      "El lunes",
+      "El cliente reclama. Nadie lo había llamado."
+     ],
+     [
+      "En un mes",
+      "El mismo error con otro cliente: nadie buscó por qué pasaba."
+     ],
+     [
+      "En tres meses",
+      "El equipo aprende que avisar no cambia nada. Se avisa cada vez menos."
+     ]
+    ]
+   }
+  ]
+ },
+ "tituloResultado": "Cómo sigue la historia",
+ "porque": "<p><b>Cada reacción enseña algo al equipo.</b> Si contar un error trae un reto, la gente aprende a esconderlos; si no trae nada, aprende que no sirve contarlos. Lo que funciona es agradecer el aviso y buscar la causa, no al culpable.</p><p>Un error escondido se paga dos veces: lo que cuesta arreglarlo tarde y lo que no se aprendió.</p>",
+ "introPalancas": "Son hábitos, no soluciones mágicas: elegí los que harías de verdad. El tiempo es una estimación.",
+ "palancas": [
+  {
+   "id": "l1",
+   "titulo": "Contar un error propio por semana",
+   "desc": "En la reunión del lunes, empezás vos: qué te salió mal y qué cambiaste.",
+   "minutos": 5,
+   "cambia": "Cuando el que conduce cuenta sus errores, el resto se anima a contar los suyos."
+  },
+  {
+   "id": "l2",
+   "titulo": "La pregunta de los tres porqués",
+   "desc": "Ante cada error, preguntar tres veces «¿por qué pasó?» antes de decidir qué cambiar.",
+   "minutos": 20,
+   "cambia": "La conversación pasa de quién fue a qué hay que cambiar, y el mismo error deja de repetirse."
+  },
+  {
+   "id": "l3",
+   "titulo": "Agradecer el aviso, siempre",
+   "desc": "La primera palabra ante un error contado es «gracias por avisar». El análisis viene después.",
+   "minutos": 0,
+   "cambia": "No lleva tiempo, lleva costumbre: es lo que más rápido cambia lo que el equipo te cuenta."
+  }
+ ],
+ "enlaces": [
+  [
+   "../alguien-clave/",
+   "Escenario 11: se va alguien clave"
+  ]
+ ]
+};
+const L=["Te describís con dificultades para que los errores salgan a la luz. Es un buen punto de partida: la mayoría no lo reconoce.", "Te describís a mitad de camino: a veces los errores salen a tiempo y a veces no.", "Te describís como alguien a quien se le pueden contar los errores. Ahora mirá la escena."];
+C.espejo.lectura=n=>L[n];
+const LP={"l1": "<p><b>Contar tus errores</b> es lo más difícil de los tres y lo que más mueve: le dice al equipo que equivocarse no es un secreto.</p>", "l2": "<p><b>Buscar la causa</b> convierte un error en una mejora. Si se busca al culpable, el error vuelve con otro nombre.</p>", "l3": "<p><b>Agradecer</b> parece poco, pero es la señal que el equipo recuerda la próxima vez que algo sale mal.</p>"};
+C.lectura=ids=>ids.map(i=>LP[i]).join("")+`<p><b>La pregunta de fondo:</b> ¿Cuál fue el último error que te enteraste tarde? ¿Quién lo sabía antes que vos?</p>`;
+PanalDecision.escenario(C);
+})();
+</script>
+</body></html>

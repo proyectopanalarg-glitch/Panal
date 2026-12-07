@@ -21,6 +21,17 @@ Cada escenario es una carpeta con un `index.html` chico. La página carga el mot
    - `palancas`, `leerPalancas`, `veredicto2`, `lectura`: qué puede hacer el dueño y qué le cuesta.
 4. Agregá la tarjeta del escenario en `la-mano-escondida/index.html`.
 
+## Escenarios de conducta (`decision.js`)
+
+Las causas que no se miden en pesos (temor al error, inconstancia, objetivos, comunicación con los clientes, clima interno) usan otro motor, `decision.js` con `decision.css`, que mantiene los mismos cuatro pasos:
+
+1. **Cómo lo hacés hoy:** tres afirmaciones que el dueño responde con «casi siempre», «a veces» o «casi nunca».
+2. **Antes de mirar:** una escena y tres respuestas posibles; una tiene `mejor: true`.
+3. **Lo que pasa:** cómo sigue la historia con la respuesta elegida, al lado de la mejor. El punto ciego es la distancia entre cómo se describió en el paso 1 y lo que eligió.
+4. **Qué podés hacer:** hábitos con el tiempo que cuestan por semana (`minutos`) y qué cambian.
+
+Para sumar uno, copiá `temor-al-error/` y cambiá la configuración. Las consecuencias tienen que ser cualitativas: sin porcentajes ni cifras inventadas. Cada escenario enlaza a la lección del Campus que trabaja el tema.
+
 ## Reglas
 
 - Todo se calcula en el navegador. No se envía, no se guarda y no se usa `localStorage`.
