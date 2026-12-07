@@ -485,7 +485,7 @@ function onboarding(edit){
   <div id="obErr" role="alert" style="color:var(--err);font-size:14px;font-weight:500;margin:-6px 0 12px;min-height:0"></div>
   <p class="muted" style="font-size:12px;margin:0 0 12px"><span style="color:var(--err)">*</span> Campos obligatorios</p>
   <button class="btn miel" style="width:100%" type="submit">${edit?"Guardar":"Empezar a aprender →"}</button></form>${edit?"":`<p style="text-align:center;margin:14px 0 0;font-size:14px"><a href="../" id="obVolver" style="color:var(--gris)">← Volver sin registrarme</a></p>`}</div></div>`;
- if($("#obVolver"))$("#obVolver").onclick=e=>{const v=document.querySelector(".brandbar .volver");if(v){e.preventDefault();v.click();}};
+ if($("#obVolver"))$("#obVolver").onclick=e=>{const v=document.querySelector("a.volver");if(v){e.preventDefault();v.click();}};
  $("#obRole").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.k;[...$("#obRole").children].forEach(x=>x.classList.toggle("on",x===b));};
  $("#obGoal").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.k;[...$("#obGoal").children].forEach(x=>x.classList.toggle("on",x===b));};
  $("#obForm").onsubmit=e=>{e.preventDefault();
