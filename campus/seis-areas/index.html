@@ -1,0 +1,96 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-t="Panal · {campus} · Las seis áreas de tu empresa">Panal · Campus · Las seis áreas de tu empresa</title><meta name="description" content="Un recorrido por los seis frentes del hexágono, uno por vez, con ejercicios para hacer con los números de tu empresa.">
+<link rel="stylesheet" href="../../assets/fuentes/fuentes.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css"><style>
+.toc a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+.card.off{opacity:.75}.card.off:hover{border-color:var(--line)}
+.tag{justify-self:start;font-family:var(--font-data);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:1px 6px;color:var(--muted)}
+.hilo{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--honey);border-radius:12px;padding:18px 20px;display:grid;gap:10px}
+.hilo .q{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.grid3{grid-template-columns:1fr}}
+.areas{display:flex;flex-wrap:wrap;gap:6px}.areas span{font-family:var(--font-data);font-size:.76rem;background:var(--sunk);border-radius:999px;padding:3px 10px}
+.area{scroll-margin-top:70px;border-top:1px solid var(--line);padding-top:26px;margin-top:26px;display:grid;gap:14px}
+.area .n{font-family:var(--font-data);font-size:.8rem;color:var(--honey)}
+.area.tuya{background:var(--surface);border:1px solid var(--honey);border-radius:14px;padding:20px;margin-top:22px}
+.tuyatag{display:none;justify-self:start;font-family:var(--font-data);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;background:var(--honey);color:var(--bg);border-radius:4px;padding:2px 8px}
+.area.tuya .tuyatag{display:inline-block}
+.bloque{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px}
+.bloque h3{font-size:1rem}
+.bloque ul{margin:0}
+.indice{display:flex;flex-wrap:wrap;gap:8px}
+.indice a{font-family:var(--font-data);font-size:.82rem;text-decoration:none;color:var(--ink);background:var(--sunk);border-radius:999px;padding:5px 12px}
+.indice a.tuya{background:var(--honey);color:var(--bg)}
+#aviso-test[hidden]{display:none}
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
+<meta property="og:title" content="Panal · Las seis áreas de tu empresa"><meta property="og:description" content="Un recorrido por los seis frentes del hexágono, uno por vez, con ejercicios para hacer con los números de tu empresa.">
+<meta property="og:url" content="https://proyectopanalarg-glitch.github.io/Panal/campus/seis-areas/"><meta property="og:image" content="https://proyectopanalarg-glitch.github.io/Panal/og/panal-hexagono.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3EBDD">
+<script src="../../nombres.js" defer></script>
+</head><body>
+<div class="brandbar"><div class="in"><a class="logo" href="../../" style="text-decoration:none;color:inherit" aria-label="Panal, inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z" fill="var(--honey)"/><path d="M7.4 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M16.6 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>Panal</a><nav class="toc" aria-label="Secciones"><a href="../../eslabones/" data-n="eslabones">Eslabones</a><a href="../../la-mano-escondida/" data-n="manoEscondida">La Mano Escondida</a><a href="../../campus/" data-n="campus" aria-current="page">Campus</a></nav></div></div>
+<div class="wrap">
+<header class="hero"><span class="serie">Panal · <span data-n="campus">Campus</span> · Recorrido</span><h1>Las seis áreas de tu empresa</h1>
+<p class="lede">Un recorrido por los seis frentes del hexágono, uno por vez. En cada área tenés una pregunta incómoda para arrancar, un ejercicio con los números de tu empresa y lo que podés jugar, leer y estudiar en Panal.</p></header>
+<div class="bloque" id="aviso-test"><p><b>¿Todavía no hiciste el test del hexágono?</b> En 5 minutos te dice cuáles son tus dos áreas para trabajar primero, y este recorrido te las marca.</p><p><a href="../../eslabones/test/">Hacer el test →</a></p></div>
+<p id="tus-areas" hidden></p>
+<nav class="indice" aria-label="Áreas"><a href="#rumbo" data-a="rumbo">Rumbo</a><a href="#caja" data-a="caja">Caja</a><a href="#mercado" data-a="mercado">Mercado</a><a href="#equipo" data-a="equipo">Equipo</a><a href="#aprendizaje" data-a="aprendizaje">Aprendizaje</a><a href="#contexto" data-a="contexto">Contexto</a></nav>
+<div class="bloque"><h3>Cómo usar este recorrido</h3><ol><li><b>Empezá por la pregunta.</b> Imaginá que lo peor ya pasó y escribí por qué. Lo que no se te ocurre es tan importante como lo que sí.</li><li><b>Hacé el ejercicio</b> con tus números, aunque sean aproximados.</li><li><b>Jugá un escenario</b> de esa área: apostás qué va a pasar antes de mirar, y comparás.</li><li><b>Seguí con la lectura o la lección</b> que te sirva.</li></ol></div>
+<section class="area" id="rumbo"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 1 de 6</span><h2>Rumbo <span class="eyebrow" style="font-weight:400">· Hacia dónde va la empresa</span></h2>
+<div class="hilo"><span class="q">Para empezar: Es diciembre del año que viene y la empresa está igual que hoy, o peor. ¿Qué decisiones postergaste todo el año?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Definí tres objetivos para el trimestre, cada uno con una meta medible y un responsable, y que la agenda de cada semana salga de ahí.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/vender-mas/">Vendés más y te quedás sin caja</a></li><li><a href="../../la-mano-escondida/billetera/">Retirás lo que ganás… ¿o más?</a></li><li><a href="../../la-mano-escondida/inconstancia/">El plan que se cae en marzo</a></li><li><a href="../../la-mano-escondida/objetivos/">Cada uno tira para su lado</a></li></ul></div>
+<div class="bloque"><h3>Estudialo en el Campus</h3><ul><li><a href="../habilidades/#curso-tiempo">Tu tiempo, tus prioridades</a> <span class="muted">· Habilidades para tu equipo</span></li><li><a href="../habilidades/#curso-pro-gestion">Gestión profesional y continuidad</a> <span class="muted">· Habilidades para tu equipo</span></li></ul></div>
+</section>
+<section class="area" id="caja"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 2 de 6</span><h2>Caja <span class="eyebrow" style="font-weight:400">· Plata, márgenes y flujo</span></h2>
+<div class="hilo"><span class="q">Para empezar: Dentro de tres meses no te alcanza para pagar sueldos. ¿Qué pasó en el medio: alguien dejó de pagarte, vendiste de más o retiraste de más?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Armá un flujo de fondos a 13 semanas y calculá el margen real de cada producto o servicio, incluyendo costos indirectos.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/atraso-cliente/">Tu cliente grande te paga tarde</a></li><li><a href="../../la-mano-escondida/aguinaldo/">¿Llegás con el aguinaldo?</a></li><li><a href="../../la-mano-escondida/vender-mas/">Vendés más y te quedás sin caja</a></li><li><a href="../../la-mano-escondida/estado/">Venderle al Estado</a></li><li><a href="../../la-mano-escondida/retenciones/">Las retenciones te dejan plata atrapada</a></li><li><a href="../../la-mano-escondida/billetera/">Retirás lo que ganás… ¿o más?</a></li><li><a href="../../la-mano-escondida/inflacion-lista/">La inflación con tu lista quieta</a></li></ul></div>
+<div class="bloque"><h3>Estudialo en el Campus</h3><ul><li><a href="../habilidades/#curso-pro-gestion">Gestión profesional y continuidad</a> <span class="muted">· Habilidades para tu equipo</span></li></ul></div>
+</section>
+<section class="area" id="mercado"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 3 de 6</span><h2>Mercado <span class="eyebrow" style="font-weight:400">· Clientes y competencia</span></h2>
+<div class="hilo"><span class="q">Para empezar: Tu cliente más grande se fue con la competencia. ¿Lo viste venir? ¿Qué te dijo antes de irse que no escuchaste?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Medí cuánto de tu facturación depende de tus cinco clientes más grandes y definí en qué no competís por precio.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/mejor-cliente/">Se va tu mejor cliente</a></li><li><a href="../../la-mano-escondida/atraso-cliente/">Tu cliente grande te paga tarde</a></li><li><a href="../../la-mano-escondida/estado/">Venderle al Estado</a></li><li><a href="../../la-mano-escondida/bajar-precio/">Bajás el precio para vender más</a></li><li><a href="../../la-mano-escondida/comunicacion-clientes/">Tus clientes no saben lo que hacés</a></li></ul></div>
+<div class="bloque"><h3>Leelo en Eslabones</h3><ul><li><a href="../../eslabones/temas/3-desigualdad.html">La desigualdad en Argentina, ciudad por ciudad</a></li></ul></div>
+<div class="bloque"><h3>Estudialo en el Campus</h3><ul><li><a href="../habilidades/#curso-claridad">Comunicar con claridad</a> <span class="muted">· Habilidades para tu equipo</span></li></ul></div>
+</section>
+<section class="area" id="equipo"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 4 de 6</span><h2>Equipo <span class="eyebrow" style="font-weight:400">· Personas y procesos</span></h2>
+<div class="hilo"><span class="q">Para empezar: Se fue la persona que más sabía y nadie puede hacer lo que hacía. ¿Qué estaba solo en su cabeza?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Escribí los tres procesos críticos de la empresa y abrí un espacio fijo, cada quince días, para proponer mejoras.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/alguien-clave/">Se va alguien clave</a></li><li><a href="../../la-mano-escondida/aguinaldo/">¿Llegás con el aguinaldo?</a></li><li><a href="../../la-mano-escondida/clima/">El clima que no aparece en el balance</a></li><li><a href="../../la-mano-escondida/objetivos/">Cada uno tira para su lado</a></li><li><a href="../../la-mano-escondida/temor-al-error/">El error que nadie quiere contar</a></li></ul></div>
+<div class="bloque"><h3>Estudialo en el Campus</h3><ul><li><a href="../habilidades/#curso-liderar">Liderar en una pyme</a> <span class="muted">· Habilidades para tu equipo</span></li><li><a href="../habilidades/#curso-equipos">Equipos que funcionan</a> <span class="muted">· Habilidades para tu equipo</span></li><li><a href="../habilidades/#curso-onboarding">Onboarding que retiene</a> <span class="muted">· Habilidades para tu equipo</span></li></ul></div>
+</section>
+<section class="area" id="aprendizaje"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 5 de 6</span><h2>Aprendizaje <span class="eyebrow" style="font-weight:400">· Cómo corregís el rumbo</span></h2>
+<div class="hilo"><span class="q">Para empezar: El mismo error se repitió tres veces este año. ¿Por qué nadie lo dijo la primera vez?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Instalá una revisión mensual corta: qué salió mal, qué dicen los números y qué cambiamos.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/temor-al-error/">El error que nadie quiere contar</a></li></ul></div>
+<div class="bloque"><h3>Estudialo en el Campus</h3><ul><li><a href="../habilidades/#curso-feedback">Feedback que suma</a> <span class="muted">· Habilidades para tu equipo</span></li><li><a href="../habilidades/#curso-equipos">Equipos que funcionan</a> <span class="muted">· Habilidades para tu equipo</span></li></ul></div>
+</section>
+<section class="area" id="contexto"><span class="tuyatag">Una de tus dos áreas</span><span class="n">Área 6 de 6</span><h2>Contexto <span class="eyebrow" style="font-weight:400">· Inflación, dólar y crédito</span></h2>
+<div class="hilo"><span class="q">Para empezar: Un salto del dólar o de la inflación te dejó vendiendo a pérdida tres meses seguidos. ¿Qué número no estabas mirando?</span><span class="muted">Anotá tu respuesta antes de seguir. Es tu punto de partida.</span></div>
+<div class="bloque"><h3>El ejercicio, con tus números</h3><p>Fijá reglas de precios y de financiamiento en términos reales, no nominales: costo de reposición para precios y tasa real para el crédito.</p></div>
+<div class="bloque"><h3>Jugalo en La Mano Escondida</h3><ul><li><a href="../../la-mano-escondida/dolar/">Sube el dólar</a></li><li><a href="../../la-mano-escondida/inflacion-lista/">La inflación con tu lista quieta</a></li><li><a href="../../la-mano-escondida/retenciones/">Las retenciones te dejan plata atrapada</a></li></ul></div>
+<div class="bloque"><h3>Leelo en Eslabones</h3><ul><li><a href="../../eslabones/temas/1-emision.html">¿La “maquinita” es la única culpable de la inflación?</a></li><li><a href="../../eslabones/temas/4-bancos.html">¿Por qué a una PyME le cuesta tanto conseguir crédito?</a></li><li><a href="../../eslabones/temas/2-deficit.html">¿De dónde saca la plata el Estado cuando gasta más de lo que le entra?</a></li></ul></div>
+</section>
+<section class="area"><h2>Y después</h2><p>Cuando termines un área, volvé a hacer la pregunta del principio dentro de tres meses. Si tu respuesta cambió, estás formando criterio. Si es la misma, el área sigue abierta.</p>
+<p><a href="../ia-para-pymes/">IA para tu Pyme</a> trabaja sobre las mismas seis áreas, para llevar a la práctica lo que elijas automatizar primero.</p></section>
+<footer><span><b>Panal</b> · <span data-n="campus">Campus</span> · Las seis áreas de tu empresa. Tu resultado del test se lee de tu navegador: no se envía ni se guarda en ningún lado.</span></footer>
+</div>
+<script>
+/* Marca las dos áreas del test del hexágono, si el test se hizo en este navegador. Solo lee: no guarda ni envía nada. */
+(function(){
+ var IDS=["rumbo","caja","mercado","equipo","aprendizaje","contexto"],NOM=["Rumbo","Caja","Mercado","Equipo","Aprendizaje","Contexto"],H=null;
+ try{H=JSON.parse(localStorage.getItem("panal_hexagono_resultado_v1")||"null")}catch(e){}
+ if(!H||!Array.isArray(H.low)||H.low.length!==2)return;
+ document.getElementById("aviso-test").hidden=true;
+ var p=document.getElementById("tus-areas");p.hidden=false;
+ p.innerHTML="Según tu test del hexágono, tus dos áreas para trabajar primero son <b>"+NOM[H.low[0]]+"</b> y <b>"+NOM[H.low[1]]+"</b>. Están marcadas abajo.";
+ H.low.forEach(function(i){var s=document.getElementById(IDS[i]);if(s)s.classList.add("tuya");var a=document.querySelector('.indice a[data-a="'+IDS[i]+'"]');if(a)a.classList.add("tuya")});
+})();
+</script>
+</body></html>

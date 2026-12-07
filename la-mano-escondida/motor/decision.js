@@ -10,14 +10,16 @@
    Todo corre en el navegador: no se envía ni se guarda nada. */
 (function(){
 "use strict";
+/* Barra de navegación del sitio, igual que en el resto de Panal */
+const BARRA='<div class="brandbar"><div class="in"><a class="logo" href="../../" style="text-decoration:none;color:inherit" aria-label="Panal, inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z" fill="var(--honey)"/><path d="M7.4 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M16.6 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>Panal</a><nav class="toc" aria-label="Secciones"><a href="../../eslabones/" data-n="eslabones">Eslabones</a><a href="../" data-n="manoEscondida" aria-current="page">La Mano Escondida</a><a href="../../campus/" data-n="campus">Campus</a></nav></div></div>';
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=id=>document.getElementById(id);
 const ESCALA=[[2,"Casi siempre"],[1,"A veces"],[0,"Casi nunca"]];
 
 function escenario(C){
   const app=$("app");
+  if(!document.querySelector(".brandbar"))app.insertAdjacentHTML("beforebegin",BARRA);
   app.innerHTML=`
-<div class="top"><a href="../../" aria-label="Panal, inicio">Panal</a><span class="crumb">/ <a href="../">La Mano Escondida</a></span></div>
 <header class="hero"><span class="serie">Panal · La Mano Escondida · ${C.serie}</span><h1>${C.titulo}</h1><p class="lede">${C.lede}</p></header>
 <section class="paso" id="p1" aria-labelledby="t1"><span class="pn">Paso 1 de 4</span><h2 id="t1">Cómo lo hacés hoy</h2>
   <p>${C.espejo.intro}</p>
