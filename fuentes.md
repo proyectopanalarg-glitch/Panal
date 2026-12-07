@@ -86,7 +86,7 @@ Todas las fuentes citadas en las cuatro piezas, agrupadas por tema y sección. L
 - Banco Mundial, Gini de Argentina, Brasil y China: <https://data.worldbank.org/indicator/SI.POV.GINI?locations=AR-BR-CN>
 
 ### 4 · Tres miradas — Qué explica la desigualdad según cada escuela
-- CEPAL, Pinto, A. (1970). Naturaleza e implicaciones de la heterogeneidad estructural: <https://repositorio.cepal.org/>
+- CEPAL (1970). Naturaleza e implicaciones de la heterogeneidad estructural: <https://repositorio.cepal.org/>
 - Fundar, Argendata: desigualdad en Argentina: <https://argendata.fund.ar/>
 - ODSA-UCA / Poblaciones: estratificación y desigualdad social (2022): <https://poblaciones.org/2026/08/24/estratificacion-y-desigualdad-social-2022/>
 
@@ -116,8 +116,6 @@ Todas las fuentes citadas en las cuatro piezas, agrupadas por tema y sección. L
 - BCRA, documento de trabajo con empalme de IPC 2007–2016 (San Luis y CABA): <https://investigacionesconomicas.bcra.gob.ar/documentos_de_trabajo/article/download/256/175/193>
 
 ### 4 · Tres miradas — Monetaristas, heterodoxos y estructuralistas: qué dice cada uno
-- Econlib: Milton Friedman y el monetarismo: <https://www.econlib.org/library/Enc/bios/Friedman.html>
-- Marcelo Diamand y la estructura productiva desequilibrada: <https://es.wikipedia.org/wiki/Marcelo_Diamand>
 - CEPAL, Repositorio: pensamiento estructuralista e inflación: <https://repositorio.cepal.org/>
 - Centro CEPA, informes de coyuntura: <https://centrocepa.com.ar/>
 

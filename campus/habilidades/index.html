@@ -184,7 +184,7 @@ footer{padding:30px 0 50px;color:var(--gris);font-size:13px;text-align:center}
  <div class="top-stats"><span class="chip-stat" title="Racha de días">🔥 <span id="tStreak">0</span></span><span class="chip-stat" title="Puntos de miel">🍯 <span id="tXp">0</span></span></div>
 </div></header>
 <main class="wrap" id="app"></main>
-<footer>Campus Panal · Microaprendizaje diario en habilidades blandas, cultura y onboarding · La ruta de Análisis Transaccional toma como referencia el enfoque del Dr. Roberto Kertész.</footer>
+<footer>Campus Panal · Microaprendizaje diario en habilidades blandas, cultura y onboarding</footer>
 <div id="layer"></div>
 <script>
 const PATHS = [
@@ -458,7 +458,7 @@ courses:[
 lessons:[
 { id:"a1", title:"Urgente vs. importante", min:6, steps:[
  {t:"card", h:"Lo urgente grita, lo importante espera", p:"Lo <b>urgente</b> pide atención inmediata (un llamado, un mensaje). Lo <b>importante</b> nos acerca a nuestros objetivos (planificar, capacitar, mejorar un proceso). El riesgo: pasarse el día apagando incendios y nunca hacer lo importante."},
- {t:"card", h:"La matriz de Eisenhower", p:"<b>Urgente e importante:</b> hacelo ya.<br><b>Importante, no urgente:</b> agendalo.<br><b>Urgente, no importante:</b> delegalo.<br><b>Ni urgente ni importante:</b> eliminalo."},
+ {t:"card", h:"La matriz urgente-importante", p:"<b>Urgente e importante:</b> hacelo ya.<br><b>Importante, no urgente:</b> agendalo.<br><b>Urgente, no importante:</b> delegalo.<br><b>Ni urgente ni importante:</b> eliminalo."},
  {t:"match", q:"¿Qué hacés con cada tarea?", pairs:[
   ["Un cliente clave tiene un problema hoy","Hacerlo ya"],
   ["Armar el plan de ventas del trimestre","Agendarlo"],
@@ -539,13 +539,13 @@ const BADGES = [
 ];
 
 PATHS.push({
-id:"at", title:"Análisis transaccional en la empresa familiar", icon:"🔄", color:"#B4532A", soft:"#F9E2D6", tag:"Ref.: R. Kertész",
+id:"at", title:"Análisis transaccional en la empresa familiar", icon:"🔄", color:"#B4532A", soft:"#F9E2D6", tag:"Empresa familiar",
 desc:"Herramientas del análisis transaccional para comunicarse mejor y resolver conflictos entre familia y negocio.",
 courses:[
 { id:"at1", title:"El AT en la empresa familiar · Parte 1", desc:"Fundamentos: estados del yo, transacciones y caricias aplicados a los negocios de familia.",
 lessons:[
 { id:"t1", title:"¿Qué es el análisis transaccional?", min:6, steps:[
- {t:"card", h:"Una forma de mirar cómo nos relacionamos", p:"El <b>Análisis Transaccional (AT)</b> nació en los años 50 de la mano del psiquiatra Eric Berne. Su propuesta es observar las <b>interacciones</b> entre personas —quién dice qué, desde dónde y cómo responde el otro— para entender por qué algunas conversaciones fluyen y otras terminan siempre mal. En el mundo hispanohablante, uno de sus grandes divulgadores fue el argentino Roberto Kertész, que lo llevó al trabajo con empresas familiares."},
+ {t:"card", h:"Una forma de mirar cómo nos relacionamos", p:"El <b>Análisis Transaccional (AT)</b> nació en los años 50. Su propuesta es observar las <b>interacciones</b> entre personas —quién dice qué, desde dónde y cómo responde el otro— para entender por qué algunas conversaciones fluyen y otras terminan siempre mal. Con el tiempo se empezó a usar también en el trabajo con empresas familiares."},
  {t:"card", h:"¿Por qué encaja tan bien con una familia empresaria?", p:"En una empresa familiar, los vínculos de toda la vida se mezclan con las decisiones de negocio. El AT ayuda porque:<br>• Pone el foco en <b>lo que hacemos</b>, no en cómo «somos», y eso baja la tensión.<br>• Parte de que lo aprendido se puede <b>desaprender</b>: no se trata de encontrar culpables.<br>• Usa palabras simples que pueden compartir el fundador, los hijos y el personal.<br>• Termina en <b>acuerdos concretos</b> de cambio, no en charlas que quedan en la nada."},
  {t:"match", q:"Uní cada idea del AT con lo que permite en la empresa familiar.", pairs:[
   ["Las conductas se aprenden","Cambiar sin buscar culpables"],
@@ -704,7 +704,7 @@ lessons:[
  {t:"take", pts:["Cuentas separadas y sueldos según el puesto.","Utilidades para los dueños, sueldos para quienes trabajan.","Empezá registrando lo que hoy está mezclado."]}
 ]},
 { id:"p3", title:"Un diagnóstico integral", min:6, steps:[
- {t:"card", h:"Mirar la empresa desde varios ángulos", p:"Muchas veces el problema que se ve (bajan las ventas) tiene raíces en otro lado (dos socios que no se ponen de acuerdo). Por eso conviene diagnosticar la empresa familiar desde cuatro ángulos a la vez:<br>• <b>Personas:</b> vínculos, liderazgo, comunicación, clima.<br>• <b>Números:</b> rentabilidad, caja, costos, sueldos.<br>• <b>Aspectos legales:</b> sociedad, acuerdos entre socios, herencias, marcas.<br>• <b>Operación:</b> procesos, tecnología, clientes, proveedores.<br><span class='muted'>Kertész propone un esquema en esta línea, el modelo PALT.</span>"},
+ {t:"card", h:"Mirar la empresa desde varios ángulos", p:"Muchas veces el problema que se ve (bajan las ventas) tiene raíces en otro lado (dos socios que no se ponen de acuerdo). Por eso conviene diagnosticar la empresa familiar desde cuatro ángulos a la vez:<br>• <b>Personas:</b> vínculos, liderazgo, comunicación, clima.<br>• <b>Números:</b> rentabilidad, caja, costos, sueldos.<br>• <b>Aspectos legales:</b> sociedad, acuerdos entre socios, herencias, marcas.<br>• <b>Operación:</b> procesos, tecnología, clientes, proveedores."},
  {t:"match", q:"¿A qué ángulo corresponde cada problema?", pairs:[
   ["Dos hermanos no se hablan","Personas"],
   ["No hay flujo de caja proyectado","Números"],
@@ -952,8 +952,7 @@ function vRutas(){return `<div class="eyebrow">Catálogo</div><h1 style="font-si
 function vRuta(id){const p=PATHS.find(x=>x.id===id);if(!p)return vRutas();const x=pathPct(p);
  return `<button class="back" data-go="rutas">← Todas las rutas</button>
  <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Ruta${p.tag?" · "+esc(p.tag):""}</div><h1 style="font-size:30px;margin:4px 0">${esc(p.title)}</h1><div style="margin-bottom:10px">${esc(p.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones completadas</div></div></div>
- ${p.id==="at"?`<div class="card" style="padding:16px 18px;margin-top:16px;font-size:14px"><b>Referencia:</b> Kertész, R. <i>Manual para la empresa familiar</i>, Universidad de Flores, 2010, capítulos IV y V: «El análisis transaccional en las empresas familiares» (partes 1 y 2). El enfoque de Kertész se usa como referencia: las lecciones, ejemplos y ejercicios son de elaboración propia y no reemplazan la lectura del libro.</div>`:""}
- ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
+  ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
 
 function lessonList(c){const firstOpen=c.lessons.find(l=>!S.done[l.id]);
  return `<div class="lessonlist">${c.lessons.map((l,i)=>{const d=S.done[l.id];return `<button class="card lrow ${d?"done":""} ${firstOpen&&firstOpen.id===l.id?"next":""}" data-play="${l.id}"><div class="hex n">${d?"✓":i+1}</div><div><b style="color:var(--carbon)">${esc(l.title)}</b><div class="muted" style="font-size:13px">${l.min} min · ${l.steps.length} pasos${d?` · ${d.score}/${d.total} aciertos`:""}</div></div><span class="go">${d?"Repasar":"Empezar →"}</span></button>`;}).join("")}</div>`;}

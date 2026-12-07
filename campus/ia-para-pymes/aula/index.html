@@ -396,9 +396,10 @@ lessons:[
   ["Solo si el link es de un diario",0,"El tipo de sitio no garantiza nada: hay que leerlo."]]},
  {t:"take", pts:["Pedí fuentes y abrilas.","Contrastá con una fuente oficial o con alguien que sepa.","Desconfiá de la precisión sin respaldo."]}
 ]},
-{ id:"i42", title:"Buscar la mejor objeción", min:6, steps:[
+{ id:"i42", title:"Buscar la mejor objeción", min:7, steps:[
  {t:"card", h:"Usar la IA para pensar en contra", p:"Los asistentes tienden a darte la razón. Para decisiones importantes, dalo vuelta: pedile <b>la mejor objeción</b> a tu idea. «Voy a abrir una segunda sucursal en tal barrio. Actuá como un socio escéptico y dame las tres razones más fuertes para no hacerlo». Así ves riesgos que no estabas mirando."},
  {t:"card", h:"Otros pedidos útiles para pensar mejor", p:"• «¿Qué tendría que pasar para que esta decisión salga mal?»<br>• «¿Qué datos necesitaría para estar más seguro?»<br>• «Presentá dos alternativas que no estoy considerando»<br>• «Resumí los argumentos a favor y en contra en una tabla»"},
+ {t:"card", h:"El pre-mortem: imaginá que ya salió mal", p:"Antes de una decisión grande, pedile al asistente que razone desde el fracaso y que no se quede en un solo frente: «Es dentro de dos años y esta decisión salió mal. Recorré las seis áreas de mi empresa (rumbo, caja, mercado, equipo, aprendizaje y contexto) y en cada una decime la causa más probable del fracaso y una señal temprana que me avisaría. No te saltees ningún área, aunque parezca que no aplica». Obligarlo a pasar por las seis evita que te conteste solo sobre lo que preguntaste."},
  {t:"quiz", q:"Estás convencido de subir los precios 20 %. ¿Qué pedido te ayuda más a decidir bien?", o:[
   ["«Escribí un comunicado explicando por qué subimos 20 %»",0,"Te ayuda a comunicar, pero no a decidir."],
   ["«Actuá como un cliente frecuente y como mi contador: ¿qué objeciones tendrían a una suba del 20 %?»",1,"Exacto. Buscás las mejores objeciones antes de decidir."],
@@ -714,8 +715,7 @@ function vRutas(){return `<div class="eyebrow">Catálogo</div><h1 style="font-si
 function vRuta(id){const p=PATHS.find(x=>x.id===id);if(!p)return vRutas();const x=pathPct(p);
  return `<button class="back" data-go="rutas">← Todas las rutas</button>
  <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Ruta${p.tag?" · "+esc(p.tag):""}</div><h1 style="font-size:30px;margin:4px 0">${esc(p.title)}</h1><div style="margin-bottom:10px">${esc(p.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones completadas</div></div></div>
- ${p.id==="at"?`<div class="card" style="padding:16px 18px;margin-top:16px;font-size:14px"><b>Referencia:</b> Kertész, R. <i>Manual para la empresa familiar</i>, Universidad de Flores, 2010, capítulos IV y V: «El análisis transaccional en las empresas familiares» (partes 1 y 2). El enfoque de Kertész se usa como referencia: las lecciones, ejemplos y ejercicios son de elaboración propia y no reemplazan la lectura del libro.</div>`:""}
- ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
+  ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
 
 function lessonList(c){const firstOpen=c.lessons.find(l=>!S.done[l.id]);
  return `<div class="lessonlist">${c.lessons.map((l,i)=>{const d=S.done[l.id];return `<button class="card lrow ${d?"done":""} ${firstOpen&&firstOpen.id===l.id?"next":""}" data-play="${l.id}"><div class="hex n">${d?"✓":i+1}</div><div><b style="color:var(--carbon)">${esc(l.title)}</b><div class="muted" style="font-size:13px">${l.min} min · ${l.steps.length} pasos${d?` · ${d.score}/${d.total} aciertos`:""}</div></div><span class="go">${d?"Repasar":"Empezar →"}</span></button>`;}).join("")}</div>`;}
