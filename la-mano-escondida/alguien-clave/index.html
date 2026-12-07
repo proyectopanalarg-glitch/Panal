@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Se va alguien clave</title>
+<meta name="description" content="Simulá cuánto te cuesta que se vaya una persona clave de tu equipo. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const SEM=26;
+/* Modelo: se va una persona de la que depende una parte de la facturación (clientes que maneja,
+   algo que solo ella sabe hacer). Mientras la reemplazás, perdés una parte de esas ventas; la pérdida
+   es máxima al principio y vuelve a cero cuando el reemplazo rinde, `T` semanas después.
+   Los pagos variables bajan junto con las ventas. El costo de reemplazo se paga en la semana 2. */
+function simular(d,pal){
+  pal=pal||{};
+  const T=Math.max(1,Math.round(d.T*(pal.solapa?0.5:1))),perd=d.perd*(pal.documenta?0.5:1);
+  const varRatio=d.pagos*d.var/d.cobros;
+  const saldo=[],base=[];let s=d.caja,b=d.caja,perdida=0;
+  for(let t=1;t<=SEM;t++){
+    let entra=d.cobros,sale=d.pagos;
+    if(!pal.retiene&&t<=T){const f=1-(t-1)/T,v=d.cobros*d.dep*perd*f;entra-=v;sale-=v*varRatio;perdida+=v*(1-varRatio)}
+    if(!pal.retiene&&t===2)sale+=d.costo;
+    if(pal.retiene&&t===2)sale+=pal.bono;
+    s+=entra-sale;b+=d.cobros-d.pagos;saldo.push(s);base.push(b);
+  }
+  const total=pal.retiene?pal.bono:perdida+d.costo;
+  const roja=saldo.findIndex(v=>v<0);
+  return {saldo,base,perdida,total,min:Math.min(...saldo),roja:roja<0?null:roja+1,T};
+}
+const clase=(r,d)=>{const x=r.total/d.cobros;return x<0.5?0:x<1?1:x<2?2:3};
+const TX=["menos de media semana de ventas","entre media y una semana de ventas","entre una y dos semanas de ventas","más de dos semanas de ventas"];
+
+Panal.escenario({
+  serie:"Escenario 11",
+  causas:["un manejo gerencial que concentra todo en pocas personas", "falta de comunicación"],
+  titulo:"Se va alguien clave",
+  lede:"Una persona de tu equipo maneja clientes importantes o sabe hacer algo que nadie más sabe. Renuncia. ¿Cuánto te cuesta, en plata, hasta que alguien la reemplaza de verdad?",
+  campos:[
+    {id:"caja",tipo:"$",valor:5000000,label:"Plata disponible hoy",ayuda:"Bancos más efectivo."},
+    {id:"cobros",tipo:"$",valor:6000000,label:"Lo que cobrás en una semana normal",ayuda:"Todos los clientes juntos."},
+    {id:"pagos",tipo:"$",valor:5600000,label:"Lo que pagás en una semana normal",ayuda:"Todo, dividido por semana."},
+    {id:"var",tipo:"%",valor:50,label:"Parte de tus pagos que son variables",ayuda:"Lo que deja de gastarse si vendés menos."},
+    {id:"dep",tipo:"%",valor:25,label:"Cuánto de lo que facturás pasa por esa persona",ayuda:"Clientes que atiende, productos que solo ella sabe hacer."},
+    {id:"perd",tipo:"%",valor:40,label:"Cuánto de eso se pierde al principio",ayuda:"Clientes que se enfrían, pedidos que se atrasan, errores del que entra."},
+    {id:"costo",tipo:"$",valor:1500000,label:"Lo que cuesta reemplazarla",ayuda:"Búsqueda, capacitación, horas de otros enseñando."},
+    {id:"T",tipo:"chips",valor:12,label:"¿Cuánto tarda el reemplazo en rendir igual?",aria:"Tiempo de reemplazo",opciones:[[4,"Un mes"],[8,"Dos meses"],[12,"Tres meses"],[24,"Seis meses"]]}
+  ],
+  datos:g=>({caja:g("caja"),cobros:g("cobros"),pagos:g("pagos"),var:g("var"),dep:g("dep"),perd:g("perd"),costo:g("costo"),T:g("T")}),
+  base:d=>`Por esa persona pasan ${money(d.cobros*d.dep)} de facturación por semana. Al principio se te pierde el ${pctTxt(d.perd)} de eso, y la pérdida se va achicando hasta que el reemplazo rinde.`,
+  apuesta:{titulo:"¿Cuánto creés que te cuesta en total?",intro:"Contalo en semanas de ventas. Sin hacer cuentas.",
+    opciones:[["0","Menos de media semana"],["1","Entre media y una semana"],["2","Entre una y dos semanas"],["3","Más de dos semanas"]]},
+  tituloResultado:"Tu caja, los próximos seis meses",
+  leyenda:[["var(--honey)","Sin esa persona"],["var(--neg)","Semana en rojo"],["var(--gap)","Si se hubiera quedado"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r,d);
+    return `<span class="big neg">Te cuesta ${money(r.total)}: ${(r.total/d.cobros).toLocaleString("es-AR",{maximumFractionDigits:1})} semanas de ventas.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. El costo de la búsqueda se ve; el de las ventas que se enfrían, no.":"Es menos de lo que pensabas."}${r.roja?` Tu caja se pone roja en la semana ${r.roja}.`:""}</p>`},
+  kpis:(d,r)=>[[money(r.perdida),"de margen perdido mientras se reemplaza",true],[money(d.costo),"cuesta el reemplazo en sí"],[money(r.min),"el punto más bajo de tu caja",r.min<0]],
+  porque:(d,r)=>`<p><b>Lo caro no es reemplazar a la persona: es lo que se pierde mientras tanto.</b> Cuando el conocimiento o los clientes están en la cabeza de alguien, la empresa depende de esa persona tanto como de un cliente grande.</p>`,
+  tabla:{columnas:["Semana","Sin esa persona","Si se quedaba"],fila:i=>String(i+1)},
+  introPalancas:"Las dos primeras se hacen antes de que alguien se vaya. La tercera, en el momento.",
+  palancas:[
+    {id:"l1",titulo:"Tener documentado lo que hace",desc:"Procesos escritos, clientes con más de un contacto en la empresa. Lo que se pierde al principio baja a la mitad."},
+    {id:"l2",titulo:"Tener a alguien aprendiendo al lado",desc:"Una persona que ya conoce el trabajo, aunque no lo haga todos los días. El reemplazo tarda la mitad."},
+    {id:"l3",titulo:"Retenerla",desc:"Un bono, una mejora o mejores condiciones para que no se vaya. En la cuenta va como un pago único que evita la pérdida.",opt:"Te cuesta {bono}",opts:[{id:"bono",tipo:"$",valor:2500000}]}
+  ],
+  leerPalancas:(g,on)=>({documenta:on("l1"),solapa:on("l2"),retiene:on("l3"),bono:g("bono")}),
+  veredicto2:(d,r,r0)=>`<span class="big ${r.total<r0.total?"ok":"neg"}">Te cuesta ${money(r.total)}.</span><p>${r.total<r0.total?`Te ahorrás ${money(r0.total-r.total)} respecto de no haber hecho nada.`:`Es más caro que dejarla ir: ${money(r.total-r0.total)} de diferencia. Puede valer igual si se suman cosas que no están en la cuenta.`}</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.documenta)L.push(`<p><b>Documentar</b> cuesta horas hoy y ahorra plata mañana. Además sirve para delegar y para tomar vacaciones.</p>`);
+    if(pal.solapa)L.push(`<p><b>Tener a alguien al lado</b> es un costo fijo que se paga siempre, por las dudas. Se justifica en los puestos donde la dependencia es más alta.</p>`);
+    if(pal.retiene)L.push(`<p><b>Retener</b> compara una plata segura hoy con una pérdida posible. La cuenta no incluye lo que pasa con el resto del equipo si ven que se paga más solo al que amenaza con irse.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿quién en tu empresa sabe algo que nadie más sabe? Esa lista es tu riesgo de equipo.</p>`);
+    return L.join("")},
+  enlaces:[["../mejor-cliente/","Escenario 3: se va tu mejor cliente"]]
+});
+})();
+</script>
+</body></html>

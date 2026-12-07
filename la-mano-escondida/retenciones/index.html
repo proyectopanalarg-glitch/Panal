@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Las retenciones te dejan plata atrapada</title>
+<meta name="description" content="Simulá cuánta plata te queda atrapada como saldo a favor por las retenciones bancarias de Ingresos Brutos. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const MESES=12;
+/* Modelo: cada mes el banco te retiene IIBB sobre todo lo que se acredita en tus cuentas,
+   no solo sobre tus ventas. Si lo retenido supera el impuesto que te toca pagar, la diferencia
+   queda como saldo a favor: es tu plata, pero no la podés usar, y no se actualiza por inflación. */
+function simular(d,pal){
+  pal=pal||{};
+  const ret=pal.reduce?pal.alic:d.ret,otras=d.otras*(1-(pal.ordena||0));
+  const saldo=[],base=[];let s=0,b=0,erosion=0;
+  for(let t=1;t<=MESES;t++){
+    erosion+=s*d.inf;
+    s=Math.max(0,s+(d.ventas+otras)*ret-d.ventas*d.iibb);
+    b=Math.max(0,b+d.ventas*d.ret-d.ventas*d.iibb);
+    saldo.push(s);base.push(b);
+  }
+  return {saldo,base,fin:s,erosion,retMes:(d.ventas+otras)*ret,impMes:d.ventas*d.iibb};
+}
+const clase=(r,d)=>{const x=r.fin/d.ventas;return x<0.05?0:x<0.25?1:x<0.6?2:3};
+const TX=["casi nada","menos de una semana de ventas","entre una semana y medio mes de ventas","más de medio mes de ventas"];
+
+Panal.escenario({
+  serie:"Escenario 6",
+  causas:["falta de controles", "falta de asesoramiento"],
+  titulo:"Las retenciones te dejan plata atrapada",
+  lede:"El banco te retiene Ingresos Brutos sobre todo lo que entra a tu cuenta. Si te retienen más de lo que te toca pagar, la diferencia queda como saldo a favor: plata tuya que no podés usar.",
+  unidad:"mes",ejeTexto:"Saldo a favor acumulado mes a mes",
+  campos:[
+    {id:"ventas",tipo:"$",valor:30000000,label:"Lo que vendés por mes",ayuda:"Facturación mensual, sin IVA."},
+    {id:"otras",tipo:"$",valor:10000000,label:"Otras acreditaciones en tus cuentas, por mes",ayuda:"Préstamos, transferencias entre tus propias cuentas, cobros por cuenta de terceros: todo lo que entra y no es venta."},
+    {id:"ret",tipo:"%",valor:2.5,label:"Alícuota de retención bancaria de IIBB",ayuda:"Está en tus extractos o en el padrón de tu provincia. Varía mucho según el contribuyente."},
+    {id:"iibb",tipo:"%",valor:1.5,label:"Lo que te toca pagar de IIBB sobre tus ventas",ayuda:"Tu alícuota efectiva: impuesto del mes dividido ventas del mes."},
+    {id:"inf",tipo:"%",valor:2,label:"Inflación mensual que esperás",ayuda:"El saldo a favor no se actualiza: pierde valor cada mes."}
+  ],
+  datos:g=>({ventas:g("ventas"),otras:g("otras"),ret:g("ret"),iibb:g("iibb"),inf:g("inf")}),
+  base:d=>`Cada mes te retienen ${money((d.ventas+d.otras)*d.ret)} y te toca pagar ${money(d.ventas*d.iibb)}. ${(d.ventas+d.otras)*d.ret>d.ventas*d.iibb?`La diferencia, ${money((d.ventas+d.otras)*d.ret-d.ventas*d.iibb)} por mes, se acumula como saldo a favor.`:"Con estos números no se te acumula saldo a favor."}`,
+  apuesta:{titulo:"¿Cuánta plata creés que te queda atrapada al cabo de un año?",intro:"Sin hacer cuentas.",
+    opciones:[["0","Casi nada"],["1","Menos de una semana de ventas"],["2","Hasta medio mes de ventas"],["3","Más de medio mes de ventas"]]},
+  tituloResultado:"Tu saldo a favor, los próximos doce meses",
+  leyenda:[["var(--honey)","Saldo a favor acumulado"],["var(--gap)","Si solo te retuvieran sobre tus ventas"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r,d);
+    return `<span class="big">Al cabo de un año tenés ${money(r.fin)} atrapados.</span><p>Vos dijiste ${TX[+ap]}, y son ${TX[c]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. Casi nadie mira este número porque no aparece como un gasto.":"Es menos de lo que pensabas."}</p>`},
+  kpis:(d,r)=>[[money(r.fin),"de saldo a favor al final del año"],[money(r.erosion),"que pierde ese saldo por inflación en el año"],[pctTxt(d.otras/(d.ventas+d.otras)),"de lo que te retienen sale de plata que no es venta"]],
+  porque:(d,r)=>`<p><b>No es un gasto, pero funciona como uno.</b> No figura en el resultado, pero es plata que salió de tu caja y vuelve tarde o nunca, y mientras tanto la inflación se la come. La parte que viene de acreditaciones que no son ventas es la más fácil de atacar.</p>`,
+  tabla:{columnas:["Mes","Saldo a favor","Solo sobre ventas"],fila:i=>String(i+1)},
+  introPalancas:"Las dos se hacen con tu estudio contable: cada provincia tiene su trámite y sus requisitos.",
+  palancas:[
+    {id:"l1",titulo:"Pedir reducción o exclusión de la alícuota",desc:"Si acumulás saldo a favor de forma sistemática, la mayoría de las jurisdicciones tiene un trámite para bajar la alícuota de retención o excluirte por un tiempo.",opt:"Alícuota después del trámite {alic}",opts:[{id:"alic",valor:0.5}]},
+    {id:"l2",titulo:"Ordenar las acreditaciones que no son ventas",desc:"Revisás qué entra a cada cuenta: préstamos, movimientos entre cuentas propias y cobros de terceros. Tu estudio te puede decir cuáles se pueden canalizar o excluir.",opt:"Reducís {ord} de esas acreditaciones",opts:[{id:"ord",valor:60}]}
+  ],
+  leerPalancas:(g,on)=>({reduce:on("l1"),alic:g("alic"),ordena:on("l2")?g("ord"):0}),
+  veredicto2:(d,r,r0)=>`<span class="big ${r.fin<r0.fin?"ok":""}">Al cabo de un año quedan ${money(r.fin)} atrapados.</span><p>${r.fin<r0.fin?`Liberás ${money(r0.fin-r.fin)} respecto de no hacer nada.`:"No cambia."}</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.reduce)L.push(`<p><b>La reducción de alícuota</b> ataca el problema de raíz. El trámite lleva tiempo y suele tener vigencia limitada, así que hay que renovarlo.</p>`);
+    if(pal.ordena)L.push(`<p><b>Ordenar las acreditaciones</b> no cuesta nada más que atención. Muchas empresas pagan retenciones sobre su propia plata, moviéndola de una cuenta a otra.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿alguien en tu empresa mira el saldo a favor todos los meses? Con las retenciones y percepciones de IVA y Ganancias pasa algo parecido.</p>`);
+    return L.join("")},
+  pie:"Simulación educativa con números aproximados. No reemplaza el análisis de tu estudio contable sobre tu situación en cada jurisdicción.",
+  enlaces:[["../billetera/","Escenario 7: la caja como billetera"]]
+});
+})();
+</script>
+</body></html>

@@ -201,7 +201,7 @@ color-scheme:dark!important}}
   </section>
   <section style="display:grid;gap:14px">
     <div class="sec-h"><span class="serie">El primer escenario</span><h2>Lo que te conviene probar primero</h2></div>
-    <div class="f"><span class="t" id="resc_t"></span><span id="resc"></span></div>
+    <div class="f"><span class="t" id="resc_t"></span><span id="resc"></span><a id="resc_a" href="../../la-mano-escondida/" style="font-weight:700">Probalo con tus números en La Mano Escondida →</a></div>
   </section>
   <section style="display:grid;gap:14px">
     <div class="sec-h"><span class="serie">Tu próximo paso</span><h2 id="rprod_t"></h2></div>
@@ -280,6 +280,7 @@ const DIAG=[
  ["Tenés planilla: el paso es mirarla hacia adelante, semana por semana, y no solo hacia atrás.","Tenés los números; falta abrirlos por producto para ver cuál paga la fiesta y cuál la consume.","Tu tablero mide plata. Sumale una pregunta de gente: quién sabe qué y quién lo reemplaza.","Tenés tablero: el paso siguiente es leerlo en términos reales, no nominales.","Tenés tablero, pero si un cliente pesa demasiado, el tablero te muestra el riesgo y no te lo resuelve.","Con tus números podés saber en qué no competís por precio. Usalos antes que la lista del competidor."],
  ["Tu olfato te avisa que algo viene mal; los números te dicen cuándo y por cuánto.","Tu olfato te dice que el margen se achica. Ponerle números te dice dónde cortar.","Conocés a tu gente de memoria. El problema es que la empresa también la conoce solo de memoria.","Tenés buen olfato para el movimiento, pero el dólar no se huele: se calcula.","Sabés quién es tu mejor cliente. Lo que falta es medir cuánto te pega si se va.","La intuición te dice que bajes el precio. Los números te pueden mostrar que no hace falta."]
 ];
+const ESC_SIM=["atraso-cliente","inflacion-lista","alguien-clave","dolar","mejor-cliente","bajar-precio"]; // simulador de cada escenario en La Mano Escondida
 const ESC=[
  ["Atraso de un cliente grande","Simulá que tu cliente más grande te paga treinta días más tarde y mirá en qué semana se te pone roja la caja."],
  ["Inflación con lista fija","Mirá cuánto margen real perdés por cada mes que tu lista de precios queda quieta mientras los costos se mueven."],
@@ -316,7 +317,7 @@ function escenario(){return A.D}
 function result(){const nom=`${CORTO[H.perfil]} ${ORIG[A.O]} · ${DESV[A.D]}`;
  $("rnom").textContent=nom;$("rdiag").textContent=DIAG[A.I][A.D];$("rtono").textContent=TONO[A.O];
  $("rfoco").innerHTML=H.low.map((i,k)=>`<div class="f"><span class="n">Área ${k+1} a trabajar · ${H.sc[i]} de 100</span><span class="t">${AREAS[i].n}</span><span>${AREAS[i].rec}</span></div>`).join("");
- const e=ESC[escenario()];$("resc_t").textContent=e[0];$("resc").textContent=e[1];
+ const e=ESC[escenario()];$("resc_t").textContent=e[0];$("resc").textContent=e[1];$("resc_a").href="../../la-mano-escondida/"+ESC_SIM[escenario()]+"/";
  const p=PROD[H.perfil];$("rprod_t").textContent=p[0];$("rprod").textContent=p[1];
  window._res=`Mi ruta en Panal: ${nom}\n${DIAG[A.I][A.D]}\nÁreas a trabajar: ${H.low.map(i=>AREAS[i].n).join(" y ")}\nPrimer escenario: ${e[0]}\nPróximo paso: ${p[0]}\n${new URL("../../",location.href).href}eslabones/test/`;
  $("wa").href="https://wa.me/?text="+encodeURIComponent(`Mi perfil en Panal: ${nom}. Armá el tuyo en 5 minutos: ${new URL("../../",location.href).href}eslabones/test/`);

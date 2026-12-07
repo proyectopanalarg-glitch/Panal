@@ -1,0 +1,130 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · ¿Llegás con el aguinaldo?</title>
+<meta name="description" content="Simulá cómo te queda la caja con el aguinaldo, las cargas sociales y la cobranza floja de las fiestas. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money}=Panal.U;
+const MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIA=864e5;
+const d0=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate());
+const largo=x=>`${x.getDate()} de ${MES[x.getMonth()]}`;
+const cortoF=x=>`${x.getDate()}/${x.getMonth()+1}`;
+const APORTES=0.17; // aportes del trabajador: jubilación 11% + PAMI 3% + obra social 3%
+
+/* Calendario: próximo aguinaldo (30/6 o 18/12), cargas alrededor del 10 del mes siguiente,
+   período flojo de cobranza desde 3 días después del aguinaldo hasta un mes después.
+   Si falta mucho para el aguinaldo, la simulación arranca dos semanas antes. */
+function calendario(hoy){
+  hoy=d0(hoy||new Date());
+  const y=hoy.getFullYear();
+  const sac=[new Date(y,5,30),new Date(y,11,18),new Date(y+1,5,30)].find(c=>c>=hoy);
+  const dic=sac.getMonth()===11;
+  const cargas=new Date(sac.getFullYear()+(dic?1:0),dic?0:6,10);
+  const flojoIni=new Date(sac.getTime()+3*DIA),flojoFin=new Date(sac.getTime()+30*DIA);
+  let lunes=new Date(hoy.getTime()-((hoy.getDay()+6)%7)*DIA);
+  let semDe=f=>Math.floor((d0(f)-lunes)/(7*DIA));
+  const lejos=semDe(sac)>6;
+  if(lejos)lunes=new Date(lunes.getTime()+(semDe(sac)-2)*7*DIA);
+  semDe=f=>Math.floor((d0(f)-lunes)/(7*DIA));
+  const n=Math.min(30,Math.max(8,semDe(cargas)+4));
+  const sem=[];for(let i=0;i<n;i++){const ini=new Date(lunes.getTime()+i*7*DIA),fin=new Date(ini.getTime()+6*DIA);sem.push({ini,fin,flojo:fin>=flojoIni&&ini<=flojoFin})}
+  return {hoy,sac,dic,cargas,sem,iSac:semDe(sac),iCar:semDe(cargas),n,lejos,inicio:lunes};
+}
+const CAL=calendario();
+
+function simular(d,pal){
+  pal=pal||{};
+  const C=CAL,n=C.n,bruto=d.masa*0.5,neto=bruto*(1-APORTES),cargas=bruto*(APORTES+d.contrib);
+  const saldo=[],base=[],cob=[],pag=[];
+  for(let i=0;i<n;i++)cob.push(C.sem[i].flojo?d.cobros*(1-d.caida):d.cobros);
+  const perdidos=C.sem.reduce((a,s)=>a+(s.flojo?d.cobros*d.caida:0),0);
+  let costoDto=0;
+  if(pal.adelanto){for(let i=0;i<n;i++)if(C.sem[i].flojo){const g=d.cobros*d.caida*pal.adel;costoDto+=g*pal.dto;cob[i]+=g*(1-pal.dto)}}
+  for(let i=0;i<n;i++)pag.push(d.pagos);
+  let ahorro=0;
+  if(pal.compras){const flo=[];for(let i=0;i<n;i++)if(C.sem[i].flojo){const r=d.pagos*pal.comp*0.5;pag[i]-=r;ahorro+=r;flo.push(i)}
+    const ult=flo.length?flo[flo.length-1]:-1;const rep=[ult+1,ult+2].filter(i=>i<n&&i>=0);rep.forEach(i=>pag[i]+=ahorro/rep.length)}
+  let s=d.caja,b=d.caja,intereses=0;
+  for(let i=0;i<n;i++){
+    let sale=pag[i];
+    if(i===C.iSac)sale+=neto;
+    if(i===C.iCar)sale+=cargas;
+    if(pal.descubierto&&s<0){const it=-s*pal.tasa/4.33;intereses+=it;sale+=it}
+    s+=cob[i]-sale;b+=d.cobros-d.pagos;saldo.push(s);base.push(b);
+  }
+  const min=Math.min(...saldo),iMin=saldo.indexOf(min),roja=saldo.findIndex(v=>v<0);
+  return {saldo,base,min,iMin,roja:roja<0?null:roja,bruto,neto,cargas,perdidos,costoDto,ahorro,intereses};
+}
+function clase(min,pagos){if(min>=pagos)return 0;if(min>=0)return 1;if(min>-pagos)return 2;return 3}
+const CTXT=["holgada","justa","un poco corta","bastante corta"];
+
+Panal.escenario({
+  serie:"Escenario 2",
+  causas:["falta de planeamiento", "financiación inadecuada"],
+  titulo:"¿Llegás con el aguinaldo?",
+  lede:"Se viene el aguinaldo justo cuando los clientes empiezan a pagar más lento. Antes de mirar el resultado, vas a apostar cómo te va a quedar la caja.",
+  introDatos:"Con un número aproximado alcanza. Vienen cargados con un ejemplo; cambialos por los tuyos.",
+  campos:[
+    {id:"caja",tipo:"$",valor:6000000,label:"Plata disponible hoy",ayuda:"Bancos más efectivo."},
+    {id:"cobros",tipo:"$",valor:6000000,label:"Lo que cobrás en una semana normal",ayuda:"Todos los clientes juntos."},
+    {id:"pagos",tipo:"$",valor:5600000,label:"Lo que pagás en una semana normal",ayuda:"Todo, incluidos los sueldos de cada mes, pero sin el aguinaldo."},
+    {id:"masa",tipo:"$",valor:8000000,label:"Suma de los sueldos brutos de un mes",ayuda:"Tomá el mejor mes del semestre de cada persona. El aguinaldo es la mitad."},
+    {id:"caida",tipo:"%",valor:30,label:"Cuánto bajan tus cobros en el período flojo",ayuda:"Fiestas y primera quincena de enero.",ayudaId:"flojoTxt"},
+    {id:"contrib",tipo:"%",valor:24,label:"Cargas sociales a cargo de la empresa",ayuda:"Aproximado: depende de tu actividad y convenio. Confirmalo con tu estudio contable."}
+  ],
+  datos:g=>({caja:g("caja"),cobros:g("cobros"),pagos:g("pagos"),masa:g("masa"),caida:g("caida"),contrib:g("contrib")}),
+  base:d=>{const C=CAL,bruto=d.masa*0.5;
+    return (C.lejos?`Faltan varias semanas para el aguinaldo: la simulación arranca el ${largo(C.inicio)}. En "Plata disponible" cargá lo que calculás tener ese día. `:"")+
+      `Tu aguinaldo cuesta ${money(bruto*(1+d.contrib))} en total: ${money(bruto*(1-APORTES))} de neto a tu gente el ${largo(C.sac)} y ${money(bruto*(APORTES+d.contrib))} de cargas alrededor del ${largo(C.cargas)} (la fecha exacta depende de tu CUIT).`},
+  apuesta:{titulo:"¿Cómo creés que te queda la caja en la semana más ajustada?",intro:"Lo primero que te sale, sin hacer cuentas.",
+    opciones:[["0","Holgada"],["1","Llego justo"],["2","Me falta un poco"],["3","Me falta bastante"]],
+    nota:"Holgada: te sobra más de una semana de pagos. Justo: te sobra menos que eso. Un poco: te falta menos de una semana de pagos. Bastante: te falta más."},
+  tituloResultado:"Tu caja, las próximas semanas",
+  leyenda:[["var(--honey)","Tu caja"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin aguinaldo ni período flojo"],["var(--sunk)","Período flojo"]],
+  grafico:{etiqueta:i=>cortoF(CAL.sem[i].ini),titulo:i=>`Semana del ${cortoF(CAL.sem[i].ini)}`,marca:i=>i===CAL.iSac?"SAC":i===CAL.iCar?"cargas":"",sombra:i=>CAL.sem[i].flojo},
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r.min,d.pagos),w=CAL.sem[r.iMin];
+    const msj=c===+ap?"Le pegaste.":c>+ap?"Te queda más ajustada de lo que pensabas. Esa diferencia es lo que conviene mirar.":"Te queda mejor de lo que pensabas, pero mirá en qué semana está el punto más bajo.";
+    return (r.min<0?`<span class="big neg">Te faltan ${money(-r.min)} en la semana del ${largo(w.ini)}.</span>`:`<span class="big ok">Llegás: en la semana más ajustada te quedan ${money(r.min)}.</span>`)+
+      `<p>Apostaste a que quedaba ${CTXT[+ap]} y queda ${CTXT[c]}. ${msj}</p>`},
+  kpis:(d,r)=>[[money(r.neto),`de aguinaldo neto, el ${largo(CAL.sac)}`],[money(r.cargas),`de cargas, alrededor del ${largo(CAL.cargas)}`],[money(r.perdidos),"que cobrás más tarde por el período flojo"]],
+  porque:(d,r)=>{const w=CAL.sem[r.iMin],P=[];
+    if(r.iMin>CAL.iSac)P.push(`<p><b>La semana más dura no es la del aguinaldo.</b> Es la del ${largo(w.ini)}: para entonces ya pagaste el aguinaldo, te vienen las cargas y llevás varias semanas cobrando menos. La mayoría mira el ${largo(CAL.sac)} y se olvida del mes siguiente.</p>`);
+    else P.push(`<p><b>La semana más dura es la del aguinaldo.</b> Ahí se junta el pago con la cobranza normal de la semana, sin colchón.</p>`);
+    P.push(`<p>Para el próximo aguinaldo, apartar ${money(r.bruto*(1+d.contrib)/6)} por mes alcanza para cubrirlo entero, cargas incluidas. No es plata extra: es la misma, pagada de a poco.</p>`);
+    return P.join("")},
+  tabla:{columnas:["Semana del","Tu caja","Sin aguinaldo"],fila:i=>{const s=CAL.sem[i];return `${cortoF(s.ini)}${i===CAL.iSac?" · aguinaldo":""}${i===CAL.iCar?" · cargas":""}${s.flojo?" · flojo":""}`}},
+  introPalancas:"Pagar el aguinaldo fuera de fecha no es una opción: es una obligación con fecha fija. Lo que sí podés mover es todo lo demás.",
+  palancas:[
+    {id:"l1",titulo:"Ofrecer descuento por pronto pago",desc:"Parte de los clientes que te iban a pagar después de las fiestas te pagan en fecha, a cambio de un descuento.",opt:"Acepta {adel} de esos cobros, con {dto} de descuento",opts:[{id:"adel",valor:40},{id:"dto",valor:5}]},
+    {id:"l2",titulo:"Postergar compras de mercadería",desc:"Comprás menos durante el período flojo y reponés después. Sirve si tenés stock; si no, te quedás sin qué vender.",opt:"Parte de tus pagos que son compras {comp}, recortadas a la mitad",opts:[{id:"comp",valor:40}]},
+    {id:"l3",titulo:"Usar el descubierto del banco",desc:"Cubrís el rojo con el acuerdo de giro en descubierto. Es caro, pero dura pocas semanas.",opt:"Tasa {tasa} por mes",opts:[{id:"tasa",valor:5}]}
+  ],
+  leerPalancas:(g,on)=>({adelanto:on("l1"),adel:g("adel"),dto:g("dto"),compras:on("l2"),comp:g("comp"),descubierto:on("l3"),tasa:g("tasa")}),
+  veredicto2:(d,r,r0,pal)=>r.min>=0?`<span class="big ok">Llegás: el punto más bajo queda en ${money(r.min)}.</span>`
+    :pal.descubierto?`<span class="big">Cubrís el rojo con el descubierto.</span><p>Necesitás un acuerdo de al menos ${money(-r.min)} y te cuesta unos ${money(r.intereses)} de intereses.</p>`
+    :`<span class="big neg">Igual te faltan ${money(-r.min)} en la semana del ${largo(CAL.sem[r.iMin].ini)}.</span>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.adelanto)L.push(`<p><b>El pronto pago</b> te cuesta ${money(r.costoDto)}. Sale caro si lo comparás con tu margen, pero barato si lo comparás con el descubierto. Funciona solo con clientes que tienen la plata y quieren usarla.</p>`);
+    if(pal.compras)L.push(`<p><b>Postergar compras</b> te da ${money(r.ahorro)} de aire en el período flojo, pero los tenés que reponer apenas termina. Si te quedás sin stock en enero, perdés ventas.</p>`);
+    if(pal.descubierto)L.push(`<p><b>El descubierto</b> es la palanca más cara, pero la más rápida. Sirve para pocas semanas. Si lo necesitás todos los años en la misma fecha, el problema no es financiero: es que no se apartó la plata durante el semestre.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> el aguinaldo tiene fecha fija desde hace décadas. Si cada diciembre es una sorpresa, lo que falta no es plata sino un flujo de fondos que mire más allá del mes.</p>`);
+    return L.join("")},
+  enlaces:[["../atraso-cliente/","Escenario 1: tu cliente grande te paga tarde"]],
+  pie:"Simulación educativa con números aproximados: no reemplaza un flujo de fondos con los datos reales de tu empresa ni la liquidación de tu estudio contable.",
+  alIniciar:$=>{if(!CAL.dic){$("lede").textContent="Se viene el aguinaldo de mitad de año y, después, las cargas sociales. Antes de mirar el resultado, vas a apostar cómo te va a quedar la caja.";$("flojoTxt").textContent="Por ejemplo, vacaciones de invierno. Si tu cobranza no baja, poné 0.";$("caida").value="0"}},
+  expone:{calendario,CAL}
+});
+})();
+</script>
+</body></html>

@@ -1,0 +1,82 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Sube el dólar</title>
+<meta name="description" content="Simulá cuánto margen perdés si sube el dólar y tus precios tardan en acompañar. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const MESES=6;
+/* Modelo: el dólar salta `s` en el mes 1. Los costos atados al dólar suben en esa proporción.
+   Los precios se ajustan después de `dem` meses y trasladan `tr` del mayor costo.
+   Se vende la misma cantidad (si subís precios podés vender menos: no está en la cuenta). */
+function simular(d,pal){
+  pal=pal||{};
+  const dem=pal.inmediato?0:d.dem;
+  const saldo=[],base=[];let perdida=0;
+  const g0=d.ventas*(1-d.cd-d.ov)-d.fijos;
+  for(let t=1;t<=MESES;t++){
+    const cubierto=pal.cubre&&t<=2?pal.cub:0;
+    const costoDol=d.ventas*d.cd*(1+d.s*(1-cubierto));
+    const precio=t>dem?1+d.cd*d.s*d.tr:1;
+    const gan=d.ventas*precio-costoDol-d.ventas*d.ov-d.fijos;
+    saldo.push(gan);base.push(g0);perdida+=g0-gan;
+  }
+  return {saldo,base,perdida,g0,primer:g0-saldo[0],min:Math.min(...saldo)};
+}
+const clase=r=>{const x=r.primer/r.g0;return x<0.1?0:x<0.3?1:x<0.6?2:3};
+const TX=["menos del 10%","entre 10% y 30%","entre 30% y 60%","más del 60%"];
+
+Panal.escenario({
+  serie:"Escenario 9",
+  causas:["falta de información", "falta de controles"],
+  titulo:"Sube el dólar y tus precios tardan en acompañar",
+  lede:"Parte de tus costos está atada al dólar. El dólar salta y tus precios tardan en moverse. ¿Cuánto margen se te va en el medio?",
+  unidad:"mes",ejeTexto:"Ganancia mensual",
+  campos:[
+    {id:"ventas",tipo:"$",valor:20000000,label:"Lo que vendés por mes",ayuda:"Facturación mensual."},
+    {id:"cd",tipo:"%",valor:30,label:"Cuánto de cada venta son costos atados al dólar",ayuda:"Mercadería importada, insumos que se cotizan en dólares, licencias."},
+    {id:"ov",tipo:"%",valor:25,label:"Otros costos variables",ayuda:"Lo variable que no se mueve con el dólar."},
+    {id:"fijos",tipo:"$",valor:5000000,label:"Gastos fijos por mes",ayuda:"Sueldos, alquiler, servicios."},
+    {id:"tr",tipo:"%",valor:100,label:"Cuánto del mayor costo podés pasar a precio",ayuda:"100 si el mercado lo acepta entero; menos si tus clientes no te siguen."},
+    {id:"s",tipo:"chips",valor:15,label:"¿Cuánto sube el dólar?",aria:"Suba del dólar",opciones:[[10,"10%"],[15,"15%"],[25,"25%"],[40,"40%"]]},
+    {id:"dem",tipo:"chips",valor:1,label:"¿Cuánto tardás en ajustar precios?",aria:"Demora en ajustar",opciones:[[0,"Nada"],[1,"Un mes"],[2,"Dos meses"],[3,"Tres meses"]]}
+  ],
+  datos:g=>({ventas:g("ventas"),cd:g("cd"),ov:g("ov"),fijos:g("fijos"),tr:g("tr"),s:g("s")/100,dem:g("dem")}),
+  base:d=>`Hoy ganás ${money(d.ventas*(1-d.cd-d.ov)-d.fijos)} por mes. Con el dólar ${pctTxt(d.s)} más arriba, tus costos atados al dólar suben ${money(d.ventas*d.cd*d.s)} por mes.`,
+  apuesta:{titulo:"¿Cuánto de tu ganancia creés que se come el primer mes?",intro:"Sin hacer cuentas.",
+    opciones:[["0","Menos del 10%"],["1","Entre 10% y 30%"],["2","Entre 30% y 60%"],["3","Más del 60%"]]},
+  tituloResultado:"Tu ganancia, los próximos seis meses",
+  leyenda:[["var(--honey)","Con la suba"],["var(--neg)","Mes con pérdida"],["var(--gap)","Sin la suba"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r);
+    return `<span class="big neg">El primer mes perdés ${money(r.primer)}: el ${pctTxt(r.primer/r.g0)} de tu ganancia.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. El dólar pega sobre el costo, pero se mide contra la ganancia, que es mucho más chica.":"Es menos de lo que pensabas."}</p>`},
+  kpis:(d,r)=>[[money(r.perdida),"de ganancia perdida en seis meses",r.perdida>0],[money(r.primer),"te come el primer mes",true],[pctTxt(d.cd),"de tus ventas están atadas al dólar"]],
+  porque:(d,r)=>d.tr<1?`<p><b>Si no trasladás todo, la pérdida queda para siempre.</b> Cada mes perdés ${money(d.ventas*d.cd*d.s*(1-d.tr))}, no solo mientras demorás el ajuste.</p>`
+    :`<p><b>Un ${pctTxt(d.s)} de dólar no es un ${pctTxt(d.s)} de tu ganancia.</b> Como el costo es mucho más grande que la ganancia, una suba chica del costo se come una parte grande del resultado mientras no ajustás.</p>`,
+  tabla:{columnas:["Mes","Con la suba","Sin la suba"],fila:i=>String(i+1)},
+  introPalancas:"Ninguna es gratis: la cobertura cuesta plata y el ajuste inmediato puede costar clientes.",
+  palancas:[
+    {id:"l1",titulo:"Tener cubierta parte de la exposición",desc:"Stock comprado antes de la suba, o dólares guardados para reponer. Durante dos meses, esa parte sigue al precio viejo.",opt:"Cubrís {cub} de tus costos en dólares",opts:[{id:"cub",valor:50}]},
+    {id:"l2",titulo:"Ajustar precios en el momento",desc:"Trasladás la suba ese mismo mes. Protege el margen, pero si tus competidores esperan, podés perder ventas."}
+  ],
+  leerPalancas:(g,on)=>({cubre:on("l1"),cub:g("cub"),inmediato:on("l2")}),
+  veredicto2:(d,r,r0)=>`<span class="big ${r.perdida<=0?"ok":""}">Perdés ${money(Math.max(0,r.perdida))} en seis meses.</span><p>${r.perdida<r0.perdida?`Recuperás ${money(r0.perdida-r.perdida)} respecto de no hacer nada.`:""}</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.cubre)L.push(`<p><b>Cubrirse</b> tiene un costo aunque no se vea: plata inmovilizada en stock o en dólares, que podría estar trabajando en otra cosa.</p>`);
+    if(pal.inmediato)L.push(`<p><b>Ajustar en el momento</b> resuelve tu margen y le pasa el problema a tu cliente. Funciona si no tiene a quién más comprarle.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿sabés qué parte de tus costos se mueve con el dólar? Sin ese número no sabés cuánto subir, ni cuándo.</p>`);
+    return L.join("")},
+  enlaces:[["../bajar-precio/","Escenario 10: bajar el precio"]]
+});
+})();
+</script>
+</body></html>

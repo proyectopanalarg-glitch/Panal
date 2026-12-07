@@ -1,0 +1,29 @@
+# Motor de escenarios · La Mano Escondida
+
+Los escenarios comparten dos archivos:
+
+- `motor.css`: los estilos de todos los escenarios.
+- `motor.js`: arma los cuatro pasos (datos → apuesta → resultado → palancas), lee los campos, dibuja el gráfico y la tabla y recalcula cuando algo cambia.
+
+Cada escenario es una carpeta con un `index.html` chico. La página carga el motor y le pasa su configuración con `Panal.escenario({...})`. El motor no sabe nada de aguinaldos ni de clientes: el contenido y la cuenta los pone el escenario.
+
+## Para sumar un escenario nuevo
+
+1. Copiá la carpeta de un escenario existente (por ejemplo `atraso-cliente/`) con otro nombre.
+2. Cambiá el `<title>` y la descripción del `<head>`.
+3. En la configuración, cambiá:
+   - `serie`, `titulo`, `lede`: los textos de arriba.
+   - `campos`: los números que carga el dueño. `tipo` es `"$"`, `"%"` o `"chips"`.
+   - `datos`: arma el objeto `d` con los valores de los campos.
+   - `simular(d, pal)`: la cuenta. Tiene que devolver al menos `saldo` y `base` (arrays con el saldo de caja de cada semana, con y sin el problema).
+   - `apuesta`: la pregunta de antes de mirar y sus opciones.
+   - `veredicto`, `kpis`, `porque`, `tabla`: cómo se cuenta el resultado.
+   - `palancas`, `leerPalancas`, `veredicto2`, `lectura`: qué puede hacer el dueño y qué le cuesta.
+4. Agregá la tarjeta del escenario en `la-mano-escondida/index.html`.
+
+## Reglas
+
+- Todo se calcula en el navegador. No se envía, no se guarda y no se usa `localStorage`.
+- Sin autores nombrados y sin las palabras prohibidas del proyecto.
+- Ninguna palanca puede sugerir incumplir una obligación legal (pagar sueldos o aguinaldo fuera de término, no pagar cargas, etc.).
+- Si cambiás `motor.js`, probá todos los escenarios: un cambio ahí los afecta a todos.

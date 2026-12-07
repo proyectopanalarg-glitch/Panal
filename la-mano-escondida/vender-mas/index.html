@@ -1,0 +1,87 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Vendés más y te quedás sin caja</title>
+<meta name="description" content="Simulá qué le pasa a tu caja cuando vendés más: el crecimiento se paga antes de cobrarse. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const SEM=16;
+/* Modelo: desde la semana 1 vendés `g` más. Para eso comprás más mercadería y además subís el stock
+   en proporción. A los proveedores les pagás `lp` semanas después de comprar; a vos te pagan `lc`
+   semanas después de vender. Mientras tanto, la diferencia la pone tu caja. */
+function simular(d,pal){
+  pal=pal||{};
+  const lc=Math.round((pal.cobra?d.cobro/2:d.cobro)/7),lp=Math.round((d.pago+(pal.prov?15:0))/7),sw=d.stock/7;
+  const g=t=>t<1?0:(pal.escalon&&t<=8?d.g/2:d.g);
+  const venta=t=>d.ventas*(1+g(t));
+  const compra=t=>{let c=d.ventas*d.costo*(1+g(t));if(t===1)c+=sw*d.ventas*d.costo*g(1);if(pal.escalon&&t===9)c+=sw*d.ventas*d.costo*(d.g-d.g/2);return c};
+  const dto=pal.cobra?pal.dto:0;
+  const saldo=[],base=[];let s=d.caja,b=d.caja;
+  for(let t=1;t<=SEM;t++){
+    const entra=venta(t-lc)*(1-dto),sale=compra(t-lp)+d.fijos;
+    s+=entra-sale;b+=d.ventas*(1-d.costo)-d.fijos;saldo.push(s);base.push(b);
+  }
+  const min=Math.min(...saldo),iMin=saldo.indexOf(min),roja=saldo.findIndex(v=>v<0);
+  // capital de trabajo extra = más stock + más ventas por cobrar − más compras por pagar
+  const ct=sw*d.ventas*d.costo*d.g+d.ventas*d.g*Math.round(d.cobro/7)-d.ventas*d.costo*d.g*Math.round(d.pago/7);
+  return {saldo,base,min,iMin,roja:roja<0?null:roja+1,extra:d.ventas*d.g*(1-d.costo),ct,costoDto:d.ventas*(1+d.g)*dto};
+}
+const clase=(r,d)=>r.min>=d.caja*0.97?0:r.min>=0?1:2;
+const TX=["que subía desde el principio","que bajaba un poco y después subía","que se ponía roja un tiempo"];
+
+Panal.escenario({
+  serie:"Escenario 4",
+  causas:["financiación inadecuada", "falta de planeamiento"],
+  titulo:"Vendés más y te quedás sin caja",
+  lede:"Te sale un cliente grande, o una temporada buena, y vendés bastante más. Ganás más plata. ¿Qué le pasa a tu caja las primeras semanas?",
+  campos:[
+    {id:"caja",tipo:"$",valor:3000000,label:"Plata disponible hoy",ayuda:"Bancos más efectivo."},
+    {id:"ventas",tipo:"$",valor:6000000,label:"Lo que vendés en una semana normal",ayuda:"Facturación semanal."},
+    {id:"costo",tipo:"%",valor:60,label:"Cuánto de cada venta es costo de mercadería o insumos",ayuda:"Si vendés $100 y la mercadería te costó $60, poné 60."},
+    {id:"fijos",tipo:"$",valor:1900000,label:"Gastos fijos por semana",ayuda:"Sueldos, alquiler, servicios: lo que pagás vendas o no."},
+    {id:"cobro",tipo:"n",valor:30,label:"Días que tardás en cobrar",ayuda:"Promedio de tus clientes."},
+    {id:"pago",tipo:"n",valor:15,label:"Días que tardás en pagarles a tus proveedores",ayuda:"Promedio."},
+    {id:"stock",tipo:"n",valor:30,label:"Días de venta que tenés en stock",ayuda:"Si no tenés stock porque fabricás a pedido, poné 0."},
+    {id:"g",tipo:"chips",valor:30,label:"¿Cuánto más vendés?",aria:"Aumento de ventas",opciones:[[10,"10% más"],[20,"20% más"],[30,"30% más"],[50,"50% más"]]}
+  ],
+  datos:g=>({caja:g("caja"),ventas:g("ventas"),costo:g("costo"),fijos:g("fijos"),cobro:g("cobro"),pago:g("pago"),stock:g("stock"),g:g("g")/100}),
+  base:d=>`Hoy cada semana te quedan ${money(d.ventas*(1-d.costo)-d.fijos)}. Vendiendo ${pctTxt(d.g)} más, ganás ${money(d.ventas*d.g*(1-d.costo))} extra por semana. Cobrás a ${d.cobro} días y pagás a ${d.pago}.`,
+  apuesta:{titulo:"¿Qué creés que le pasa a tu caja las primeras semanas?",intro:"Lo primero que te sale. Pensá que estás vendiendo más y ganando más.",
+    opciones:[["0","Sube desde el principio"],["1","Baja un poco y después sube"],["2","Se pone roja un tiempo"]]},
+  tituloResultado:"Tu caja, los próximos cuatro meses",
+  leyenda:[["var(--honey)","Vendiendo más"],["var(--neg)","Semana en rojo"],["var(--gap)","Vendiendo lo mismo que hoy"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r,d);
+    return (r.roja?`<span class="big neg">Se pone roja en la semana ${r.roja}, y toca ${money(r.min)}.</span>`:r.min<d.caja*0.97?`<span class="big">Baja hasta ${money(r.min)} en la semana ${r.iMin+1} y después sube.</span>`:`<span class="big ok">Sube desde el principio.</span>`)+
+      `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es peor de lo que pensabas, y es lo más común: casi todos esperan que vender más traiga plata enseguida.":"Es mejor de lo que pensabas."}</p>`},
+  kpis:(d,r)=>[[money(r.extra),"de ganancia extra por semana, cuando se acomoda"],[money(r.ct),"de capital de trabajo que necesitás para crecer: más stock y más plata en la calle"],[money(r.min),"el punto más bajo de tu caja",r.min<0]],
+  porque:(d,r)=>`<p><b>Ganar más y tener menos plata no es una contradicción.</b> Primero comprás más mercadería y subís el stock, y se la pagás al proveedor a los ${d.pago} días. Las ventas nuevas te las pagan a los ${d.cobro}. En el medio, el crecimiento lo financia tu caja. Una empresa rentable puede quedarse sin plata justo cuando mejor le va.</p>`,
+  tabla:{columnas:["Semana","Vendiendo más","Como hoy"],fila:i=>String(i+1)},
+  introPalancas:"El crecimiento es bueno; el problema es cómo se financia. Probá cada palanca.",
+  palancas:[
+    {id:"l1",titulo:"Cobrar más rápido",desc:"Ofrecés un descuento a los clientes que pagan antes: el plazo de cobro baja a la mitad.",opt:"Descuento {dto} sobre las ventas",opts:[{id:"dto",valor:3}]},
+    {id:"l2",titulo:"Pedirles más plazo a tus proveedores",desc:"Les pagás 15 días más tarde. Si les comprás más, tenés más con qué negociar.",opt:""},
+    {id:"l3",titulo:"Crecer en dos escalones",desc:"Las primeras ocho semanas tomás solo la mitad del crecimiento, y el resto después."}
+  ],
+  leerPalancas:(g,on)=>({cobra:on("l1"),dto:g("dto"),prov:on("l2"),escalon:on("l3")}),
+  veredicto2:(d,r)=>r.roja?`<span class="big neg">Igual se pone roja, en la semana ${r.roja}.</span><p>El punto más bajo queda en ${money(r.min)}.</p>`:`<span class="big ok">Con esto no se pone roja.</span><p>El punto más bajo queda en ${money(r.min)}.</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.cobra)L.push(`<p><b>Cobrar más rápido</b> te cuesta ${money(r.costoDto)} por semana en descuentos: casi siempre más de lo que parece. Compará ese número con la ganancia extra de ${money(r.extra)}.</p>`);
+    if(pal.prov)L.push(`<p><b>Más plazo de los proveedores</b> es la palanca más barata si la relación lo banca. Es financiamiento sin tasa explícita, pero tiene un precio: la próxima negociación.</p>`);
+    if(pal.escalon)L.push(`<p><b>Crecer en escalones</b> reparte el esfuerzo de caja. Ganás menos al principio, pero no ponés en riesgo la empresa por una buena noticia.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> antes de aceptar un pedido grande, ¿sabés cuánta caja te consume hasta cobrarlo? Ese número define si lo podés tomar, no el margen.</p>`);
+    return L.join("")},
+  enlaces:[["../estado/","Escenario 5: venderle al Estado"]]
+});
+})();
+</script>
+</body></html>

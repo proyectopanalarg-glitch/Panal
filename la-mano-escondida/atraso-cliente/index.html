@@ -1,0 +1,85 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Si tu cliente grande te paga tarde</title>
+<meta name="description" content="Simulá qué le pasa a tu caja si tu cliente más grande te paga 15, 30, 45 o 60 días más tarde. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const SEM=13;
+/* Modelo: el cliente sigue comprando igual, pero cada cobro llega `sem` semanas más tarde.
+   Durante las primeras `sem` semanas no entra nada de ese cliente; después se normaliza.
+   La plata no se pierde: queda financiando al cliente (capital de trabajo inmovilizado). */
+function simular(d,pal){
+  pal=pal||{};
+  const saldo=[],base=[];let s=d.caja,b=d.caja;
+  const cli=d.cobros*d.share,resto=d.cobros-cli,meses=d.dias/30;
+  const desc=pal.adelanto?Math.min(0.9,pal.tasa*meses):0;
+  const pagosSem=d.pagos*(1-(pal.recorte||0));
+  for(let t=1;t<=SEM;t++){
+    const entraCli=pal.adelanto?cli*(1-desc):(t<=d.sem?0:cli);
+    let sale=pagosSem;if(pal.estirar&&t<=2)sale=pagosSem*(1-pal.prov);
+    s+=resto+entraCli-sale;b+=d.cobros-d.pagos;saldo.push(s);base.push(b);
+  }
+  const roja=saldo.findIndex(v=>v<0);
+  return {saldo,base,roja:roja<0?null:roja+1,min:Math.min(...saldo),inmov:pal.adelanto?0:cli*d.sem,costoAdel:pal.adelanto?cli*desc*SEM:0,desc};
+}
+function rango(w){if(w===null)return"nunca";if(w<=2)return"1-2";if(w<=4)return"3-4";if(w<=8)return"5-8";return"9-13"}
+const RTXT={"1-2":"en la semana 1 o 2","3-4":"en la semana 3 o 4","5-8":"entre la 5 y la 8","9-13":"después de la semana 8","nunca":"que no se ponía roja"};
+const ORD=["1-2","3-4","5-8","9-13","nunca"];
+
+Panal.escenario({
+  serie:"Escenario 1",
+  causas:["financiación inadecuada", "mala lectura del mercado"],
+  titulo:"Tu cliente más grande te empieza a pagar tarde",
+  lede:"No dejó de comprarte. Te sigue comprando igual, pero ahora te paga un mes después. ¿En qué semana se te pone roja la caja? Antes de mirar el resultado, vas a apostar.",
+  campos:[
+    {id:"caja",tipo:"$",valor:5000000,label:"Plata disponible hoy",ayuda:"Bancos más efectivo, sin contar lo que ya tenés que pagar."},
+    {id:"cobros",tipo:"$",valor:6000000,label:"Lo que cobrás en una semana normal",ayuda:"Todos los clientes juntos."},
+    {id:"pagos",tipo:"$",valor:5600000,label:"Lo que pagás en una semana normal",ayuda:"Sueldos, proveedores, impuestos, alquiler, cuotas: todo, dividido por semana."},
+    {id:"share",tipo:"%",valor:35,label:"Cuánto de lo que cobrás viene de tu cliente más grande",ayuda:"Si no sabés, estimalo: ese número ya es un dato."},
+    {id:"atraso",tipo:"chips",valor:30,label:"¿Cuántos días más tarde te empieza a pagar?",aria:"Días de atraso",opciones:[[15,"15 días"],[30,"30 días"],[45,"45 días"],[60,"60 días"]]}
+  ],
+  datos:g=>{const dias=g("atraso");return {caja:g("caja"),cobros:g("cobros"),pagos:g("pagos"),share:g("share"),dias,sem:Math.round(dias/7)}},
+  base:d=>{const neto=d.cobros-d.pagos;return `Sin atraso, cada semana te ${neto>=0?"sobran":"faltan"} ${money(Math.abs(neto))}. Tu cliente grande te paga unos ${money(d.cobros*d.share)} por semana. Un atraso de ${d.dias} días son unas ${d.sem} semanas sin cobrarle.`},
+  apuesta:{titulo:"¿Cuándo creés que se te pone roja la caja?",intro:"Contestá con lo primero que te sale, sin hacer cuentas. Es lo que pensarías si esto te pasara mañana.",
+    opciones:[["1-2","En 1 o 2 semanas"],["3-4","En 3 o 4 semanas"],["5-8","Entre la 5 y la 8"],["9-13","Después de la 8"],["nunca","No se pone roja"]]},
+  tituloResultado:"Tu caja, las próximas 13 semanas",
+  leyenda:[["var(--honey)","Con el atraso"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin el atraso"]],
+  simular,
+  veredicto:(d,r,ap)=>{
+    const iR=ORD.indexOf(rango(r.roja)),iA=ORD.indexOf(ap);
+    const msj=iR===iA?"Le pegaste: tenés buena lectura de tu caja."
+      :iR<iA?"Pasa antes de lo que pensabas. Esa diferencia entre lo que creías y lo que pasa es justamente lo que conviene trabajar."
+      :"Aguanta más de lo que pensabas. Bien, pero fijate en el punto más bajo: el margen que te queda es chico.";
+    return (r.roja?`<span class="big neg">Se pone roja en la semana ${r.roja}.</span>`:`<span class="big ok">No se pone roja en 13 semanas.</span>`)+`<p>Vos dijiste ${RTXT[ap]}. ${msj}</p>`},
+  kpis:(d,r)=>[[money(r.min),"el punto más bajo de tu caja",r.min<0],[money(r.inmov),"de tu plata que queda financiando a tu cliente, mientras dure el atraso"],[(d.share*100).toLocaleString("es-AR")+"%","de tus cobros dependen de un solo cliente"]],
+  tabla:{columnas:["Semana","Con atraso","Sin atraso"],fila:i=>String(i+1)},
+  introPalancas:"Ninguna es gratis. Activalas de a una y fijate cuál te saca del rojo y qué te cuesta.",
+  palancas:[
+    {id:"l1",titulo:"Adelantar el cobro de ese cliente",desc:"Descontás sus facturas o cheques en el banco o en una SGR: cobrás ahora, pero te descuentan intereses por los días de atraso.",opt:"Costo del dinero {tasa} por mes",opts:[{id:"tasa",valor:4}]},
+    {id:"l2",titulo:"Estirarles el plazo a tus proveedores",desc:"Les pagás dos semanas más tarde. Alivia la caja, pero gasta crédito con ellos: la próxima vez te pueden subir precios o pedir pago anticipado.",opt:"Parte de tus pagos que son proveedores {prov}",opts:[{id:"prov",valor:50}]},
+    {id:"l3",titulo:"Recortar gastos",desc:"Bajás lo que pagás cada semana. En la planilla es fácil; en la empresa, alguien tiene que decir qué se deja de hacer.",opt:"Recorte {rec} de los pagos semanales",opts:[{id:"rec",valor:10}]}
+  ],
+  leerPalancas:(g,on)=>({adelanto:on("l1"),tasa:g("tasa"),estirar:on("l2"),prov:g("prov"),recorte:on("l3")?g("rec"):0}),
+  veredicto2:(d,r,r0)=>r.roja?`<span class="big neg">Igual se pone roja, en la semana ${r.roja}.</span><p>${r0.roja&&r.roja>r0.roja?`Ganás ${r.roja-r0.roja} semana${r.roja-r0.roja>1?"s":""} de aire, pero no alcanza.`:"Con esto solo no alcanza."}</p>`
+    :`<span class="big ok">Con esto no se pone roja.</span><p>El punto más bajo queda en ${money(r.min)}.</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.adelanto)L.push(`<p><b>Adelantar el cobro</b> te cuesta unos ${money(d.cobros*d.share*r.desc)} por semana: ${money(r.costoAdel)} en las 13 semanas. Es tu margen yéndose al banco por financiar a tu cliente. ¿Tu margen sobre esas ventas da para eso?</p>`);
+    if(pal.estirar)L.push(`<p><b>Estirar a los proveedores</b> te da ${money(d.pagos*pal.prov*2)} de aire una sola vez. No es plata nueva: es la misma jugada que te está haciendo tu cliente, ahora hecha por vos.</p>`);
+    if(pal.recorte)L.push(`<p><b>Recortar</b> te deja ${money(d.pagos*pal.recorte)} por semana, todas las semanas. Es la única palanca que no depende de nadie más, y la que más cuesta decidir.</p>`);
+    L.push(`<p><b>La pregunta de fondo</b> no es cómo tapar el agujero, sino por qué un solo cliente puede abrirlo. Con un ${(d.share*100).toLocaleString("es-AR")}% de tus cobros en sus manos, él decide tu caja tanto como vos.</p>`);
+    return L.join("")},
+  enlaces:[["../../eslabones/test/","Hacer el test del hexágono"],["../aguinaldo/","Escenario 2: ¿llegás con el aguinaldo?"]]
+});
+})();
+</script>
+</body></html>
