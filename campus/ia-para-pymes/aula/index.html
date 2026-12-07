@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para tu Pyme · Nivel inicial · Panal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --miel:#F2A900; --ambar:#C77A00; --carbon:#221D16; --tinta:#3A332A; --gris:#7A7064;
+ --crema:#FFF8EC; --papel:#FFFFFF; --linea:#EFE3CC; --ok:#2F8A57; --okbg:#E3F4EA; --err:#C8483B; --errbg:#FBE6E3;
+ --r:18px; --sombra:0 1px 2px rgba(60,40,0,.06),0 8px 24px rgba(60,40,0,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--crema);font-size:16px;line-height:1.5;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 16L-28 0M56 16l28-16' fill='none' stroke='%23F2D9A6' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",serif;color:var(--carbon);margin:0;letter-spacing:-.01em;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--miel);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;color:var(--carbon)}
+.logo small{font-family:"DM Sans";font-weight:500;font-size:12px;color:var(--gris);display:block;margin-top:-2px;letter-spacing:.02em}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs button{padding:8px 14px;border-radius:999px;font-weight:500;color:var(--gris)}
+nav.tabs button.on{background:var(--carbon);color:#fff}
+.chip-stat{display:flex;align-items:center;gap:6px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:14px}
+.top-stats{display:flex;gap:8px}
+@media (max-width:760px){
+ nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linea);justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0}
+ nav.tabs button{font-size:13px;padding:8px 10px}
+ body{padding-bottom:70px}
+ .top-stats{margin-left:auto}
+ header.top{backdrop-filter:none;background:var(--crema)}
+ .pathhead{flex-direction:column;align-items:flex-start;padding:22px}
+ .pathhead .ic{width:64px;height:58px;font-size:28px}
+ .steph{font-size:23px}
+ .mcols{gap:8px} .mcols .tile{font-size:14px;padding:10px 12px}
+}
+main{padding:28px 0 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;background:var(--carbon);color:#fff;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.miel{background:var(--miel);color:var(--carbon)}
+.btn.ghost{background:transparent;border:1.5px solid var(--linea);color:var(--tinta)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra)}
+.muted{color:var(--gris)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+section{margin-top:36px}
+section > h2{font-size:22px;margin-bottom:14px}
+.hex.ic{width:48px;height:44px;font-size:22px;flex:none}
+.hex{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);display:grid;place-items:center}
+/* home */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.today{padding:28px;position:relative;overflow:hidden;background:var(--carbon);color:#F6EBD6;border:0}
+.today h1{color:#fff;font-size:30px;margin:8px 0 10px}
+.today .eyebrow{color:var(--miel)}
+.today p{margin:0 0 20px;color:#D9CCB4;max-width:46ch}
+.today .deco{position:absolute;right:-30px;bottom:-40px;opacity:.9;pointer-events:none}
+.today .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#CDBFA6;margin-bottom:20px}
+.habit{padding:22px;display:flex;flex-direction:column;gap:16px}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--miel) calc(var(--p)*1%),#F3E8D3 0);display:grid;place-items:center;flex:none}
+.ring > div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.1}
+.week{display:flex;justify-content:space-between;gap:4px}
+.week .d{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--gris)}
+.week .d .hex{width:34px;height:30px;background:#F3E8D3;font-size:14px}
+.week .d.on .hex{background:var(--miel)}
+.week .d.hoy span{color:var(--carbon);font-weight:700}
+.pathcard{padding:20px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:transform .15s}
+.pathcard:hover{transform:translateY(-2px)}
+.pathcard .ic{width:48px;height:44px;font-size:22px}
+.bar{height:8px;border-radius:99px;background:#F3E8D3;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--miel)}
+.coursecard{padding:18px 20px;display:flex;gap:16px;align-items:center;text-align:left;width:100%}
+.coursecard .ic{width:52px;height:46px;font-size:22px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+/* path page */
+.pathhead{padding:28px;display:flex;gap:20px;align-items:center}
+.pathhead .ic{width:84px;height:76px;font-size:38px;flex:none}
+.lessonlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lrow{display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;width:100%}
+.lrow .n{width:44px;height:40px;font-weight:800;font-family:"Bricolage Grotesque";flex:none;background:#F3E8D3}
+.lrow.done .n{background:var(--miel)}
+.lrow.next{outline:2px solid var(--miel)}
+.lrow .go{margin-left:auto;font-weight:700;font-size:14px;color:var(--ambar);white-space:nowrap}
+.back{font-weight:700;color:var(--gris);margin-bottom:14px;display:inline-flex;gap:6px}
+/* tests */
+.testcard{padding:24px;display:flex;flex-direction:column;gap:10px}
+.testcard .ic{font-size:34px}
+/* progress */
+.stat{padding:18px}
+.stat b{font-family:"Bricolage Grotesque";font-size:30px;color:var(--carbon);display:block}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;padding:20px}
+.heat .hex{aspect-ratio:1.1;background:#F3E8D3}
+.heat .hex.l1{background:#F8D688}.heat .hex.l2{background:var(--miel)}.heat .hex.l3{background:var(--ambar)}
+.badge{padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.badge .hex{width:62px;height:56px;font-size:26px;background:#F3E8D3;filter:grayscale(1);opacity:.5}
+.badge.on .hex{background:#FFE6A3;filter:none;opacity:1}
+.badge b{font-size:14px;color:var(--carbon)} .badge span{font-size:12px;color:var(--gris)}
+.hist{padding:6px 18px}
+.hist div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.hist div:last-child{border:0}
+/* overlay player */
+.overlay{position:fixed;inset:0;z-index:50;background:var(--crema);display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:14px;padding:14px 20px;max-width:760px;width:100%;margin:0 auto}
+.ph .x{width:38px;height:38px;border-radius:12px;font-size:20px;color:var(--gris)}
+.ph .x:hover{background:#F3E8D3}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:7px;border-radius:9px;background:#EADCC2}
+.segs i.on{background:var(--miel)}
+.listen{font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:1.5px solid var(--linea);white-space:nowrap}
+.listen.on{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.pbody{flex:1;overflow:auto;padding:10px 20px 30px}
+.pinner{max-width:680px;margin:0 auto}
+.pf{border-top:1px solid var(--linea);background:#fff;padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+.pf .pinner{display:flex;align-items:center;gap:12px}
+.pf .fb{flex:1;font-size:15px}
+.pf.ok{background:var(--okbg);border-color:#BFE3CD}.pf.err{background:var(--errbg);border-color:#F2C4BE}
+.pf.ok .fb b{color:var(--ok)} .pf.err .fb b{color:var(--err)}
+.stepk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar);margin:18px 0 8px}
+.steph{font-size:28px;margin-bottom:14px}
+.stepp{font-size:18px;line-height:1.65;color:var(--tinta)}
+.concept{padding:28px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.opt{text-align:left;padding:15px 18px;border-radius:14px;background:#fff;border:2px solid var(--linea);font-size:16px;transition:border-color .15s}
+.opt:hover:not([disabled]){border-color:var(--miel)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.err{border-color:var(--err);background:var(--errbg)}
+.opt[disabled]{cursor:default}
+.opt .ofb{display:block;font-size:14px;margin-top:6px;color:var(--tinta)}
+.chat{display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFDF8}
+.bub{max-width:82%;padding:11px 15px;border-radius:16px;font-size:16px;animation:pop .3s ease both}
+.bub small{display:block;font-size:12px;font-weight:700;margin-bottom:2px;opacity:.75}
+.bub.A{background:#F3E8D3;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.B{background:var(--carbon);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pool,.answer{display:flex;flex-direction:column;gap:8px}
+.answer{min-height:60px;padding:12px;border:2px dashed var(--linea);border-radius:14px;margin:14px 0}
+.tile{text-align:left;padding:12px 16px;border-radius:12px;background:#fff;border:2px solid var(--linea);font-size:15px;display:flex;gap:10px;align-items:center}
+.tile .k{font-weight:800;color:var(--ambar);font-family:"Bricolage Grotesque"}
+.tile.ok{border-color:var(--ok);background:var(--okbg)} .tile.err{border-color:var(--err);background:var(--errbg)}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.tile.sel{border-color:var(--miel);background:#FFF3D1}
+.tile.done{opacity:.45;border-color:var(--ok);background:var(--okbg);cursor:default}
+.tile.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+textarea{width:100%;min-height:130px;border:2px solid var(--linea);border-radius:14px;padding:14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
+.take li{margin:10px 0;font-size:17px;padding-left:6px}
+.take li::marker{content:"⬢  ";color:var(--miel)}
+.endscr{text-align:center;padding:40px 20px}
+.endscr .big{font-size:64px}
+.endstats{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.endstats .card{padding:14px 22px}
+.endstats b{display:block;font-family:"Bricolage Grotesque";font-size:28px;color:var(--carbon)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(34,29,22,.55);display:grid;place-items:center;padding:20px}
+.modal .card{max-width:520px;width:100%;padding:30px;max-height:92vh;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chips button{padding:10px 16px;border-radius:12px;border:2px solid var(--linea);background:#fff;font-weight:500}
+.chips button.on{border-color:var(--carbon);background:var(--carbon);color:#fff}
+input[type=text]{width:100%;padding:13px 15px;border:2px solid var(--linea);border-radius:12px;font:inherit;margin:8px 0 18px}
+label.l{font-weight:700;font-size:14px;color:var(--carbon)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:12px 18px;border-radius:14px;z-index:70;font-weight:500;animation:pop .3s}
+.burst{position:fixed;pointer-events:none;z-index:80;width:14px;height:13px;background:var(--miel);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+footer{padding:30px 0 50px;color:var(--gris);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../" style="text-decoration:none" title="Volver a IA para tu Pyme"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#F2A900"/><path d="M20 11l7.8 4.5v9L20 29l-7.8-4.5v-9z" fill="#221D16"/></svg><div>IA para tu Pyme<small>Nivel inicial · Panal</small></div></a>
+ <nav class="tabs" id="tabs">
+  <button data-v="inicio">Inicio</button><button data-v="rutas">Módulos</button><button data-v="tests">Diagnóstico</button><button data-v="progreso">Progreso</button><button data-v="panel" id="tabPanel" style="display:none">Panel</button>
+ </nav>
+ <div class="top-stats"><span class="chip-stat" title="Racha de días">🔥 <span id="tStreak">0</span></span><span class="chip-stat" title="Puntos de miel">🍯 <span id="tXp">0</span></span></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>Panal · Campus · IA para tu Pyme · Nivel inicial. Las lecciones son introductorias y no reemplazan asesoramiento legal o profesional. Tu avance se guarda en este navegador.</footer>
+<div id="layer"></div>
+<script>
+const PATHS = [
+{
+id:"inicial", title:"Nivel inicial · Usar la IA con criterio", icon:"🤖", color:"#2D5A8C", soft:"#DDE8F5", tag:"20 horas",
+desc:"Para dueños y gerentes sin experiencia técnica: pedirle bien a un asistente de IA, saber qué datos no subir y verificar lo que responde.",
+courses:[
+{ id:"m0", title:"0. Punto de partida", desc:"2 h · Dónde estás hoy con la IA y con qué dos áreas de tu empresa vas a trabajar. Entrega en el aula: tu diagnóstico.",
+lessons:[
+{ id:"i01", title:"Cómo funciona este nivel", min:5, steps:[
+ {t:"card", h:"Un nivel, un producto", p:"En estas 20 horas vas a armar dos cosas que se quedan en tu empresa: un <b>kit de prompts</b> para tus áreas prioritarias y una <b>política de uso de IA de una página</b>. Todo lo que hagas en cada módulo suma a esas dos piezas."},
+ {t:"card", h:"Cómo se cursa", p:"• <b>Lecciones cortas</b> acá, en el aula web: conceptos, ejemplos y ejercicios de 5 a 8 minutos.<br>• <b>Entregas</b> en el aula de Google Classroom, con devolución escrita de Diego y Matías.<br>• <b>Foro de consultas</b> en cada módulo, y encuentros por videollamada si tu grupo lo necesita.<br>• Avanzás a tu ritmo: no hay horarios fijos."},
+ {t:"order", q:"Ordená el recorrido del nivel inicial.", items:["Punto de partida: diagnóstico y áreas","Qué es y qué no es un asistente de IA","Pedir bien","Datos que no se suben","Verificar y decidir: kit y política"]},
+ {t:"quiz", q:"¿Qué te llevás al terminar el nivel inicial?", o:[
+  ["Un asistente de IA instalado en la empresa",0,"Eso es el producto del nivel avanzado."],
+  ["Un kit de prompts y una política de uso de IA de una página",1,"Exacto. Son las dos piezas que vas construyendo módulo a módulo."],
+  ["Un certificado de programador",0,"No hace falta programar: el nivel es para dueños y gerentes sin experiencia técnica."]]},
+ {t:"take", pts:["Dos productos: kit de prompts y política de uso.","Lecciones acá, entregas y foro en Classroom.","A tu ritmo, con devolución escrita."]}
+]},
+{ id:"i02", title:"Elegir tus dos áreas", min:6, steps:[
+ {t:"card", h:"La pregunta de Panal", p:"En Panal siempre arrancamos por lo mismo: <b>qué conviene hacer primero y qué queda para después</b>. Con la IA pasa igual: si querés usarla en todo a la vez, no la vas a usar bien en nada. Por eso vas a trabajar todo el nivel sobre <b>dos áreas</b> de tu empresa."},
+ {t:"card", h:"Las seis áreas del hexágono", p:"• <b>Rumbo:</b> hacia dónde va la empresa y cómo se decide.<br>• <b>Caja:</b> números, cobranzas, costos.<br>• <b>Mercado:</b> clientes, ventas, competencia.<br>• <b>Equipo:</b> personas, roles, comunicación interna.<br>• <b>Aprendizaje:</b> cómo mejora la empresa con lo que le pasa.<br>• <b>Contexto:</b> economía, regulaciones, sector.<br>El <b>test del hexágono</b> te dice cuáles dos conviene trabajar primero."},
+ {t:"match", q:"¿En qué área del hexágono encaja cada uso de la IA?", pairs:[
+  ["Redactar respuestas a reclamos de clientes","Mercado"],
+  ["Ordenar un flujo de caja de 90 días","Caja"],
+  ["Armar la descripción de un puesto","Equipo"],
+  ["Resumir una nueva resolución de ARCA para tu rubro","Contexto"]]},
+ {t:"quiz", q:"Tu test dio Caja y Mercado como prioridades, pero lo que más te entusiasma es usar IA para el Instagram de la empresa. ¿Qué conviene?", o:[
+  ["Arrancar por Instagram porque es lo que más ganas da",0,"Las ganas importan, pero el nivel está pensado para empezar donde la IA te ahorra más problemas."],
+  ["Trabajar Caja y Mercado, y si Instagram es parte de Mercado, usarlo como uno de los casos",1,"Buena combinación: respetás el diagnóstico y aprovechás la motivación."],
+  ["Hacer las seis áreas a la vez",0,"Es justo lo que el nivel busca evitar: mejor dos áreas bien trabajadas."]]},
+ {t:"reflect", q:"¿Cuáles son tus dos áreas prioritarias y qué tarea concreta de cada una te gustaría resolver mejor con IA?"},
+ {t:"take", pts:["Todo el nivel se trabaja sobre dos áreas.","El test del hexágono te ayuda a elegirlas.","Elegí tareas concretas, no «usar IA en todo»."]}
+]}
+]},
+{ id:"m1", title:"1. Qué es y qué no es un asistente de IA", desc:"4 h · Cómo funciona por dentro, por qué a veces inventa y qué límites tienen las versiones gratuitas. Actividad en el aula: el mismo pedido en dos asistentes.",
+lessons:[
+{ id:"i11", title:"Cómo funciona por dentro", min:7, steps:[
+ {t:"card", h:"Un predictor de texto muy entrenado", p:"Un asistente de IA como ChatGPT, Claude o Gemini está construido sobre un <b>modelo de lenguaje</b>: un programa que aprendió, a partir de enormes cantidades de texto, a predecir cuál es la continuación más probable de lo que le escribís. No «busca» la respuesta en una base de datos: la <b>genera</b>, palabra por palabra."},
+ {t:"card", h:"Por eso es tan bueno… y tan confiado", p:"Como aprendió de muchísimos textos, escribe con fluidez sobre casi cualquier tema, resume, traduce y propone ideas. Pero esa misma fluidez hace que una respuesta incorrecta suene igual de segura que una correcta. <b>Sonar bien no es lo mismo que ser cierto.</b>"},
+ {t:"match", q:"¿Qué hace bien y qué no hace por sí solo un asistente de IA?", pairs:[
+  ["Redactar un primer borrador de un mail","Lo hace bien"],
+  ["Saber el saldo actual de tu cuenta bancaria","No lo sabe por sí solo"],
+  ["Resumir un texto que le pegás","Lo hace bien"],
+  ["Conocer los precios que fijaste ayer","No lo sabe por sí solo"]]},
+ {t:"quiz", q:"¿Por qué un asistente puede no saber algo que pasó la semana pasada?", o:[
+  ["Porque aprendió con textos hasta una fecha, y solo sabe lo posterior si busca en internet o se lo das",1,"Exacto. Por eso conviene darle la información actual en el pedido."],
+  ["Porque está apagado los fines de semana",0,"No: funciona siempre, pero su conocimiento tiene una fecha de corte."],
+  ["Porque no le interesa",0,"No tiene intereses: depende de con qué datos fue entrenado y de lo que le das."]]},
+ {t:"take", pts:["Genera texto probable, no consulta una base de datos.","Fluido no significa correcto.","Lo reciente o lo propio de tu empresa, se lo tenés que dar vos."]}
+]},
+{ id:"i12", title:"Por qué a veces inventa", min:6, steps:[
+ {t:"card", h:"Las «alucinaciones»", p:"Cuando el modelo no tiene la información, igual intenta producir una respuesta plausible. Así aparecen datos, leyes, citas o números <b>inventados pero creíbles</b>. A esto se lo llama «alucinación». Es más frecuente con datos muy específicos: artículos de una ley, cifras, nombres propios, fechas."},
+ {t:"scene", who:{A:"Laura · dueña de una distribuidora", B:"Asistente de IA"}, lines:[
+  ["A","¿Qué alícuota de Ingresos Brutos paga mi actividad en Córdoba?"],
+  ["B","Para la distribución mayorista en Córdoba la alícuota es del 2,75 %, según el artículo 14 de la ley impositiva."]],
+  q:"¿Qué debería hacer Laura con esa respuesta?", o:[
+  ["Usarla directamente: el asistente citó un artículo",0,"Citar un artículo no prueba nada: puede estar inventado."],
+  ["Tomarla como punto de partida y confirmarla en la fuente oficial o con su contador",1,"Exacto. Para datos específicos y con consecuencias, siempre se verifica."],
+  ["Descartar la IA para siempre",0,"Tampoco: es útil, pero para este tipo de datos hay que chequear."]]},
+ {t:"card", h:"Cómo reducir el riesgo", p:"• Pedile que diga <b>«no sé» si no está seguro</b>.<br>• Dale vos la información base (un texto, una tabla, una resolución) y pedile que trabaje <b>solo con eso</b>.<br>• Pedí <b>fuentes</b> y revisalas.<br>• Para números, leyes y datos de terceros: <b>verificá siempre</b>."},
+ {t:"quiz", q:"¿En cuál de estos casos es más probable que el asistente invente?", o:[
+  ["Al pedirle ideas de nombres para una promoción",0,"Ahí no hay una respuesta «correcta»: inventar es justamente lo que le pedís."],
+  ["Al preguntarle el número exacto de una resolución reciente de tu sector",1,"Exacto: datos muy específicos y recientes son terreno fértil para errores."],
+  ["Al pedirle que corrija la ortografía de un texto",0,"Es una tarea en la que suele ser muy confiable."]]},
+ {t:"take", pts:["Si no sabe, puede inventar algo creíble.","Datos específicos, leyes y cifras: verificar siempre.","Dale vos la información y pedile que no salga de ahí."]}
+]},
+{ id:"i13", title:"Gratis, pago y lo que no se ve", min:6, steps:[
+ {t:"card", h:"Qué cambia entre versiones", p:"Las versiones gratuitas de los asistentes suelen tener <b>límites de uso</b> (cantidad de mensajes o de archivos), acceso a modelos menos potentes y menos funciones. Las condiciones cambian seguido, así que lo importante no es memorizar límites sino <b>saber dónde mirarlos</b>: la página de planes y la configuración de cada herramienta."},
+ {t:"card", h:"Lo que más importa: qué pasa con tus datos", p:"Antes de usar una herramienta en la empresa, revisá en su configuración:<br>• Si tus conversaciones <b>pueden usarse para entrenar</b> futuros modelos, y cómo desactivarlo.<br>• <b>Cuánto tiempo</b> guardan el historial.<br>• Si existe una versión para empresas con <b>condiciones de privacidad más estrictas</b>."},
+ {t:"quiz", q:"¿Qué es lo primero que conviene revisar antes de que tu equipo use un asistente gratuito con temas de la empresa?", o:[
+  ["La configuración de privacidad y uso de datos",1,"Exacto. Es lo que define qué podés y qué no podés compartir ahí."],
+  ["El color de la interfaz",0,"No influye en nada importante."],
+  ["Cuántos usuarios tiene en el mundo",0,"La popularidad no dice nada sobre cómo trata tus datos."]]},
+ {t:"reflect", q:"¿Qué asistentes de IA usan hoy en tu empresa (aunque sea de forma informal)? ¿Alguien revisó su configuración de privacidad?"},
+ {t:"take", pts:["Gratis suele implicar límites de uso y funciones.","Los límites cambian: mirá la página de planes.","Revisá siempre la configuración de uso de datos."]}
+]},
+{ id:"i14", title:"Actividad: el mismo pedido en dos asistentes", min:5, steps:[
+ {t:"card", h:"Comparar para entender", p:"Ningún asistente es el mejor para todo. La forma más rápida de entender sus diferencias es hacerles <b>el mismo pedido</b> y comparar. Esta actividad la hacés en el aula de Classroom y la comentamos en el foro del módulo."},
+ {t:"card", h:"Cómo hacerla", p:"1. Elegí una tarea real de una de tus dos áreas (por ejemplo, responder un reclamo o resumir un informe).<br>2. Escribí <b>un solo pedido</b> y usalo igual en dos asistentes gratuitos distintos.<br>3. Compará: ¿cuál entendió mejor?, ¿alguno inventó algo?, ¿cuál te sirve más tal como salió?<br>4. Subí las dos respuestas y tus conclusiones al aula."},
+ {t:"order", q:"Ordená los pasos de la actividad.", items:["Elegir una tarea real de tus áreas","Escribir un único pedido","Probarlo en dos asistentes","Comparar resultados y errores","Subir conclusiones al aula"]},
+ {t:"quiz", q:"¿Por qué conviene usar exactamente el mismo pedido en los dos?", o:[
+  ["Para que la comparación sea justa: la diferencia está en el asistente, no en cómo pediste",1,"Exacto. Si cambiás el pedido, ya no sabés qué causó la diferencia."],
+  ["Para ahorrar tiempo de escritura",0,"Ahorra tiempo, pero el motivo de fondo es comparar en igualdad de condiciones."],
+  ["Porque los asistentes lo exigen",0,"No lo exigen: es una decisión de método."]]},
+ {t:"take", pts:["Mismo pedido, dos asistentes, comparar.","Mirá comprensión, errores y utilidad.","La actividad se entrega en el aula de Classroom."]}
+]}
+]},
+{ id:"m2", title:"2. Pedir bien", desc:"5 h · Rol, contexto, ejemplos, formato y criterio de calidad. Entrega en el aula: un prompt para cada una de tus áreas prioritarias.",
+lessons:[
+{ id:"i21", title:"Anatomía de un buen pedido", min:7, steps:[
+ {t:"card", h:"De «hacé un mail» a un pedido útil", p:"La diferencia entre una respuesta genérica y una útil casi nunca está en la herramienta: está en el pedido. Un buen pedido, o <b>prompt</b>, le da al asistente lo mismo que le darías a una persona nueva en tu empresa: <b>quién es, qué pasa, qué necesitás y cómo lo querés</b>."},
+ {t:"card", h:"Cinco ingredientes", p:"<b>1. Rol:</b> «Actuá como responsable de atención al cliente de una pyme de repuestos».<br><b>2. Contexto:</b> quién es el cliente, qué pasó, qué ya se intentó.<br><b>3. Tarea:</b> qué querés exactamente: redactar, resumir, comparar, proponer.<br><b>4. Formato:</b> extensión, tono, estructura (lista, tabla, mail).<br><b>5. Criterio de calidad:</b> qué hace que la respuesta sea buena para vos."},
+ {t:"match", q:"¿Qué ingrediente es cada parte del pedido?", pairs:[
+  ["«Sos el encargado de compras de una ferretería»","Rol"],
+  ["«El proveedor aumentó 15 % y tenemos stock para un mes»","Contexto"],
+  ["«Respondé en menos de 120 palabras, en tono cordial»","Formato"],
+  ["«Tiene que quedar claro que no aceptamos el aumento completo»","Criterio de calidad"]]},
+ {t:"quiz", q:"¿Cuál de estos pedidos va a dar una respuesta más útil?", o:[
+  ["«Escribí un mail para un cliente enojado.»",0,"Le falta todo el contexto: va a salir genérico."],
+  ["«Sos responsable de atención de una pyme de muebles. Un cliente recibió una mesa rayada y pide devolución. Ya le ofrecimos un descuento y lo rechazó. Escribí una respuesta de menos de 150 palabras, cordial, que ofrezca retirar la mesa y reponerla en 7 días.»",1,"¡Muy bien! Tiene rol, contexto, tarea, formato y criterio."],
+  ["«Mail cliente mesa rayada urgente.»",0,"Es demasiado escueto: el asistente tiene que adivinar casi todo."]]},
+ {t:"take", pts:["Rol, contexto, tarea, formato, criterio.","Escribí como si le explicaras a alguien nuevo.","Más contexto, menos respuestas genéricas."]}
+]},
+{ id:"i22", title:"Ejemplos y formato", min:6, steps:[
+ {t:"card", h:"Mostrar en vez de explicar", p:"Si querés un estilo particular, la forma más efectiva es <b>darle un ejemplo</b>: «Así respondemos habitualmente: […]. Escribí uno parecido para este caso». Con uno o dos ejemplos bien elegidos, el asistente copia tono, extensión y estructura mucho mejor que con instrucciones largas."},
+ {t:"card", h:"Pedí el formato que vas a usar", p:"Si la respuesta va a una planilla, pedí una <b>tabla con columnas definidas</b>. Si va a WhatsApp, pedí un texto corto sin títulos. Si es para decidir, pedí <b>opciones con pros y contras</b>. Pensá dónde termina la respuesta antes de escribir el pedido."},
+ {t:"match", q:"¿Qué formato conviene pedir en cada caso?", pairs:[
+  ["Comparar tres proveedores","Tabla con criterios en columnas"],
+  ["Mensaje para un cliente por WhatsApp","Texto corto, sin títulos"],
+  ["Decidir si abrir una sucursal","Opciones con pros y contras"],
+  ["Preparar una reunión de equipo","Lista de temas con tiempos"]]},
+ {t:"quiz", q:"Querés que el asistente redacte presupuestos con el mismo estilo que usa tu empresa. ¿Qué es lo más efectivo?", o:[
+  ["Describirle el estilo con muchos adjetivos",0,"Ayuda poco: «profesional y cercano» significa cosas distintas para cada uno."],
+  ["Pegarle uno o dos presupuestos reales (sin datos sensibles) como ejemplo",1,"Exacto. Los ejemplos transmiten el estilo mejor que cualquier descripción."],
+  ["Pedirle que invente un estilo nuevo",0,"No es lo que necesitás: querés mantener el tuyo."]]},
+ {t:"take", pts:["Un buen ejemplo vale más que muchas instrucciones.","Pedí el formato donde va a terminar la respuesta.","Quitá datos sensibles de los ejemplos."]}
+]},
+{ id:"i23", title:"Iterar: la primera respuesta es un borrador", min:6, steps:[
+ {t:"card", h:"Conversar, no disparar", p:"Rara vez la primera respuesta es la definitiva. Lo productivo es <b>iterar</b>: decirle qué está bien, qué cambiar y por qué. «Está bien el tono, pero es muy largo: dejalo en tres oraciones y sacá la disculpa del principio»."},
+ {t:"card", h:"Pedile que te pregunte", p:"Un recurso muy útil: terminar el pedido con <b>«Antes de responder, haceme las preguntas que necesites para hacerlo bien»</b>. El asistente te va a pedir el contexto que falta, y vos vas a descubrir qué no le habías dicho."},
+ {t:"order", q:"Ordená un ciclo de trabajo con un asistente.", items:["Escribir el pedido con los cinco ingredientes","Leer la respuesta con criterio","Decir qué mantener y qué cambiar","Pedir la versión final en el formato que vas a usar"]},
+ {t:"quiz", q:"La respuesta salió demasiado formal para tus clientes. ¿Qué hacés?", o:[
+  ["Empezar un chat nuevo con el mismo pedido",0,"Vas a obtener algo parecido: mejor corregir sobre lo que ya hay."],
+  ["Decirle: «Bajá el tono: tuteá al cliente y usá frases más cortas, como en este ejemplo: […]»",1,"Exacto. Indicás qué cambiar, cómo y con un ejemplo."],
+  ["Corregir todo a mano y no volver a usarlo",0,"A veces conviene, pero iterar te enseña a pedir mejor la próxima vez."]]},
+ {t:"take", pts:["La primera respuesta es un borrador.","Decí qué mantener, qué cambiar y por qué.","Pedile que te haga preguntas antes de responder."]}
+]},
+{ id:"i24", title:"Tus prompts por área", min:6, steps:[
+ {t:"card", h:"Un prompt que se reutiliza", p:"Un <b>prompt de trabajo</b> es un pedido bien armado que se puede reutilizar cambiando solo algunos datos. Por ejemplo, un prompt para responder reclamos en el que solo cambiás el caso del cliente. Así toda la empresa responde con el mismo criterio."},
+ {t:"card", h:"La entrega de este módulo", p:"Para cada una de tus <b>dos áreas prioritarias</b>, armá un prompt de trabajo con:<br>• Los cinco ingredientes.<br>• Los <b>[datos variables]</b> marcados entre corchetes.<br>• Un ejemplo de respuesta que te sirvió.<br>Lo subís al aula usando la plantilla del módulo y recibís una devolución escrita."},
+ {t:"quiz", q:"¿Qué tiene de distinto un prompt de trabajo de un pedido común?", o:[
+  ["Está pensado para reutilizarse cambiando solo los datos variables",1,"Exacto. Es la base de tu kit de prompts."],
+  ["Es más largo",0,"Suele serlo, pero lo importante es que se puede reutilizar."],
+  ["Solo sirve en un asistente pago",0,"Funciona en cualquier asistente."]]},
+ {t:"reflect", q:"Escribí un primer borrador de prompt de trabajo para una de tus dos áreas, marcando entre corchetes los datos que cambian cada vez."},
+ {t:"take", pts:["Prompts reutilizables con datos variables entre corchetes.","Uno por cada área prioritaria.","Son la base de tu kit de prompts."]}
+]}
+]},
+{ id:"m3", title:"3. Datos que no se suben", desc:"4 h · Qué datos no conviene compartir, qué dice la Ley 25.326 y cómo trabajar con datos ficticios. Entrega en el aula: el semáforo de datos de tu empresa.",
+lessons:[
+{ id:"i31", title:"Qué datos son sensibles para tu empresa", min:6, steps:[
+ {t:"card", h:"Lo que escribís puede salir de tu empresa", p:"Cuando pegás información en un asistente en línea, esa información <b>viaja a los servidores de otra empresa</b>, muchas veces en otro país. Según la configuración, puede guardarse en el historial o usarse para mejorar el servicio. Por eso la pregunta antes de pegar algo es: <b>¿me molestaría que esto lo lea alguien de afuera?</b>"},
+ {t:"card", h:"Tres tipos de información a cuidar", p:"• <b>Datos personales</b> de clientes, empleados o proveedores: nombres, DNI, teléfonos, direcciones, sueldos, salud.<br>• <b>Información estratégica</b>: costos, márgenes, listas de precios especiales, planes, negociaciones en curso.<br>• <b>Información de terceros</b> con acuerdos de confidencialidad: contratos, documentos de clientes."},
+ {t:"match", q:"¿Qué tipo de información es cada una?", pairs:[
+  ["Planilla de sueldos del equipo","Datos personales"],
+  ["Margen por producto","Información estratégica"],
+  ["Contrato con cláusula de confidencialidad de un cliente","Información de terceros"],
+  ["Lista de clientes con teléfonos","Datos personales"]]},
+ {t:"quiz", q:"¿Cuál de estos pedidos es seguro hacer en un asistente gratuito?", o:[
+  ["«Resumí este legajo de Juan Pérez, DNI 30.123.456, con sus licencias médicas»",0,"Tiene datos personales y de salud: no corresponde subirlo."],
+  ["«Armá una plantilla de legajo con los campos que debería tener para una pyme»",1,"Exacto. No incluye datos de nadie: es un pedido genérico."],
+  ["«Analizá esta planilla con los márgenes reales de cada producto»",0,"Es información estratégica: mejor usar números ficticios."]]},
+ {t:"take", pts:["Lo que pegás viaja a servidores de otra empresa.","Cuidá datos personales, estratégicos y de terceros.","Antes de pegar: ¿me molestaría que lo lea alguien de afuera?"]}
+]},
+{ id:"i32", title:"La Ley 25.326 en cinco minutos", min:7, steps:[
+ {t:"card", h:"La ley que protege los datos personales", p:"En Argentina, la <b>Ley 25.326 de Protección de los Datos Personales</b> regula cómo se pueden recolectar, guardar y usar datos de personas. Rige desde el año 2000; en el Congreso hay proyectos para reemplazarla por una ley más moderna, pero hasta que se apruebe alguno, <b>es la que se aplica</b>. La autoridad de control es la <b>Agencia de Acceso a la Información Pública (AAIP)</b>."},
+ {t:"card", h:"Cuatro ideas clave para una pyme", p:"<b>1. Consentimiento:</b> en general, para tratar datos personales hace falta el consentimiento informado de la persona, salvo excepciones que fija la ley.<br><b>2. Finalidad:</b> los datos se usan para lo que se recolectaron, no para otra cosa.<br><b>3. Datos sensibles:</b> salud, origen étnico, opiniones políticas o religiosas, afiliación sindical y vida sexual tienen protección reforzada.<br><b>4. Transferencias al exterior:</b> hay restricciones para enviar datos personales a países sin un nivel de protección adecuado."},
+ {t:"quiz", q:"Un empleado pega en un asistente de IA la lista de clientes con nombres y teléfonos para «armar una campaña». ¿Qué problema puede haber?", o:[
+  ["Ninguno: los datos son de la empresa",0,"Los datos personales son de las personas: la empresa los usa bajo ciertas reglas."],
+  ["Usar los datos para otra finalidad y transferirlos a un servicio externo, posiblemente en otro país, sin los resguardos que pide la ley",1,"Exacto. Por eso conviene anonimizar o trabajar con datos ficticios."],
+  ["Que la campaña salga mal escrita",0,"Puede pasar, pero el riesgo principal es legal y de confianza."]]},
+ {t:"match", q:"Uní cada concepto con su ejemplo.", pairs:[
+  ["Dato sensible","Un certificado médico de un empleado"],
+  ["Finalidad","Usar el mail de facturación solo para facturar"],
+  ["Consentimiento","El cliente acepta recibir promociones"],
+  ["Transferencia internacional","Subir datos a un servidor en otro país"]]},
+ {t:"card", h:"Una aclaración", p:"Esta lección es una introducción para tomar buenas decisiones en el día a día, <b>no es asesoramiento legal</b>. Para casos concretos, consultá con un abogado o con la AAIP."},
+ {t:"take", pts:["La Ley 25.326 sigue vigente: consentimiento, finalidad, datos sensibles, transferencias.","Hay proyectos de reforma en el Congreso.","Ante la duda: no subir datos personales y consultar."]}
+]},
+{ id:"i33", title:"El semáforo de datos", min:6, steps:[
+ {t:"card", h:"Una regla simple para todo el equipo", p:"El <b>semáforo de datos</b> clasifica la información de tu empresa en tres colores para que cualquiera sepa, sin dudar, qué puede pegar en un asistente de IA:<br>• <b>Verde:</b> se puede usar libremente (información pública, textos genéricos, plantillas).<br>• <b>Amarillo:</b> solo anonimizada o con datos ficticios (casos de clientes, números internos aproximados).<br>• <b>Rojo:</b> nunca (datos personales identificables, datos sensibles, contraseñas, información confidencial de terceros)."},
+ {t:"match", q:"¿De qué color es cada dato?", pairs:[
+  ["Texto de la página web de la empresa","Verde"],
+  ["Un reclamo de cliente, sin nombre ni contacto","Amarillo"],
+  ["Contraseña del home banking","Rojo"],
+  ["Recibos de sueldo con nombre y CUIL","Rojo"]]},
+ {t:"quiz", q:"Querés que el asistente te ayude a analizar las ventas del último trimestre. ¿Cómo lo hacés en «amarillo»?", o:[
+  ["Pegando la planilla completa con clientes y montos",0,"Eso sería rojo: incluye datos de clientes identificables."],
+  ["Pegando totales por rubro, sin nombres de clientes y con los montos redondeados",1,"Exacto. Mantenés lo útil para el análisis y sacás lo identificable."],
+  ["No usando la IA para nada que tenga números",0,"No hace falta llegar a eso: con datos agregados se puede trabajar bien."]]},
+ {t:"reflect", q:"Nombrá tres datos o documentos de tu empresa para cada color del semáforo."},
+ {t:"take", pts:["Verde: libre. Amarillo: anonimizado. Rojo: nunca.","Una regla simple para que todo el equipo decida igual.","Es la entrega de este módulo."]}
+]},
+{ id:"i34", title:"Trabajar con datos ficticios", min:5, steps:[
+ {t:"card", h:"Anonimizar sin perder lo útil", p:"Muchas veces no necesitás los datos reales para que la IA te ayude: necesitás <b>la forma</b> de los datos. Algunas técnicas simples:<br>• Reemplazar nombres por roles: «Cliente A», «Empleado 3».<br>• Redondear o escalar montos: multiplicar todo por un mismo número.<br>• Agrupar: totales por rubro o por mes en vez de operación por operación.<br>• Inventar un caso parecido con la misma estructura."},
+ {t:"order", q:"Ordená los pasos para preparar datos antes de usarlos con IA.", items:["Identificar qué necesita el asistente para la tarea","Sacar nombres, documentos y contactos","Agrupar o redondear los números","Revisar que no quede nada identificable"]},
+ {t:"quiz", q:"¿Cuál de estos textos está bien anonimizado?", o:[
+  ["«María G., de Ferretería El Tornillo, Rosario, debe $1.234.567 desde marzo»",0,"Con nombre, comercio y ciudad, se la identifica fácil."],
+  ["«Un cliente minorista debe alrededor de $1,2 millones desde hace tres meses»",1,"Exacto. Mantiene lo útil para pensar el caso sin identificar a nadie."],
+  ["«La clienta de siempre debe lo de siempre»",0,"No identifica, pero tampoco le da al asistente información útil."]]},
+ {t:"take", pts:["La IA suele necesitar la forma, no los datos reales.","Roles en vez de nombres, montos agrupados o redondeados.","Revisá antes de pegar."]}
+]}
+]},
+{ id:"m4", title:"4. Verificar y decidir", desc:"5 h · Usar la IA sin dejar de pensar: pedir fuentes, buscar la mejor objeción y decidir vos. Entrega final en el aula: kit de prompts y política de uso de IA.",
+lessons:[
+{ id:"i41", title:"Pedir fuentes y chequear", min:6, steps:[
+ {t:"card", h:"Confiar, pero verificar", p:"Cuando una respuesta va a influir en una decisión, plata o un tema legal, conviene <b>verificarla</b>. Tres hábitos:<br>• Pedir las <b>fuentes</b> y abrirlas: que existan y digan lo que el asistente dice que dicen.<br>• Contrastar con una <b>fuente oficial</b> o con alguien que sepa del tema.<br>• Desconfiar de lo <b>demasiado preciso</b> sin respaldo: porcentajes, artículos, fechas."},
+ {t:"scene", who:{A:"Matías · gerente comercial", B:"Asistente de IA"}, lines:[
+  ["A","¿Cuánto creció el consumo masivo en el último trimestre? Necesito el dato para una presentación."],
+  ["B","Según datos recientes, el consumo masivo creció un 4,3 % interanual en el último trimestre."]],
+  q:"¿Qué debería hacer Matías antes de poner el dato en la presentación?", o:[
+  ["Pedirle la fuente exacta y confirmarla en el informe original",1,"Exacto. Si la fuente no aparece o no coincide, el dato no va."],
+  ["Ponerlo: suena razonable",0,"«Suena razonable» es justamente lo que hace peligrosas a las alucinaciones."],
+  ["Redondearlo a 4 % para estar más seguro",0,"Redondear no lo vuelve verdadero."]]},
+ {t:"quiz", q:"El asistente te da una fuente con un link. ¿Alcanza?", o:[
+  ["Sí, si hay link es real",0,"Los links también pueden estar inventados o no decir lo que se afirma."],
+  ["No: hay que abrirla y comprobar que diga lo mismo",1,"Exacto. Verificar es leer la fuente, no ver que existe un link."],
+  ["Solo si el link es de un diario",0,"El tipo de sitio no garantiza nada: hay que leerlo."]]},
+ {t:"take", pts:["Pedí fuentes y abrilas.","Contrastá con una fuente oficial o con alguien que sepa.","Desconfiá de la precisión sin respaldo."]}
+]},
+{ id:"i42", title:"Buscar la mejor objeción", min:6, steps:[
+ {t:"card", h:"Usar la IA para pensar en contra", p:"Los asistentes tienden a darte la razón. Para decisiones importantes, dalo vuelta: pedile <b>la mejor objeción</b> a tu idea. «Voy a abrir una segunda sucursal en tal barrio. Actuá como un socio escéptico y dame las tres razones más fuertes para no hacerlo». Así ves riesgos que no estabas mirando."},
+ {t:"card", h:"Otros pedidos útiles para pensar mejor", p:"• «¿Qué tendría que pasar para que esta decisión salga mal?»<br>• «¿Qué datos necesitaría para estar más seguro?»<br>• «Presentá dos alternativas que no estoy considerando»<br>• «Resumí los argumentos a favor y en contra en una tabla»"},
+ {t:"quiz", q:"Estás convencido de subir los precios 20 %. ¿Qué pedido te ayuda más a decidir bien?", o:[
+  ["«Escribí un comunicado explicando por qué subimos 20 %»",0,"Te ayuda a comunicar, pero no a decidir."],
+  ["«Actuá como un cliente frecuente y como mi contador: ¿qué objeciones tendrían a una suba del 20 %?»",1,"Exacto. Buscás las mejores objeciones antes de decidir."],
+  ["«Confirmame que el 20 % está bien»",0,"Le estás pidiendo que te dé la razón: no aporta."]]},
+ {t:"reflect", q:"Pensá una decisión que tengas pendiente en una de tus áreas. Escribí el pedido que le harías a un asistente para que te dé la mejor objeción."},
+ {t:"take", pts:["Los asistentes tienden a darte la razón.","Pedí la mejor objeción y escenarios de fracaso.","La IA te ayuda a pensar, no a validar."]}
+]},
+{ id:"i43", title:"Decidís vos", min:5, steps:[
+ {t:"card", h:"La IA asesora, la persona decide", p:"Una regla para toda la empresa: <b>la IA puede proponer, redactar y analizar, pero la decisión y la responsabilidad son siempre de una persona</b>. Sobre todo en temas que afectan a personas (contrataciones, despidos, créditos, reclamos) o que tienen consecuencias legales o económicas."},
+ {t:"match", q:"¿Qué rol le corresponde a la IA en cada caso?", pairs:[
+  ["Elegir a quién contratar","Ayudar a ordenar criterios; decide una persona"],
+  ["Redactar un borrador de contrato","Borrador que revisa un profesional"],
+  ["Corregir la ortografía de un mail","Puede hacerlo directamente"],
+  ["Rechazar un reclamo de un cliente","Sugerir la respuesta; decide una persona"]]},
+ {t:"quiz", q:"¿Por qué no conviene que la IA decida sola sobre una contratación?", o:[
+  ["Porque puede reproducir sesgos y no se hace responsable de la decisión",1,"Exacto. La responsabilidad siempre tiene que tener nombre y apellido."],
+  ["Porque tarda mucho",0,"El problema no es la velocidad."],
+  ["Porque los asistentes no saben leer currículums",0,"Pueden leerlos, pero eso no los habilita a decidir."]]},
+ {t:"take", pts:["La IA propone; una persona decide.","Más cuidado si afecta a personas o tiene consecuencias legales.","La responsabilidad tiene nombre y apellido."]}
+]},
+{ id:"i44", title:"Tu política de uso de IA en una página", min:7, steps:[
+ {t:"card", h:"Qué es y para qué sirve", p:"La <b>política de uso de IA</b> es un documento corto que dice cómo se usa la IA en tu empresa. Sirve para que todo el equipo aproveche la herramienta <b>con las mismas reglas</b>, sin miedo y sin riesgos innecesarios. Una página alcanza."},
+ {t:"card", h:"Seis secciones", p:"<b>1. Para qué la usamos:</b> tareas permitidas y recomendadas.<br><b>2. Herramientas aprobadas</b> y su configuración de privacidad.<br><b>3. Semáforo de datos:</b> qué se puede pegar y qué no.<br><b>4. Verificación:</b> qué hay que chequear siempre antes de usar una respuesta.<br><b>5. Decisiones:</b> qué decide siempre una persona.<br><b>6. Responsable y revisión:</b> quién responde consultas y cada cuánto se actualiza."},
+ {t:"order", q:"Ordená las secciones de la política.", items:["Para qué la usamos","Herramientas aprobadas","Semáforo de datos","Verificación","Decisiones","Responsable y revisión"]},
+ {t:"quiz", q:"¿Qué hace que una política de uso de IA funcione en la práctica?", o:[
+  ["Que sea corta, clara, conocida por todo el equipo y se revise periódicamente",1,"Exacto. Una política que nadie leyó no protege a nadie."],
+  ["Que tenga muchas páginas y lenguaje técnico",0,"Cuanto más larga y técnica, menos se usa."],
+  ["Que prohíba usar IA",0,"Prohibir suele llevar a que se use igual, pero sin reglas."]]},
+ {t:"card", h:"La entrega final", p:"En el aula de Classroom vas a encontrar la plantilla de la <b>entrega final</b>: tu <b>kit de prompts</b> (los de tus dos áreas, ya probados y mejorados) y tu <b>política de uso de IA</b>, con el semáforo del módulo 3 incluido. Recibís una devolución escrita y queda listo para compartir con tu equipo."},
+ {t:"take", pts:["Una página, seis secciones.","Clara, conocida por todos y revisada periódicamente.","Junto con el kit de prompts, es la entrega final."]}
+]}
+]}
+]}
+];
+
+const TESTS = [
+{ id:"uso-ia", title:"¿Cómo usás hoy la IA?", icon:"🧭", desc:"Diagnóstico del punto de partida (módulo 0): dónde estás hoy con la IA en tu empresa.", min:3,
+ qs:[
+  ["¿Con qué frecuencia usás un asistente de IA para el trabajo?",[["Nunca o casi nunca","E"],["Algunas veces por mes","O"],["Varias veces por semana","F"],["Todos los días, en tareas fijas","I"]]],
+  ["Cuando lo usás, tus pedidos suelen ser…",[["No lo uso todavía","E"],["Una frase corta","O"],["Un párrafo con algo de contexto","F"],["Pedidos armados que reutilizo","I"]]],
+  ["¿Revisaste la configuración de privacidad de la herramienta que usás?",[["No sé qué es eso","E"],["No","O"],["La miré por arriba","F"],["Sí, y la ajusté","I"]]],
+  ["¿Qué hacés con un dato o cifra que te da la IA?",[["No la uso para eso","E"],["Lo uso tal cual","O"],["A veces lo chequeo","F"],["Siempre lo verifico si es importante","I"]]],
+  ["En tu empresa, ¿hay reglas sobre qué datos se pueden subir?",[["No usamos IA","E"],["No hay reglas","O"],["Hay algunos acuerdos de palabra","F"],["Hay reglas claras y escritas","I"]]],
+  ["¿Qué esperás de este nivel?",[["Entender de qué se trata","E"],["Sacarle más provecho a lo que ya hago","O"],["Ordenar cómo la usamos en la empresa","F"],["Preparar el terreno para algo más avanzado","I"]]]
+ ],
+ res:{
+  E:{n:"Explorador/a", d:"Estás dando los primeros pasos con la IA. Es un buen momento para empezar con criterio, antes de que se instalen malos hábitos.", tip:"Esta semana, probá un asistente con una tarea simple de tu área, usando los cinco ingredientes del módulo 2."},
+  O:{n:"Usuario/a ocasional", d:"Ya la usás, pero con pedidos cortos y sin muchas reglas. Con un poco de método vas a notar un salto grande en la calidad de las respuestas.", tip:"Revisá la configuración de privacidad de tu asistente y reescribí tu pedido más frecuente con rol, contexto y formato."},
+  F:{n:"Usuario/a frecuente", d:"La usás seguido y con algo de criterio. Tu desafío es ordenar: reglas de datos, verificación y prompts reutilizables.", tip:"Armá tu semáforo de datos y compartilo con una persona de tu equipo."},
+  I:{n:"Integrador/a", d:"Ya tenés hábitos y algunas reglas. Este nivel te sirve para consolidarlos y dejar todo por escrito, como base para los niveles intermedio y avanzado.", tip:"Convertí tus pedidos frecuentes en un kit de prompts documentado y empezá la política de uso."}
+ }}
+];
+
+const BADGES = [
+ {id:"primera", n:"Primer paso", d:"Completaste tu primera lección", i:"🐣"},
+ {id:"racha3", n:"Ritmo de abeja", d:"3 días seguidos aprendiendo", i:"🔥"},
+ {id:"racha7", n:"Semana dorada", d:"7 días seguidos aprendiendo", i:"🏆"},
+ {id:"cinco", n:"Obrera incansable", d:"5 lecciones completadas", i:"🐝"},
+ {id:"perfecta", n:"Puntería perfecta", d:"Una lección sin errores", i:"🎯"},
+ {id:"curso", n:"Módulo completo", d:"Terminaste un módulo entero", i:"🍯"},
+ {id:"tests", n:"Punto de partida", d:"Hiciste el diagnóstico", i:"🧭"},
+ {id:"reflexion", n:"Mente reflexiva", d:"Escribiste 3 reflexiones", i:"✍️"}
+];
+
+const SITE = {
+ key:"campus-panal-ia-inicial-v1",
+ brand:"IA para tu Pyme",
+ brandSub:"Nivel inicial · Panal",
+ back:"../",
+ welcome:"Bienvenido/a al nivel inicial",
+ intro:"Lecciones cortas para usar la IA con criterio en tu empresa. Las entregas y el foro de consultas están en el aula de Google Classroom.",
+ pathsTitle:"Módulos del nivel",
+ pathsDesc:"Cinco módulos con lecciones de 5 a 8 minutos: conceptos, escenas reales de pymes, ejercicios y un resumen para llevar. Las entregas se hacen en el aula de Classroom.",
+ testsTitle:"Diagnóstico",
+ testsDesc:"Respondé según lo que hacés hoy, no lo que te gustaría hacer. Te da tu punto de partida y un primer paso concreto.",
+ testsMin:1,
+ aulaUrl:"",
+ hexUrl:"../../../eslabones/test/"
+};
+
+</script>
+<script>
+(function(){
+/* ===== CONFIGURACIÓN DE TRAZABILIDAD (ver guía en trazabilidad-apps-script.gs) =====
+   sheetUrl: URL de la aplicación web de Google Apps Script que guarda el avance en una planilla.
+             Solo funciona si el campus se publica en un hosting propio (Netlify, GitHub Pages, etc.).
+   formUrlTemplate: link prellenado de un Formulario de Google, con los marcadores
+             {nombre} {email} {empresa} {rol} {lecciones} {miel} {racha} {resumen}. Funciona en cualquier lado. */
+const CONFIG={sheetUrl:"",formUrlTemplate:""};
+const KEY=SITE.key;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<br\s*\/?>/g,". ").replace(/<[^>]+>/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dkey(new Date());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dkey(d);};
+
+const blank={onboarded:false,name:"",empresa:"",email:"",uid:"",role:"colaborador",goal:10,xp:0,done:{},hist:[],tests:{},refl:{},badges:{}};
+let S;
+try{S=Object.assign({},blank,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=Object.assign({},blank);}
+if(!S.uid)S.uid="p-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let pushT=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(pushT);pushT=setTimeout(pushRemote,1200);}
+save();
+
+// index
+const LESSONS=[];const COURSES={};
+PATHS.forEach(p=>p.courses.forEach(c=>{COURSES[c.id]={...c,path:p};c.lessons.forEach((l,i)=>LESSONS.push({...l,course:c,path:p,idx:i}));}));
+const LBY=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+
+const ROLE_ORDER={colaborador:["cultura","comunicacion","autogestion","liderazgo","at","profesionalizar"],lider:["liderazgo","comunicacion","at","cultura","autogestion","profesionalizar"],duenio:["profesionalizar","at","cultura","liderazgo","comunicacion","autogestion"]};
+function recommended(){
+ const nx=LESSONS.find(l=>!S.done[l.id]); return nx||null;
+}
+function recommendedOld(){
+ const order=ROLE_ORDER[S.role]||ROLE_ORDER.colaborador;
+ for(const pid of order){const l=LESSONS.find(x=>x.path.id===pid&&!S.done[x.id]);if(l)return l;}
+ return null;
+}
+function streak(){
+ const days=new Set(S.hist.map(h=>h.date));let n=0;let i=days.has(today())?0:1;
+ while(days.has(daysAgo(i))){n++;i++;}return n;
+}
+function bestStreak(){
+ const days=[...new Set(S.hist.map(h=>h.date))].sort();let best=0,cur=0,prev=null;
+ days.forEach(d=>{const t=new Date(d+"T12:00:00");if(prev&&(t-prev)/864e5<1.5)cur++;else cur=1;best=Math.max(best,cur);prev=t;});return best;
+}
+function minutesToday(){return S.hist.filter(h=>h.date===today()).reduce((a,h)=>a+h.min,0);}
+function coursePct(c){const n=c.lessons.filter(l=>S.done[l.id]).length;return {n,t:c.lessons.length,p:Math.round(n/c.lessons.length*100)};}
+function pathPct(p){let n=0,t=0;p.courses.forEach(c=>{const r=coursePct(c);n+=r.n;t+=r.t;});return {n,t,p:Math.round(n/t*100)};}
+const LEVELS=[[0,"Larva curiosa"],[100,"Abeja obrera"],[250,"Exploradora"],[450,"Constructora de panal"],[700,"Guardiana de la miel"],[1000,"Reina del panal"]];
+function level(){let cur=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(S.xp>=LEVELS[i][0]){cur=LEVELS[i];next=LEVELS[i+1]||null;}}return {cur,next};}
+
+function checkBadges(){
+ const got=[];const give=id=>{if(!S.badges[id]){S.badges[id]=today();got.push(id);}};
+ const nd=Object.keys(S.done).length;
+ if(nd>=1)give("primera"); if(nd>=5)give("cinco");
+ const st=Math.max(streak(),bestStreak()); if(st>=3)give("racha3"); if(st>=7)give("racha7");
+ if(Object.values(S.done).some(d=>d.total>0&&d.score===d.total))give("perfecta");
+ if(Object.values(COURSES).some(c=>coursePct(c).p===100))give("curso");
+ if(Object.keys(S.tests).length>=(SITE.testsMin||2))give("tests");
+ if(Object.values(S.refl).filter(v=>v&&v.trim()).length>=3)give("reflexion");
+ save(); return got;
+}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function burst(){for(let i=0;i<28;i++){const b=document.createElement("div");b.className="burst";const x=innerWidth/2,y=innerHeight/2;b.style.left=x+"px";b.style.top=y+"px";document.body.appendChild(b);const a=Math.random()*Math.PI*2,r=120+Math.random()*220;b.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>b.remove();}}
+
+function topStats(){$("#tStreak").textContent=streak();$("#tXp").textContent=S.xp;}
+
+/* ---------- trazabilidad ---------- */
+const ROLES={colaborador:"Colaborador/a",lider:"Líder de equipo",duenio:"Dueño/a o socio/a"};
+function summary(){
+ const porRuta={};PATHS.forEach(p=>{porRuta[p.id]=pathPct(p).p;});
+ return {uid:S.uid,nombre:S.name,email:S.email,empresa:S.empresa,rol:S.role,lecciones:Object.keys(S.done).length,total:LESSONS.length,miel:S.xp,racha:streak(),ultima:(S.hist[S.hist.length-1]||{}).date||"",porRuta,tests:Object.fromEntries(Object.entries(S.tests).map(([k,v])=>{const t=TESTS.find(x=>x.id===k);return [k,t?t.res[v].n:v];}))};
+}
+function summaryText(){const s=summary();
+ return `${SITE.brand} · Avance de ${s.nombre||"(sin nombre)"}${s.empresa?" ("+s.empresa+")":""}\nRol: ${ROLES[s.rol]}\nLecciones: ${s.lecciones}/${s.total} · Miel: ${s.miel} · Racha: ${s.racha} días · Última actividad: ${s.ultima||"-"}\n`+PATHS.map(p=>`- ${p.title}: ${s.porRuta[p.id]}%`).join("\n")+(Object.keys(s.tests).length?`\nTests: `+Object.values(s.tests).join(", "):"")+`\nCódigo: ${s.uid}`;}
+function track(evento,detalle){
+ if(!CONFIG.sheetUrl)return;
+ try{fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...summary(),evento,detalle,fecha:new Date().toISOString()})}).catch(()=>{});}catch(e){}
+}
+function formLink(){if(!CONFIG.formUrlTemplate)return "";const s=summary();const m={nombre:s.nombre,email:s.email,empresa:s.empresa,rol:ROLES[s.rol],lecciones:s.lecciones+"/"+s.total,miel:s.miel,racha:s.racha,resumen:summaryText()};
+ return CONFIG.formUrlTemplate.replace(/\{(\w+)\}/g,(x,k)=>encodeURIComponent(m[k]!=null?m[k]:""));}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Copiado. Pegalo en un mail o WhatsApp para Panal.");}catch(e){const L=$("#layer");L.innerHTML=`<div class="modal"><div class="card"><h2 style="font-size:22px">Copiá este texto</h2><textarea readonly style="min-height:200px;margin:12px 0">${esc(t)}</textarea><button class="btn" id="cpClose">Cerrar</button></div></div>`;$("#cpClose").onclick=()=>L.innerHTML="";}}
+
+// Sincronización con la base de datos del artifact (si el visitante tiene permiso de escritura)
+let DB=null,USER=null,UID=null,SYNC="local",IS_OWNER=false,pushing=false,dirty=false,lastRefl="";
+async function pushRemote(){
+ if(!DB||!UID)return; if(pushing){dirty=true;return;} pushing=true;
+ const st={...S};delete st.refl;
+ try{
+  await DB.doc("progreso/"+UID).set({state:st,...summary(),actualizado:new Date().toISOString()});
+  const r=JSON.stringify(S.refl||{});if(r!==lastRefl){await DB.doc("data/users/"+UID+"/bitacora").set({refl:S.refl||{}});lastRefl=r;}
+  SYNC="cloud";
+ }catch(e){if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")){DB=null;SYNC="local";}}
+ pushing=false; if(dirty){dirty=false;pushRemote();}
+}
+(async()=>{
+ try{
+  if(!window.claude||!window.claude.use)return;
+  USER=await window.claude.use("user"); DB=await window.claude.use("db");
+  if(USER){try{IS_OWNER=!!USER.isOwner();}catch(e){}}
+  if(!DB||!USER){DB=null;route();return;}
+  UID=await USER.id(); if(!UID){DB=null;route();return;}
+  const snap=await DB.doc("progreso/"+UID).get();
+  if(snap.exists){const r=snap.data();if(r&&r.state&&(r.state.hist||[]).length>S.hist.length){S=Object.assign({},blank,r.state,{refl:S.refl});}}
+  try{const b=await DB.doc("data/users/"+UID+"/bitacora").get();if(b.exists){S.refl=Object.assign({},b.data().refl||{},S.refl);lastRefl=JSON.stringify(S.refl);}}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  await pushRemote();
+  if(!$("#layer").innerHTML)route();
+ }catch(e){DB=null;}
+})();
+
+/* ---------- views ---------- */
+const app=$("#app");
+function hexIc(p,cls="ic",content){return `<div class="hex ${cls}" style="background:${p.soft}">${content||p.icon}</div>`;}
+
+function vInicio(){
+ const r=recommended();const st=streak();const mt=minutesToday();const pct=Math.min(100,Math.round(mt/S.goal*100));
+ const lv=level();
+ const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);const on=S.hist.some(h=>h.date===k);wk.push(`<div class="d ${on?"on":""} ${i===0?"hoy":""}"><div class="hex">${on?"🐝":""}</div><span>${"DLMMJVS"[d.getDay()]}</span></div>`);}
+ const inprog=Object.values(COURSES).filter(c=>{const x=coursePct(c);return x.n>0&&x.p<100;});
+ const hello=S.name?`Hola, ${esc(S.name)}`:"Hola";
+ return `
+ <div class="hero">
+  <div class="card today">
+   <svg class="deco" width="230" height="230" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F2A900" stroke-width="1.4" opacity=".55"><path d="M50 8l18 10v21L50 49 32 39V18z"/><path d="M68 39l18 10v21L68 80 50 70V49z"/><path d="M32 39l18 10v21L32 80 14 70V49z" fill="#F2A900" fill-opacity=".25"/></g></svg>
+   <div class="eyebrow">${hello} · Tu lección de hoy</div>
+   ${r?`<h1>${esc(r.title)}</h1>
+   <div class="meta"><span>${r.path.icon} ${esc(r.path.title)}</span><span>· ${esc(r.course.title)}</span><span>· ${r.min} min</span></div>
+   <p>Unos minutos al día alcanzan para construir hábitos que se notan en el equipo. Leé, escuchá, practicá y sumá miel a tu panal.</p>
+   <button class="btn miel" data-play="${r.id}">Empezar lección →</button>`
+   :`<h1>¡Completaste todo el campus! 🍯</h1><p>Podés repasar cualquier lección o volver a hacer los tests de autoconocimiento.</p><button class="btn miel" data-go="rutas">Repasar lecciones</button>`}
+  </div>
+  <div class="card habit">
+   <div style="display:flex;gap:18px;align-items:center">
+    <div class="ring" style="--p:${pct}"><div>${mt}/${S.goal}<br><span class="muted" style="font-size:11px;font-weight:500">min hoy</span></div></div>
+    <div><h3 style="font-size:20px">${st>0?`🔥 ${st} ${st===1?"día":"días"} de racha`:"Empezá tu racha hoy"}</h3>
+    <div class="muted" style="font-size:14px">${pct>=100?"¡Meta diaria cumplida!":"Meta diaria: "+S.goal+" minutos"}</div></div>
+   </div>
+   <div class="week">${wk.join("")}</div>
+   <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><b>${lv.cur[1]}</b><span class="muted">${lv.next?`${S.xp}/${lv.next[0]} 🍯`:"Nivel máximo"}</span></div>
+   <div class="bar"><i style="width:${lv.next?Math.round((S.xp-lv.cur[0])/(lv.next[0]-lv.cur[0])*100):100}%"></i></div></div>
+  </div>
+ </div>
+ ${inprog.length?`<section><h2>Seguí donde dejaste</h2><div class="grid g2">${inprog.map(courseCard).join("")}</div></section>`:""}
+ ${SITE.aulaUrl?`<section><div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#DDE8F5;border-color:transparent"><div style="font-size:34px">🏫</div><div style="flex:1;min-width:220px"><h3 style="font-size:19px">Entregas, foro y devoluciones</h3><div class="muted" style="font-size:14px">Están en el aula de Google Classroom. Cada módulo tiene su entrega o actividad y un foro de consultas.</div></div><a class="btn" href="${SITE.aulaUrl}" target="_blank" rel="noopener" style="text-decoration:none">Ir al aula →</a></div></section>`:""}
+ <section><h2>${SITE.pathsTitle}</h2>${PATHS.map(p=>`<div class="grid g2">${p.courses.map(courseCard).join("")}</div>`).join("")}</section>
+ <section><h2>${SITE.testsTitle}</h2><div class="grid g2">${TESTS.map(testCard).join("")}</div></section>`;
+}
+function pathCard(p){const x=pathPct(p);const nl=p.courses.reduce((a,c)=>a+c.lessons.length,0);
+ return `<button class="card pathcard" data-go="ruta-${p.id}">${hexIc(p)}${p.tag?`<span class="tag" style="background:${p.soft};color:${p.color};align-self:flex-start">${esc(p.tag)}</span>`:""}<h3 style="font-size:18px">${esc(p.title)}</h3><div class="muted" style="font-size:14px;flex:1">${esc(p.desc)}</div><div class="muted" style="font-size:13px">${p.courses.length} cursos · ${nl} lecciones</div><div class="bar"><i style="width:${x.p}%;background:${p.color}"></i></div></button>`;}
+function courseCard(c){c=COURSES[c.id]||c;const x=coursePct(c);const p=c.path;
+ return `<button class="card coursecard" data-go="curso-${c.id}">${hexIc(p)}<div style="flex:1;min-width:0"><div class="eyebrow" style="color:${p.color}">${esc(p.title)}</div><h3 style="font-size:18px;margin:2px 0 4px">${esc(c.title)}</h3><div class="muted" style="font-size:14px;margin-bottom:8px">${x.n} de ${x.t} lecciones</div><div class="bar"><i style="width:${x.p}%;background:${p.color}"></i></div></div></button>`;}
+function testCard(t){const r=S.tests[t.id];
+ return `<div class="card testcard"><div class="ic">${t.icon}</div><h3 style="font-size:20px">${esc(t.title)}</h3><div class="muted">${esc(t.desc)}</div>${r?`<div style="font-size:15px">Tu resultado: <b>${esc(t.res[r].n)}</b></div>`:""}<div><button class="btn ${r?"ghost":""}" data-test="${t.id}">${r?"Repetir test":"Hacer el test · "+t.min+" min"}</button></div></div>`;}
+
+function vRutas(){return `<div class="eyebrow">Catálogo</div><h1 style="font-size:34px;margin:6px 0 6px">${SITE.pathsTitle}</h1><p class="muted" style="max-width:60ch;margin:0">${SITE.pathsDesc}</p>
+ ${PATHS.map(p=>`<section><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">${hexIc(p,"ic\" style=\"width:44px;height:40px;font-size:20px;background:"+p.soft)}<div><h2 style="font-size:22px">${esc(p.title)}${p.tag?` <span class="tag" style="background:${p.soft};color:${p.color};vertical-align:middle">${esc(p.tag)}</span>`:""}</h2><div class="muted" style="font-size:14px">${esc(p.desc)}</div></div></div><div class="grid g2">${p.courses.map(courseCard).join("")}</div></section>`).join("")}`;}
+
+function vRuta(id){const p=PATHS.find(x=>x.id===id);if(!p)return vRutas();const x=pathPct(p);
+ return `<button class="back" data-go="rutas">← Todas las rutas</button>
+ <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Ruta${p.tag?" · "+esc(p.tag):""}</div><h1 style="font-size:30px;margin:4px 0">${esc(p.title)}</h1><div style="margin-bottom:10px">${esc(p.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones completadas</div></div></div>
+ ${p.id==="at"?`<div class="card" style="padding:16px 18px;margin-top:16px;font-size:14px"><b>Referencia:</b> Kertész, R. <i>Manual para la empresa familiar</i>, Universidad de Flores, 2010, capítulos IV y V: «El análisis transaccional en las empresas familiares» (partes 1 y 2). El enfoque de Kertész se usa como referencia: las lecciones, ejemplos y ejercicios son de elaboración propia y no reemplazan la lectura del libro.</div>`:""}
+ ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
+
+function lessonList(c){const firstOpen=c.lessons.find(l=>!S.done[l.id]);
+ return `<div class="lessonlist">${c.lessons.map((l,i)=>{const d=S.done[l.id];return `<button class="card lrow ${d?"done":""} ${firstOpen&&firstOpen.id===l.id?"next":""}" data-play="${l.id}"><div class="hex n">${d?"✓":i+1}</div><div><b style="color:var(--carbon)">${esc(l.title)}</b><div class="muted" style="font-size:13px">${l.min} min · ${l.steps.length} pasos${d?` · ${d.score}/${d.total} aciertos`:""}</div></div><span class="go">${d?"Repasar":"Empezar →"}</span></button>`;}).join("")}</div>`;}
+
+function vCurso(id){const c=COURSES[id];if(!c)return vRutas();const p=c.path;const x=coursePct(c);
+ return `<button class="back" data-go="ruta-${p.id}">← ${esc(p.title)}</button>
+ <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Curso</div><h1 style="font-size:30px;margin:4px 0">${esc(c.title)}</h1><div style="margin-bottom:10px">${esc(c.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones · ${c.lessons.reduce((a,l)=>a+l.min,0)} minutos en total</div></div></div>
+ ${lessonList(c)}`;}
+
+function vTests(){return `<div class="eyebrow">Autoconocimiento</div><h1 style="font-size:34px;margin:6px 0 6px">${SITE.testsTitle}</h1><p class="muted" style="max-width:60ch;margin:0 0 20px">${SITE.testsDesc}</p><div class="grid g2">${TESTS.map(testCard).join("")}</div>`;}
+
+function vProgreso(){
+ const nd=Object.keys(S.done).length;const lv=level();
+ const cells=[];for(let i=27;i>=0;i--){const k=daysAgo(i);const m=S.hist.filter(h=>h.date===k).length;cells.push(`<div class="hex ${m>=3?"l3":m===2?"l2":m===1?"l1":""}" title="${k}: ${m} lecciones"></div>`);}
+ const hist=S.hist.slice().reverse().slice(0,12);
+ const refl=Object.entries(S.refl).filter(([k,v])=>v&&v.trim());
+ return `<div class="eyebrow">Tu panal</div><h1 style="font-size:34px;margin:6px 0 20px">Progreso</h1>
+ <div class="grid g4">
+  <div class="card stat"><b>🔥 ${streak()}</b><span class="muted">días de racha · mejor: ${bestStreak()}</span></div>
+  <div class="card stat"><b>${nd}/${LESSONS.length}</b><span class="muted">lecciones completadas</span></div>
+  <div class="card stat"><b>🍯 ${S.xp}</b><span class="muted">puntos de miel</span></div>
+  <div class="card stat"><b style="font-size:20px;padding:8px 0">${lv.cur[1]}</b><span class="muted">${lv.next?`faltan ${lv.next[0]-S.xp} para «${lv.next[1]}»`:"nivel máximo"}</span></div>
+ </div>
+ <section><h2>Últimas 4 semanas</h2><div class="card heat">${cells.join("")}</div></section>
+ <section><h2>Insignias</h2><div class="grid g4">${BADGES.map(b=>`<div class="card badge ${S.badges[b.id]?"on":""}"><div class="hex">${b.i}</div><b>${b.n}</b><span>${b.d}</span></div>`).join("")}</div></section>
+ <section><h2>Avance por ruta</h2><div class="grid g2">${PATHS.map(p=>{const x=pathPct(p);return `<div class="card" style="padding:18px;display:flex;gap:14px;align-items:center">${hexIc(p)}<div style="flex:1"><b style="color:var(--carbon)">${esc(p.title)}</b><div class="bar" style="margin:8px 0 4px"><i style="width:${x.p}%;background:${p.color}"></i></div><span class="muted" style="font-size:13px">${x.n} de ${x.t} lecciones</span></div></div>`;}).join("")}</div></section>
+ <section><h2>Historial</h2>${hist.length?`<div class="card hist">${hist.map(h=>{const l=LBY[h.id];return `<div><span>${l?l.path.icon+" "+esc(l.title):esc(h.id)}</span><span class="muted">${h.date.split("-").reverse().join("/")} · ${h.score}/${h.total}</span></div>`;}).join("")}</div>`:`<p class="muted">Todavía no completaste lecciones. ¡La primera te espera en Inicio!</p>`}</section>
+ <section><h2>Tu bitácora de reflexiones</h2>${refl.length?`<div class="grid g2">${refl.map(([k,v])=>{const l=LBY[k];return `<div class="card" style="padding:18px"><div class="eyebrow">${l?esc(l.title):""}</div><p style="margin:6px 0 0;white-space:pre-wrap">${esc(v)}</p></div>`;}).join("")}</div>`:`<p class="muted">Las respuestas que escribas en los ejercicios de reflexión van a aparecer acá.</p>`}</section>
+ <section><h2>Registro de tu avance</h2><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;gap:10px;align-items:center"><span style="font-size:22px">${SYNC==="cloud"?"☁️":"💾"}</span><div><b style="color:var(--carbon)">${SYNC==="cloud"?"Tu avance se sincroniza con tu cuenta":"Tu avance se guarda en este navegador"}</b><div class="muted" style="font-size:14px">${SYNC==="cloud"?"Panal puede ver tus lecciones, puntos y racha. Tus reflexiones quedan privadas.":(CONFIG.sheetUrl?"Cada lección completada se registra automáticamente en la planilla de Panal.":"Para que Panal registre tu avance, envialo con alguno de estos botones.")}</div></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${formLink()?`<a class="btn miel" href="${esc(formLink())}" target="_blank" rel="noopener" style="text-decoration:none">Enviar mi avance a Panal</a>`:""}<button class="btn ghost" id="copySum">Copiar resumen de mi avance</button></div>
+ </div></section>
+ <section><div class="card" style="padding:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b style="color:var(--carbon)">Perfil</b><div class="muted" style="font-size:14px">${esc(S.name||"Sin nombre")}${S.empresa?" · "+esc(S.empresa):""} · ${ROLES[S.role]} · meta de ${S.goal} min por día</div></div><button class="btn ghost" id="editProfile">Editar perfil</button><button class="btn ghost" id="resetAll" style="color:var(--err)">Reiniciar progreso</button></div></section>`;
+}
+
+let PANEL={rows:null,err:"",filtro:""};
+async function loadPanel(){
+ PANEL.rows=null;PANEL.err="";
+ if(!DB){PANEL.err="El panel necesita la base de datos del campus, que solo está disponible dentro de Claude.";route();return;}
+ let done=false;const t=setTimeout(()=>{if(!done){PANEL.err="No se pudo leer la base de datos todavía. Probá de nuevo en unos segundos.";route();}},10000);
+ try{const q=await DB.collection("progreso").limit(1000).get();done=true;clearTimeout(t);
+  const rows=q.docs.map(d=>({id:d.id,...d.data()}));
+  try{const ps=await USER.profiles(rows.map(r=>r.id));rows.forEach(r=>{const p=ps&&ps[r.id];r.cuenta=p?(p.name||"")+(p.email?" · "+p.email:""):"";});}catch(e){}
+  PANEL.rows=rows;}catch(e){done=true;clearTimeout(t);PANEL.err="No se pudo leer la base de datos ("+(e&&e.code||"error")+").";}
+ if(view==="panel")route();
+}
+function panelCSV(rows){
+ const head=["Nombre","Cuenta","Empresa","Rol","Lecciones","Miel","Racha","Ultima actividad",...PATHS.map(p=>p.title),"Tests"];
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ return [head.map(q).join(","),...rows.map(r=>[r.nombre,r.cuenta,r.empresa,ROLES[r.rol]||r.rol,r.lecciones+"/"+r.total,r.miel,r.racha,r.ultima,...PATHS.map(p=>(r.porRuta||{})[p.id]+"%"),Object.values(r.tests||{}).join(" / ")].map(q).join(","))].join("\n");
+}
+function vPanel(){
+ if(!IS_OWNER)return `<p class="muted">El panel de seguimiento es solo para el equipo de Panal.</p>`;
+ if(PANEL.rows===null&&!PANEL.err){setTimeout(loadPanel,0);return `<h1 style="font-size:34px">Panel de seguimiento</h1><p class="muted">Cargando participantes…</p>`;}
+ if(PANEL.err)return `<h1 style="font-size:34px">Panel de seguimiento</h1><p class="muted">${esc(PANEL.err)}</p><button class="btn" id="pnRef">Reintentar</button>`;
+ const emp=[...new Set(PANEL.rows.map(r=>r.empresa||"(sin empresa)"))].sort();
+ const rows=PANEL.rows.filter(r=>!PANEL.filtro||(r.empresa||"(sin empresa)")===PANEL.filtro).sort((a,b)=>(b.ultima||"").localeCompare(a.ultima||""));
+ const act=rows.filter(r=>r.ultima&&r.ultima>=daysAgo(7)).length;
+ const avg=rows.length?Math.round(rows.reduce((s,r)=>s+(r.lecciones||0),0)/rows.length*10)/10:0;
+ return `<div class="eyebrow">Solo para Panal</div><h1 style="font-size:34px;margin:6px 0 16px">Panel de seguimiento</h1>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><select id="pnEmp" style="padding:10px 12px;border-radius:12px;border:2px solid var(--linea);font:inherit"><option value="">Todas las empresas</option>${emp.map(e=>`<option ${PANEL.filtro===e?"selected":""}>${esc(e)}</option>`).join("")}</select><button class="btn ghost" id="pnRef">Actualizar</button><button class="btn" id="pnCsv">Copiar CSV para Excel / Sheets</button></div>
+ <div class="grid g4"><div class="card stat"><b>${rows.length}</b><span class="muted">participantes</span></div><div class="card stat"><b>${act}</b><span class="muted">activos últimos 7 días</span></div><div class="card stat"><b>${avg}</b><span class="muted">lecciones promedio</span></div><div class="card stat"><b>${rows.filter(r=>r.lecciones>=r.total).length}</b><span class="muted">completaron todo</span></div></div>
+ <section><div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:820px"><thead><tr style="text-align:left;background:#FFF3D1">${["Participante","Empresa","Rol","Lecciones","Racha","Miel","Última",...PATHS.map(p=>p.icon)].map(h=>`<th style="padding:10px 12px">${h}</th>`).join("")}</tr></thead><tbody>
+ ${rows.length?rows.map(r=>`<tr style="border-top:1px solid var(--linea)"><td style="padding:10px 12px"><b>${esc(r.nombre||"(sin nombre)")}</b><div class="muted" style="font-size:12px">${esc(r.cuenta||"")}</div></td><td style="padding:10px 12px">${esc(r.empresa||"")}</td><td style="padding:10px 12px">${esc(ROLES[r.rol]||"")}</td><td style="padding:10px 12px">${r.lecciones}/${r.total}</td><td style="padding:10px 12px">🔥 ${r.racha}</td><td style="padding:10px 12px">${r.miel}</td><td style="padding:10px 12px">${r.ultima?esc(r.ultima.split("-").reverse().join("/")):"-"}</td>${PATHS.map(p=>`<td style="padding:10px 12px">${(r.porRuta||{})[p.id]||0}%</td>`).join("")}</tr>`).join(""):`<tr><td colspan="12" style="padding:18px" class="muted">Todavía no hay participantes registrados.</td></tr>`}
+ </tbody></table></div></section>`;
+}
+let view="inicio";
+function route(){
+ const h=(location.hash||"#inicio").slice(1)||"inicio";view=h;
+ let html;
+ if(h==="rutas")html=vRutas(); else if(h.startsWith("ruta-"))html=vRuta(h.slice(5)); else if(h.startsWith("curso-"))html=vCurso(h.slice(6));
+ else if(h==="tests")html=vTests(); else if(h==="progreso")html=vProgreso(); else if(h==="panel")html=vPanel(); else {view="inicio";html=vInicio();}
+ app.innerHTML=html;
+ const tab=view.startsWith("ruta")||view.startsWith("curso")?"rutas":view;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+ const tp=$("#tabPanel");if(tp)tp.style.display=IS_OWNER&&DB?"":"none";
+ topStats();
+}
+function go(v){if(location.hash==="#"+v)route();else location.hash=v;window.scrollTo(0,0);}
+addEventListener("hashchange",()=>{const L=$("#layer");if(L.querySelector(".overlay")){stopSpeak();L.innerHTML="";document.body.style.overflow="";}route();window.scrollTo(0,0);});
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return;}
+ const t=e.target.closest("#tabs button");if(t){go(t.dataset.v);return;}
+ const p=e.target.closest("[data-play]");if(p&&!e.target.closest(".overlay")){play(p.dataset.play);return;}
+ const ts=e.target.closest("[data-test]");if(ts){runTest(ts.dataset.test);return;}
+ if(e.target.id==="resetAll")confirmReset(); if(e.target.id==="editProfile")onboarding(true);
+ if(e.target.id==="copySum")copyText(summaryText());
+ if(e.target.id==="pnRef")loadPanel();
+ if(e.target.id==="pnCsv"&&PANEL.rows)copyText(panelCSV(PANEL.rows.filter(r=>!PANEL.filtro||(r.empresa||"(sin empresa)")===PANEL.filtro)));
+});
+document.addEventListener("change",e=>{if(e.target.id==="pnEmp"){PANEL.filtro=e.target.value;route();}
+});
+
+/* ---------- speech ---------- */
+const canSpeak="speechSynthesis" in window;
+function speak(text,btn){
+ try{
+  if(speechSynthesis.speaking){speechSynthesis.cancel();btn&&btn.classList.remove("on");return;}
+  const u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=1;
+  const v=speechSynthesis.getVoices().find(v=>/es[-_](AR|419|MX|US)/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
+  u.onend=()=>btn&&btn.classList.remove("on");btn&&btn.classList.add("on");speechSynthesis.speak(u);
+ }catch(e){toast("El audio no está disponible en este navegador.");}
+}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel();}catch(e){}}
+function stepText(s){
+ switch(s.t){case "card":return s.h+". "+strip(s.p);case "scene":return s.lines.map(l=>s.who[l[0]].split("·")[0]+" dice: "+l[1]).join(" ")+" "+s.q+" "+s.o.map(o=>o[0]).join(". ");
+ case "quiz":return s.q+" "+s.o.map((o,i)=>"Opción "+(i+1)+": "+o[0]).join(". ");case "order":case "match":case "reflect":return s.q;case "take":return "Para llevar: "+s.pts.join(". ");}return "";
+}
+
+/* ---------- player ---------- */
+const KIND={card:"Concepto",scene:"Escena",quiz:"Pregunta",order:"Ejercicio · Ordenar",match:"Ejercicio · Unir",reflect:"Reflexión",take:"Para llevar"};
+function play(id){
+ const L=LBY[id];if(!L)return;
+ let i=0,score=0,total=0,gained=0,perfect=true;
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="overlay" role="dialog" aria-label="Lección"><div class="ph"><button class="x" id="pClose" aria-label="Cerrar">✕</button><div class="segs">${L.steps.map(()=>"<i></i>").join("")}</div>${canSpeak?`<button class="listen" id="pListen">🔊 Escuchar</button>`:""}</div><div class="pbody"><div class="pinner" id="pBody"></div></div><div class="pf" id="pFoot"><div class="pinner"><div class="fb" id="pFb"></div><button class="btn" id="pNext">Continuar</button></div></div></div>`;
+ document.body.style.overflow="hidden";
+ const body=$("#pBody"),foot=$("#pFoot"),fb=$("#pFb"),next=$("#pNext");
+ $("#pClose").onclick=close;
+ if(canSpeak)$("#pListen").onclick=e=>speak(stepText(L.steps[i]),e.currentTarget);
+ function close(){stopSpeak();layer.innerHTML="";document.body.style.overflow="";route();}
+ function setFoot(state,msg,enabled){foot.className="pf"+(state?" "+state:"");fb.innerHTML=msg||"";next.disabled=!enabled;}
+ function award(ok){total++;if(ok){score++;gained+=10;}else perfect=false;}
+ function render(){
+  stopSpeak();const l=$("#pListen");l&&l.classList.remove("on");
+  document.querySelectorAll(".segs i").forEach((s,k)=>s.classList.toggle("on",k<=i));
+  const s=L.steps[i];body.parentElement.parentElement.scrollTop=0;
+  next.textContent=i===L.steps.length-1?"Terminar lección":"Continuar";
+  const head=`<div class="stepk">${KIND[s.t]}</div>`;
+  if(s.t==="card"){body.innerHTML=`${head}<div class="card concept"><h2 class="steph">${esc(s.h)}</h2><div class="stepp">${s.p}</div></div>`;setFoot("","",true);}
+  else if(s.t==="take"){body.innerHTML=`${head}<div class="card concept" style="background:#FFF3D1;border-color:#F6DE9C"><h2 class="steph">🍯 Lo que te llevás</h2><ul class="take" style="padding-left:20px;margin:0">${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;setFoot("","",true);}
+  else if(s.t==="quiz"||s.t==="scene"){
+   let pre="";
+   if(s.t==="scene"){pre=`<div class="card chat" id="chat"><div class="muted" style="font-size:13px">${Object.values(s.who).map(esc).join(" &nbsp;·&nbsp; ")}</div></div>`;}
+   body.innerHTML=`${head}${pre}<h2 class="steph" style="font-size:24px;margin-top:${s.t==="scene"?"22px":"0"};${s.t==="scene"?"opacity:0":""}" id="qh">${esc(s.q)}</h2><div class="opts" id="opts" style="${s.t==="scene"?"opacity:0":""}">${s.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join("")}</div>`;
+   setFoot("","Elegí una opción",false);
+   if(s.t==="scene"){const chat=$("#chat");let k=0;const tick=()=>{if(!chat.isConnected)return;if(k<s.lines.length){const [w,t]=s.lines[k];const d=document.createElement("div");d.className="bub "+w;d.innerHTML=`<small>${esc(s.who[w].split("·")[0])}</small>${esc(t)}`;chat.appendChild(d);k++;setTimeout(tick,650);}else{["#qh","#opts"].forEach(q=>{const el=$(q);if(!el)return;el.style.transition="opacity .3s";el.style.opacity=1;});}};setTimeout(tick,250);}
+   body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const o=s.o[+b.dataset.k];const ok=!!o[1];award(ok);
+    body.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;const oo=s.o[k];if(oo[1])x.classList.add("ok");});
+    if(!ok)b.classList.add("err");
+    b.insertAdjacentHTML("beforeend",`<span class="ofb">${esc(o[2])}</span>`);
+    if(!ok){const c=body.querySelector(".opt.ok");c&&c.insertAdjacentHTML("beforeend",`<span class="ofb">${esc(s.o[+c.dataset.k][2])}</span>`);}
+    setFoot(ok?"ok":"err",ok?"<b>¡Bien!</b> +10 🍯":"<b>Casi.</b> Mirá la respuesta correcta.",true);
+   });
+  }
+  else if(s.t==="order"){
+   const pool=shuffle(s.items.map((t,k)=>({t,k})));let ans=[];
+   if(pool.every((p,k)=>p.k===k))pool.reverse();
+   const draw=(checked)=>{
+    body.innerHTML=`${head}<h2 class="steph" style="font-size:24px">${esc(s.q)}</h2><div class="muted" style="font-size:14px">Tocá los elementos en el orden correcto. Tocá uno ya ubicado para devolverlo.</div><div class="answer" id="ans">${ans.length?ans.map((a,k)=>`<button class="tile ${checked?(a.k===k?"ok":"err"):""}" data-a="${k}"><span class="k">${k+1}</span>${esc(a.t)}</button>`).join(""):`<span class="muted" style="font-size:14px;padding:8px">Tu orden aparece acá</span>`}</div><div class="pool">${pool.map((p,k)=>`<button class="tile" data-p="${k}">${esc(p.t)}</button>`).join("")}</div>${checked&&!ans.every((a,k)=>a.k===k)?`<div class="card" style="padding:16px;margin-top:6px"><b>Orden correcto</b><ol style="margin:8px 0 0">${s.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`:""}`;
+    if(checked)return;
+    body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ans.push(pool.splice(+b.dataset.p,1)[0]);draw();upd();});
+    body.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);draw();upd();});
+   };
+   let checked=false;
+   const upd=()=>{if(!checked)setFoot("",ans.length===s.items.length?"¿Listo? Comprobá tu orden.":"Ordená todos los elementos",ans.length===s.items.length);next.textContent="Comprobar";};
+   draw();upd();
+   next.dataset.mode="check";
+   next.onclick=()=>{
+    if(next.dataset.mode==="check"){checked=true;const ok=ans.every((a,k)=>a.k===k);award(ok);draw(true);setFoot(ok?"ok":"err",ok?"<b>¡Orden perfecto!</b> +10 🍯":"<b>Casi.</b> Revisá el orden correcto.",true);next.dataset.mode="";next.textContent=i===L.steps.length-1?"Terminar lección":"Continuar";}
+    else{next.onclick=advance;advance();}
+   };
+   return;
+  }
+  else if(s.t==="match"){
+   const left=shuffle(s.pairs.map((p,k)=>({t:p[0],a:p[1],k})));const right=shuffle(s.pairs.map((p,k)=>({t:p[1],k})));
+   let sel=null,errs=0,doneN=0;const doneL=new Set(),doneR=new Set();
+   body.innerHTML=`${head}<h2 class="steph" style="font-size:24px">${esc(s.q)}</h2><div class="muted" style="font-size:14px">Tocá un elemento de la izquierda y después su pareja de la derecha.</div><div class="mcols"><div class="mcol">${left.map((x,k)=>`<button class="tile" data-l="${k}">${esc(x.t)}</button>`).join("")}</div><div class="mcol">${right.map((x,k)=>`<button class="tile" data-r="${k}">${esc(x.t)}</button>`).join("")}</div></div>`;
+   setFoot("","Uní todas las parejas",false);
+   body.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(doneL.has(+b.dataset.l))return;body.querySelectorAll("[data-l]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.l;});
+   body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    const r=+b.dataset.r;if(sel===null||doneR.has(r))return;const L0=left[sel];
+    if(right[r].t===L0.a){doneL.add(sel);doneR.add(r);body.querySelector(`[data-l="${sel}"]`).className="tile done";b.className="tile done";sel=null;doneN++;
+     if(doneN===s.pairs.length){const ok=errs===0;award(ok);setFoot(ok?"ok":"err",ok?"<b>¡Sin errores!</b> +10 🍯":`<b>Completado</b> con ${errs} ${errs===1?"error":"errores"}.`,true);}
+    }else{errs++;b.classList.add("shake","err");setTimeout(()=>b.classList.remove("shake","err"),400);}
+   });
+  }
+  else if(s.t==="reflect"){
+   body.innerHTML=`${head}<div class="card concept"><h2 class="steph" style="font-size:24px">✍️ ${esc(s.q)}</h2><p class="muted" style="margin-top:-4px">Tu respuesta es privada y se guarda en tu bitácora de Progreso.</p><textarea id="refl" placeholder="Escribí acá…">${esc(S.refl[L.id]||"")}</textarea></div>`;
+   setFoot("","Opcional, pero ayuda a fijar lo aprendido",true);
+   $("#refl").oninput=e=>{S.refl[L.id]=e.target.value;save();};
+  }
+  next.onclick=advance;
+ }
+ function advance(){if(i<L.steps.length-1){i++;render();}else finish();}
+ function finish(){
+  stopSpeak();const first=!S.done[L.id];const bonus=first?20:5;gained+=bonus;
+  S.xp+=gained;S.done[L.id]={date:today(),score,total};S.hist.push({id:L.id,date:today(),score,total,min:L.min});
+  const nb=checkBadges();save();topStats();track("leccion",L.title+" ("+score+"/"+total+")");
+  const st=streak();const nx=recommended();
+  $(".ph .segs").innerHTML=L.steps.map(()=>"<i class='on'></i>").join("");
+  body.innerHTML=`<div class="endscr"><div class="big">🍯</div><h1 style="font-size:32px;margin:10px 0 6px">¡Lección completada!</h1><p class="muted" style="margin:0">${esc(L.title)}</p>
+  <div class="endstats"><div class="card"><b>+${gained}</b><span class="muted">miel</span></div><div class="card"><b>${score}/${total}</b><span class="muted">aciertos</span></div><div class="card"><b>🔥 ${st}</b><span class="muted">${st===1?"día":"días"} de racha</span></div></div>
+  ${nb.length?`<div class="card" style="padding:16px;max-width:420px;margin:0 auto 20px;background:#FFF3D1;border-color:#F6DE9C"><b>¡Nueva insignia!</b><div style="margin-top:6px">${nb.map(id=>{const b=BADGES.find(x=>x.id===id);return `${b.i} ${esc(b.n)}`;}).join(" · ")}</div></div>`:""}
+  ${nx?`<p class="muted">Próxima lección sugerida: <b style="color:var(--carbon)">${esc(nx.title)}</b></p>`:""}</div>`;
+  foot.className="pf";fb.innerHTML="";next.disabled=false;
+  if(nx){next.textContent="Siguiente lección →";next.onclick=()=>play(nx.id);fb.innerHTML=`<button class="btn ghost" id="pDone">Volver al inicio</button>`;$("#pDone").onclick=()=>{close();go("inicio");};}
+  else{next.textContent="Volver al inicio";next.onclick=()=>{close();go("inicio");};}
+  burst();
+ }
+ render();
+}
+
+/* ---------- tests ---------- */
+function runTest(id){
+ const T=TESTS.find(t=>t.id===id);let i=0;const tally={};
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="overlay" role="dialog" aria-label="Test"><div class="ph"><button class="x" id="tClose" aria-label="Cerrar">✕</button><div class="segs">${T.qs.map(()=>"<i></i>").join("")}</div></div><div class="pbody"><div class="pinner" id="tBody"></div></div></div>`;
+ document.body.style.overflow="hidden";
+ const close=()=>{layer.innerHTML="";document.body.style.overflow="";route();};
+ $("#tClose").onclick=close;const body=$("#tBody");
+ const draw=()=>{
+  document.querySelectorAll(".segs i").forEach((s,k)=>s.classList.toggle("on",k<=i));
+  const [q,opts]=T.qs[i];
+  body.innerHTML=`<div class="stepk">${T.icon} ${esc(T.title)} · ${i+1} de ${T.qs.length}</div><h2 class="steph">${esc(q)}</h2><div class="opts">${shuffle(opts).map(o=>`<button class="opt" data-v="${esc(o[1])}">${esc(o[0])}</button>`).join("")}</div>`;
+  body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{tally[b.dataset.v]=(tally[b.dataset.v]||0)+1;b.classList.add("ok");setTimeout(()=>{i++;i<T.qs.length?draw():result();},220);});
+ };
+ const result=()=>{
+  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];const first=!S.tests[id];S.tests[id]=top;if(first)S.xp+=15;const nb=checkBadges();save();topStats();track("test",T.title+": "+T.res[top].n);
+  const r=T.res[top];const max=T.qs.length;
+  body.innerHTML=`<div class="endscr" style="text-align:left;max-width:600px;margin:0 auto"><div class="stepk">Tu perfil</div><h1 style="font-size:36px;margin-bottom:12px">${T.icon} ${esc(r.n)}</h1><p class="stepp">${esc(r.d)}</p>
+  <div class="card" style="padding:18px;margin:18px 0;background:#FFF3D1;border-color:#F6DE9C"><b>💡 Para practicar esta semana</b><p style="margin:6px 0 0">${esc(r.tip)}</p></div>
+  <div class="card" style="padding:18px"><b>Tu distribución</b>${Object.keys(T.res).map(k=>`<div style="margin-top:10px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>${esc(T.res[k].n)}</span><span class="muted">${tally[k]||0}</span></div><div class="bar"><i style="width:${(tally[k]||0)/max*100}%"></i></div></div>`).join("")}</div>
+  ${first?`<p class="muted">+15 🍯 por completar el test${nb.length?" · ¡nueva insignia!":""}</p>`:""}
+  <div style="margin-top:18px"><button class="btn" id="tBack">Listo</button></div></div>`;
+  $("#tBack").onclick=close;if(first)burst();
+ };
+ draw();
+}
+
+/* ---------- onboarding & reset ---------- */
+function onboarding(edit){
+ const layer=$("#layer");let role=S.role,goal=S.goal;
+ layer.innerHTML=`<div class="modal"><div class="card">
+  <svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#F2A900"/><path d="M20 11l7.8 4.5v9L20 29l-7.8-4.5v-9z" fill="#221D16"/></svg>
+  <h1 style="font-size:28px;margin:10px 0 6px">${edit?"Tu perfil":SITE.welcome}</h1>
+  <p class="muted" style="margin:0 0 18px">${edit?"Ajustá tus datos y tu meta diaria.":SITE.intro}</p>
+  <form id="obForm">
+  <label class="l" for="obName">Nombre y apellido <span style="color:var(--err)">*</span></label><input type="text" id="obName" value="${esc(S.name)}" placeholder="Ej.: Laura Fernández" maxlength="60" required autocomplete="name">
+  <label class="l" for="obEmp">Empresa <span style="color:var(--err)">*</span></label><input type="text" id="obEmp" value="${esc(S.empresa)}" placeholder="¿En qué empresa trabajás?" maxlength="60" required autocomplete="organization">
+  ${CONFIG.sheetUrl||CONFIG.formUrlTemplate?`<label class="l" for="obMail">Email <span class="muted" style="font-weight:400">(para que Panal registre tu avance)</span></label><input type="text" id="obMail" value="${esc(S.email)}" placeholder="nombre@empresa.com" maxlength="80">`:""}
+  <label class="l">¿Cuál es tu rol?</label><div class="chips" id="obRole">${[["colaborador","Colaborador/a"],["lider","Líder de equipo"],["duenio","Dueño/a o socio/a"]].map(([k,v])=>`<button type="button" data-k="${k}" class="${role===k?"on":""}">${v}</button>`).join("")}</div>
+  <label class="l">Meta diaria</label><div class="chips" id="obGoal">${[[5,"5 min · Tranqui"],[10,"10 min · Constante"],[15,"15 min · Intensa"]].map(([k,v])=>`<button type="button" data-k="${k}" class="${goal===k?"on":""}">${v}</button>`).join("")}</div>
+  <div id="obErr" role="alert" style="color:var(--err);font-size:14px;font-weight:500;margin:-6px 0 12px;min-height:0"></div>
+  <p class="muted" style="font-size:12px;margin:0 0 12px"><span style="color:var(--err)">*</span> Campos obligatorios</p>
+  <button class="btn miel" style="width:100%" type="submit">${edit?"Guardar":"Empezar a aprender →"}</button></form></div></div>`;
+ $("#obRole").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.k;[...$("#obRole").children].forEach(x=>x.classList.toggle("on",x===b));};
+ $("#obGoal").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.k;[...$("#obGoal").children].forEach(x=>x.classList.toggle("on",x===b));};
+ $("#obForm").onsubmit=e=>{e.preventDefault();
+  const nm=$("#obName").value.trim().replace(/\s+/g," "),em=$("#obEmp").value.trim().replace(/\s+/g," ");const errs=[];
+  $("#obName").style.borderColor="";$("#obEmp").style.borderColor="";
+  if(nm.split(" ").filter(w=>w.length>=2).length<2){errs.push("Completá tu nombre y apellido.");$("#obName").style.borderColor="var(--err)";}
+  if(em.length<2){errs.push("Completá el nombre de tu empresa.");$("#obEmp").style.borderColor="var(--err)";}
+  if(errs.length){$("#obErr").textContent=errs.join(" ");(errs[0].includes("nombre y")?$("#obName"):$("#obEmp")).focus();return;}
+  $("#obName").value=nm;$("#obEmp").value=em;S.name=$("#obName").value.trim();S.empresa=$("#obEmp").value.trim();if($("#obMail"))S.email=$("#obMail").value.trim();S.role=role;S.goal=goal;S.onboarded=true;save();track("perfil","alta o edición de perfil");layer.innerHTML="";route();};
+}
+function confirmReset(){
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="modal"><div class="card"><h2 style="font-size:24px">¿Reiniciar todo tu progreso?</h2><p class="muted">Se borran tus lecciones completadas, racha, miel, insignias, resultados de tests y reflexiones guardadas en este navegador.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="rNo">Cancelar</button><button class="btn" style="background:var(--err)" id="rYes">Sí, reiniciar</button></div></div></div>`;
+ $("#rNo").onclick=()=>layer.innerHTML="";
+ $("#rYes").onclick=()=>{const u=S.uid;S=Object.assign({},blank,{uid:u,refl:{}});save();layer.innerHTML="";onboarding();go("inicio");};
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const x=$("#pClose")||$("#tClose");x&&x.click();}});
+
+route();
+if(!S.onboarded||!S.name||!S.empresa)onboarding(S.onboarded);
+})();
+
+</script>
+</body>
+</html>
