@@ -342,7 +342,7 @@ if(valid()){$("hp").textContent=H.perfil;$("hi").textContent="Índice general: "
  f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const fd=new FormData(f);
   fd.set("interes",fd.getAll("interes").join(", "));
   try{if(!DEVOL_URL){alert("El envío de devoluciones se está configurando. Probá de nuevo en unos días.");return}
-   fd.set("origen",fd.get("form-name")||"");fd.delete("form-name");fd.set("fecha",new Date().toISOString());
+   if(!fd.get("origen"))fd.set("origen",fd.get("form-name")||"");fd.delete("form-name");fd.set("fecha",new Date().toISOString());
    await fetch(DEVOL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});f.reset();f.classList.remove("on");f.hidden=true;const g=document.getElementById("devol-gracias");g.hidden=false;g.scrollIntoView({behavior:"smooth",block:"center"})}
   catch(err){alert("No se pudo enviar. Probá de nuevo en un rato.")}});
 })();
