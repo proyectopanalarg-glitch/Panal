@@ -334,7 +334,7 @@ if(valid()){$("hp").textContent=H.perfil;$("hi").textContent="Índice general: "
  const q=new URLSearchParams(location.search);
  try{if(q.has("prueba"))sessionStorage.setItem("panal_prueba","1")}catch(e){}
  let on=false;try{on=q.has("prueba")||sessionStorage.getItem("panal_prueba")==="1"}catch(e){on=q.has("prueba")}
- const DEVOL_URL=""; /* URL de la app web de Google Apps Script que guarda las devoluciones */
+ const DEVOL_URL="https://script.google.com/macros/s/AKfycbxK9N1B9PqAylqu6SXXPQzSLFMyKrHA916gUFV3Fya7U0c4HFyrV7dWeNcPB2ZjLCF_/exec"; /* URL de la app web de Google Apps Script que guarda las devoluciones */
  const f=document.getElementById("devol");if(!f)return;
  if(on){f.classList.add("on");document.querySelectorAll('a[href^="/eslabones/ruta/"],a[href="../../eslabones/test/"]').forEach(a=>{if(!a.href.includes("prueba"))a.href+=(a.href.includes("?")?"&":"?")+"prueba=1"})}
  window.panalDevol=function(d){for(const k in d){const el=f.elements[k];if(el)el.value=d[k]}};
@@ -342,7 +342,7 @@ if(valid()){$("hp").textContent=H.perfil;$("hi").textContent="Índice general: "
  f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const fd=new FormData(f);
   fd.set("interes",fd.getAll("interes").join(", "));
   try{if(!DEVOL_URL){alert("El envío de devoluciones se está configurando. Probá de nuevo en unos días.");return}
-   fd.delete("form-name");fd.delete("campo-trampa");fd.set("fecha",new Date().toISOString());
+   fd.set("origen",fd.get("form-name")||"");fd.delete("form-name");fd.set("fecha",new Date().toISOString());
    await fetch(DEVOL_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(fd).toString()});f.reset();f.classList.remove("on");f.hidden=true;const g=document.getElementById("devol-gracias");g.hidden=false;g.scrollIntoView({behavior:"smooth",block:"center"})}
   catch(err){alert("No se pudo enviar. Probá de nuevo en un rato.")}});
 })();
