@@ -360,7 +360,7 @@ const saved=load();if(saved&&saved.ans.some(v=>v!=null)&&saved.ans.some(v=>v==nu
  let on=false;try{on=q.has("prueba")||sessionStorage.getItem("panal_prueba")==="1"}catch(e){on=q.has("prueba")}
  const DEVOL_URL="https://script.google.com/macros/s/AKfycbxK9N1B9PqAylqu6SXXPQzSLFMyKrHA916gUFV3Fya7U0c4HFyrV7dWeNcPB2ZjLCF_/exec"; /* URL de la app web de Google Apps Script que guarda las devoluciones */
  const f=document.getElementById("devol");if(!f)return;
- if(on){f.classList.add("on");document.querySelectorAll('a[href^="/eslabones/ruta/"],a[href="../../eslabones/test/"]').forEach(a=>{if(!a.href.includes("prueba"))a.href+=(a.href.includes("?")?"&":"?")+"prueba=1"})}
+ if(on){f.classList.add("on");document.querySelectorAll('a[href*="eslabones/ruta/"],a[href*="eslabones/test/"]').forEach(a=>{if(!a.href.includes("prueba"))a.href+=(a.href.includes("?")?"&":"?")+"prueba=1"})}
  window.panalDevol=function(d){for(const k in d){const el=f.elements[k];if(el)el.value=d[k]}};
  f.querySelectorAll('input[name="aplica"]').forEach(r=>r.addEventListener("change",()=>{const no=f.elements.aplica.value==="No";document.getElementById("aplica-no").hidden=!no;f.elements.no_aplica.required=no}));
  f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;const fd=new FormData(f);
