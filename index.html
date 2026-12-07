@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title data-t="Panal · Crecer para desarrollarse">Panal · Crecer para desarrollarse</title><meta name="description" content="Un medio digital para MiPyMEs argentinas: herramientas, datos y distintas miradas para decidir qué ponemos primero.">
+<title data-t="Panal · Crecer para desarrollarse">Panal · Crecer para desarrollarse</title><meta name="description" content="Un medio digital para MiPyMEs argentinas: datos, juegos y recorridos para pensar las decisiones antes de que te apuren.">
 <link rel="stylesheet" href="assets/fuentes/fuentes.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./panal.css"><style>
@@ -13,9 +13,22 @@
 @media (max-width:760px){.grid3{grid-template-columns:1fr}}
 .areas{display:flex;flex-wrap:wrap;gap:6px}.areas span{font-family:var(--font-data);font-size:.76rem;background:var(--sunk);border-radius:999px;padding:3px 10px}
 .hero .bajada{font-family:var(--font-display);font-weight:600;font-size:clamp(1.1rem,3vw,1.35rem);color:var(--honey)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:6px}
+.cta{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px}
+.cta:hover{background:var(--honey);color:#1d1f1c}
+.cta2{color:var(--ink);font-weight:600}
+.suena{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:760px){.suena{grid-template-columns:1fr}}
+.suena a{display:grid;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.suena a:hover{border-color:var(--honey)}
+.suena .q{font-family:var(--font-display);font-weight:700;font-size:1.05rem;line-height:1.35}
+.suena .go{margin-top:0;font-family:var(--font-data);font-size:.78rem}
+.mas{margin-top:10px}.mas a{color:var(--honey);font-weight:700}
+.cierre{display:grid;gap:12px;justify-items:start;text-align:left}
+.cierre .q{font-family:var(--font-display);font-weight:700;font-size:clamp(1.2rem,3.2vw,1.5rem)}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
-<meta property="og:title" content="La próxima crisis va a llegar. Que te encuentre más grande."><meta property="og:description" content="Un medio digital para MiPyMEs argentinas: herramientas, datos y distintas miradas para decidir qué ponemos primero.">
+<meta property="og:title" content="La próxima crisis va a llegar. Que te encuentre más grande."><meta property="og:description" content="Un medio digital para MiPyMEs argentinas: datos, juegos y recorridos para pensar las decisiones antes de que te apuren.">
 <meta property="og:url" content="https://proyectopanalarg-glitch.github.io/Panal/"><meta property="og:image" content="https://proyectopanalarg-glitch.github.io/Panal/og/panal-hexagono.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3EBDD">
@@ -26,22 +39,33 @@
 
 <header class="hero"><span class="serie">Panal</span><h1>La próxima crisis va a llegar. Que te encuentre más grande.</h1>
 <p class="bajada">Menos etiquetas y más resultados: no hay desarrollo sin crecimiento, ni crecimiento que dure sin desarrollo.</p>
-<p class="lede">Panal es para las MiPyMEs argentinas: las que sostienen el empleo y casi nunca están en la mesa. Las instituciones que hablan en su nombre ya no las representan. Que el Estado, las empresas y el conocimiento trabajen juntos está en los libros, no en la vida de un taller, un comercio o un proyecto que arranca.</p>
-<p class="lede">Panal no viene a hablar por nadie. Es un medio digital y ágil para entender qué le pasa a tu empresa y decidir qué ponemos primero y qué queda para después.</p></header>
+<p class="lede">Tenés un taller, un comercio, una distribuidora o un proyecto que arranca. Las decisiones grandes las tomás solo y con poco tiempo.</p>
+<p class="lede">Panal te da datos, juegos y recorridos para pensarlas antes de que te apuren.</p>
+<div class="acciones"><a class="cta" href="./eslabones/test/">Hacé el test: 5 minutos, sin registrarte →</a><a class="cta2" href="./probar/">Ver cómo funciona</a></div></header>
 
-<section class="sec"><div class="sec-h"><span class="secn">Por dónde entrar</span><h2>Elegí tu puerta</h2></div>
+<section class="sec"><div class="sec-h"><span class="secn">Para empezar</span><h2>¿Te suena alguna?</h2></div>
+<div class="suena">
+<a href="./la-mano-escondida/aguinaldo/"><span class="q">“Llega diciembre: ¿con qué pago el aguinaldo?”</span><span class="go">Probá el escenario →</span></a>
+<a href="./la-mano-escondida/bajar-precio/"><span class="q">“Si bajo el precio, ¿vendo más o pierdo plata?”</span><span class="go">Probá el escenario →</span></a>
+<a href="./la-mano-escondida/vender-mas/"><span class="q">“Vendo más que nunca y no tengo un peso.”</span><span class="go">Probá el escenario →</span></a>
+<a href="./la-mano-escondida/temor-al-error/"><span class="q">“Me equivoqué una vez y ahora no me animo a decidir.”</span><span class="go">Probá el escenario →</span></a>
+<a href="./la-mano-escondida/inconstancia/"><span class="q">“Arranco el año con un plan y en marzo ya no existe.”</span><span class="go">Probá el escenario →</span></a>
+<a href="./la-mano-escondida/clima/"><span class="q">“Mi equipo está tenso y no sé por qué.”</span><span class="go">Probá el escenario →</span></a>
+</div>
+<p class="mas"><a href="./la-mano-escondida/">Ver todos los escenarios →</a></p></section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Qué hay en Panal</span><h2>Tres formas de agrandarte</h2></div>
 <div class="grid3">
-<a class="card" href="./eslabones/"><span class="serie">Celda</span><h3 data-n="eslabones">Eslabones</h3><p>Economía para entender qué pasa y cómo le pega a tu proyecto o tu empresa. Temas con datos oficiales y el test del hexágono.</p><span class="go">Entrar →</span></a>
-<a class="card" href="./la-mano-escondida/"><span class="serie">Juegos</span><h3 data-n="manoEscondida">La Mano Escondida</h3><p>Juegos para aprender decidiendo, sin poner en riesgo tu plata ni tu proyecto.</p><span class="go">Entrar →</span></a>
-<a class="card" href="./campus/"><span class="serie">Capacitación</span><h3 data-n="campus">Campus</h3><p>Recorridos para aprender a tu ritmo, armados con lo que se trabaja en cada celda. <b style="color:var(--ink)">Nuevo: IA para tu Pyme.</b></p><span class="go">Entrar →</span></a>
+<a class="card" href="./eslabones/"><span class="serie" data-n="eslabones">Eslabones</span><h3>Entender qué te va a pegar</h3><p>Economía con datos oficiales, traducida a tu caja.</p><span class="go">Entrar →</span></a>
+<a class="card" href="./la-mano-escondida/"><span class="serie" data-n="manoEscondida">La Mano Escondida</span><h3>Ensayar antes de jugarte la plata</h3><p>Probá la decisión en un escenario. Si sale mal, no perdiste nada.</p><span class="go">Entrar →</span></a>
+<a class="card" href="./campus/"><span class="serie" data-n="campus">Campus</span><h3>Armarte para lo que viene</h3><p>Recorridos a tu ritmo. <b style="color:var(--ink)">Nuevo: IA para tu PyME.</b></p><span class="go">Entrar →</span></a>
 </div></section>
 
-<section class="sec"><div class="sec-h"><span class="secn">El hilo de Panal</span><h2>Prioridades sobre la mesa</h2></div>
-<div class="hilo"><p>Los grandes debates suelen girar alrededor de una sola variable: la inflación, la rentabilidad, el precio. Las otras quedan afuera, aunque también deciden cómo vivimos.</p>
-<p>En Panal no te decimos qué está bien o qué está mal. Ponemos las prioridades sobre la mesa, con más de una mirada y con datos, para que decidas vos.</p>
-<p class="q">Por ejemplo: ¿primero que los precios se queden quietos, o primero qué producimos y cómo se reparte?</p>
-<a href="./eslabones/">Ver cómo lo trabajamos en <span data-n="eslabones">Eslabones</span> →</a></div></section>
+<section class="sec"><div class="sec-h"><span class="secn">Sin banderas</span><h2>Nadie habla por vos</h2></div>
+<div class="hilo"><p>Hay muchos que hablan en nombre de las PyMEs. Panal no.</p>
+<p>No te decimos qué está bien: ponemos las prioridades sobre la mesa, con más de una mirada y con datos. Qué va primero lo decidís vos.</p></div></section>
 
+<section class="sec cierre"><p class="q">La próxima crisis no avisa. El test te dice por dónde empezar.</p><a class="cta" href="./eslabones/test/">Empezar →</a></section>
 <footer><span><b>Panal</b> · Un espacio para desarrollarse, solos o en conjunto.</span><span>Cada dato del sitio lleva su fuente.</span></footer>
 
 </div></body></html>
