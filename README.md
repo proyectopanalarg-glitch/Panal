@@ -15,7 +15,7 @@ Es la única publicación: la copia vieja en Netlify se da de baja.
 | `campus/motor/` | Motor compartido de los cursos (`campus.js` y `campus.css`). Cada curso solo trae sus datos: rutas, lecciones, tests y el objeto `SITE`. |
 | `assets/` | Fuentes tipográficas y la librería de gráficos, alojadas en el propio sitio. |
 | `panal.css`, `nombres.js` | Estilos comunes y nombres de las celdas (el único lugar donde se cambian). |
-| `probar/` | Página para compartir con dueños: test, escenario y charla. Su imagen para compartir es `og/panal-probar.png`. |
+| `probar/` | Página para compartir con dueños: test, escenario y recorrido de las seis áreas. Su imagen para compartir es `og/panal-probar.png`. |
 | `fuentes.md` | Todas las fuentes de datos citadas en Eslabones. |
 | `tools/` | Revisión automática del sitio. |
 
@@ -35,7 +35,7 @@ Para correrla a mano: `python3 tools/revisar.py`. Para sumar un autor a la lista
 
 ## Contacto
 
-El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura en el aviso de datos y en la página para compartir.
+El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura en los avisos de datos del Campus y de la página para compartir.
 
 ## Datos que salen del navegador
 
