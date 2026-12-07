@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Bajar el precio</title>
+<meta name="description" content="Simulá cuánto más tenés que vender para ganar lo mismo si bajás el precio. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const MESES=6;
+/* Modelo: bajás el precio `b` en el mes 1. El costo variable por unidad no cambia, así que el
+   margen de contribución pasa de m a (m − b) sobre el precio viejo. Las ventas en unidades suben
+   lo que esperás, de a poco: llegan a la meta en el mes 3. Para ganar lo mismo necesitás
+   vender b / (m − b) más. */
+function simular(d,pal){
+  pal=pal||{};
+  const bEf=d.b*(pal.parcial?pal.parte:1),m=pal.costo?d.m+(1-d.m)*pal.baja:d.m;
+  const saldo=[],base=[];
+  for(let t=1;t<=MESES;t++){
+    const q=1+d.inc*Math.min(1,t/3);
+    saldo.push(d.ventas*q*(m-bEf)-d.fijos);base.push(d.ventas*d.m-d.fijos);
+  }
+  const nec=m>bEf?bEf/(m-bEf):Infinity;
+  return {saldo,base,nec,necBase:d.m>d.b?d.b/(d.m-d.b):Infinity,fin:saldo[MESES-1],g0:d.ventas*d.m-d.fijos};
+}
+const clase=n=>n<0.15?0:n<0.35?1:n<0.65?2:3;
+const TX=["alrededor de un 10%","entre 20% y 30%","entre 40% y 60%","más del 60%"];
+const fmtNec=n=>isFinite(n)?pctTxt(n):"infinito";
+
+Panal.escenario({
+  serie:"Escenario 10",
+  causas:["decisiones subjetivas", "mala lectura del mercado"],
+  titulo:"Bajás el precio para vender más",
+  lede:"Un competidor te aprieta, o querés ganar clientes, y pensás en bajar el precio. Antes de decidir: ¿cuánto más tendrías que vender para ganar lo mismo que hoy?",
+  unidad:"mes",ejeTexto:"Ganancia mensual",
+  campos:[
+    {id:"ventas",tipo:"$",valor:20000000,label:"Lo que vendés por mes",ayuda:"Facturación mensual."},
+    {id:"m",tipo:"%",valor:30,label:"Tu margen de contribución",ayuda:"Precio menos costo variable, sobre el precio. Si vendés a $100 y lo variable te cuesta $70, es 30."},
+    {id:"fijos",tipo:"$",valor:4000000,label:"Gastos fijos por mes",ayuda:"No cambian si vendés más o menos."},
+    {id:"inc",tipo:"%",valor:20,label:"Cuánto más esperás vender con el precio nuevo",ayuda:"En cantidad, no en pesos. Sé honesto: es una apuesta."},
+    {id:"b",tipo:"chips",valor:10,label:"¿Cuánto bajás el precio?",aria:"Baja de precio",opciones:[[5,"5%"],[10,"10%"],[15,"15%"],[20,"20%"]]}
+  ],
+  datos:g=>({ventas:g("ventas"),m:g("m"),fijos:g("fijos"),inc:g("inc"),b:g("b")/100}),
+  base:d=>`Hoy ganás ${money(d.ventas*d.m-d.fijos)} por mes. De cada $100 que vendés, te quedan $${Math.round(d.m*100)} para cubrir los fijos. Si bajás el precio ${pctTxt(d.b)}, te quedan $${Math.round((d.m-d.b)*100)}.`,
+  apuesta:{titulo:"¿Cuánto más creés que tenés que vender para ganar lo mismo?",intro:"Lo primero que te sale.",
+    opciones:[["0","Alrededor de un 10%"],["1","Entre 20% y 30%"],["2","Entre 40% y 60%"],["3","Más del 60%"]]},
+  tituloResultado:"Tu ganancia, los próximos seis meses",
+  leyenda:[["var(--honey)","Con el precio nuevo"],["var(--neg)","Mes con pérdida"],["var(--gap)","Con el precio de hoy"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r.nec);
+    return `<span class="big">Para ganar lo mismo tenés que vender ${fmtNec(r.nec)} más.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es bastante más de lo que pensabas, como le pasa a casi todos: la baja sale entera de tu margen, no del precio.":"Es menos de lo que pensabas."} Con el ${pctTxt(d.inc)} que esperás, ${r.fin>=r.g0?"ganás más que hoy.":`ganás ${money(r.g0-r.fin)} menos por mes.`}</p>`},
+  kpis:(d,r)=>[[fmtNec(r.nec),"más tenés que vender para ganar lo mismo"],[money(r.fin),"ganás por mes con lo que esperás vender",r.fin<0],[money(r.fin-r.g0),"de diferencia con hoy, por mes",r.fin<r.g0]],
+  porque:(d,r)=>`<p><b>La baja de precio sale entera de tu margen.</b> Tu costo variable no baja porque vos bajes el precio. Con un margen de ${pctTxt(d.m)}, bajar ${pctTxt(d.b)} te deja ${pctTxt(d.m-d.b)}: ${d.m>d.b?`un ${pctTxt(d.b/d.m)} menos de margen por cada venta`:"ya no te queda margen"}.</p>`,
+  tabla:{columnas:["Mes","Precio nuevo","Precio de hoy"],fila:i=>String(i+1)},
+  introPalancas:"Si igual tenés que bajar, hay formas de que duela menos.",
+  palancas:[
+    {id:"l1",titulo:"Bajar solo una parte",desc:"Descuento por volumen o solo para clientes nuevos, en lugar de bajar toda la lista. Supone que igual conseguís el aumento de ventas que esperás, lo que es optimista.",opt:"La baja alcanza {parte} de tus ventas",opts:[{id:"parte",valor:40}]},
+    {id:"l2",titulo:"Negociar con tus proveedores",desc:"Si vas a vender más, tenés con qué pedirles mejor precio. Baja tu costo variable.",opt:"Costo variable {baja} más bajo",opts:[{id:"baja",valor:5}]}
+  ],
+  leerPalancas:(g,on)=>({parcial:on("l1"),parte:g("parte"),costo:on("l2"),baja:g("baja")}),
+  veredicto2:(d,r)=>`<span class="big ${r.fin>=r.g0?"ok":""}">Ahora necesitás vender ${fmtNec(r.nec)} más.</span><p>Con lo que esperás vender, ganás ${money(r.fin)} por mes (hoy ganás ${money(r.g0)}).</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.parcial)L.push(`<p><b>Bajar solo una parte</b> protege el margen de los clientes que te compran igual. El riesgo es que los demás se enteren y pidan lo mismo.</p>`);
+    if(pal.costo)L.push(`<p><b>Negociar con proveedores</b> es la única palanca que agranda el margen en vez de repartirlo. Conviene hacerlo antes de anunciar la baja.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿el problema es el precio, o es otra cosa (plazo, servicio, entrega) que se resuelve sin tocar el margen?</p>`);
+    return L.join("")},
+  enlaces:[["../alguien-clave/","Escenario 11: se va alguien clave"]]
+});
+})();
+</script>
+</body></html>

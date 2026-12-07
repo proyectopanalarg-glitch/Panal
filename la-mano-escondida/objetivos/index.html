@@ -1,0 +1,154 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Cada uno tira para su lado</title>
+<meta name="description" content="Tu equipo trabaja mucho, pero cada uno empuja un objetivo distinto. Qué pasa cuando el objetivo no está claro. Todo queda en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/decision.js"></script>
+<script>
+(function(){
+"use strict";
+const C={
+ "serie": "Escenario 14",
+ "titulo": "Cada uno tira para su lado",
+ "lede": "Tu equipo trabaja mucho. El problema es que ventas quiere vender más, producción quiere menos variedad y administración quiere cobrar antes. Todos tienen razón, y la empresa no avanza.",
+ "causas": [
+  "la falta de objetivos claros"
+ ],
+ "campus": [
+  "../../campus/habilidades/#curso-liderar",
+  "En el Campus: Liderar en una pyme"
+ ],
+ "espejo": {
+  "intro": "Pensá en tu equipo, no en lo que tenés en la cabeza.",
+  "items": [
+   "Si le pregunto a tres personas del equipo cuál es la prioridad del año, me dan la misma respuesta.",
+   "Cada vez que encargo algo, digo qué resultado espero y para cuándo.",
+   "Cuando dos áreas chocan, hay un criterio escrito para decidir quién tiene prioridad."
+  ]
+ },
+ "escena": {
+  "titulo": "¿Qué decidís?",
+  "intro": "Lunes. Dos personas de tu equipo entran a tu oficina, una detrás de la otra.",
+  "quien": "Ventas · Producción · Vos",
+  "lineas": [
+   [
+    "V",
+    "Conseguí un cliente que quiere una versión especial del producto. Es un pedido grande."
+   ],
+   [
+    "P",
+    "Si hacemos esa versión, frenamos la línea dos días y se atrasan los pedidos de siempre."
+   ],
+   [
+    "Vos",
+    "…"
+   ]
+  ],
+  "pregunta": "¿Qué hacés?",
+  "opciones": [
+   {
+    "txt": "Les pido que lo resuelvan entre ellos.",
+    "titular": "Delegaste la decisión, pero no el criterio.",
+    "sigue": [
+     [
+      "Esta semana",
+      "Gana el que insiste más. El otro se queda con bronca."
+     ],
+     [
+      "En un mes",
+      "Los choques se repiten y cada área cuida lo suyo."
+     ],
+     [
+      "En seis meses",
+      "El conflicto entre áreas se volvió personal. El clima se resiente."
+     ]
+    ]
+   },
+   {
+    "txt": "Decido yo, ahora: que se haga el pedido especial. Vender es lo primero.",
+    "titular": "Resolviste hoy. El mismo choque vuelve la semana que viene.",
+    "sigue": [
+     [
+      "Esta semana",
+      "Sale el pedido especial; tres clientes de siempre reciben tarde."
+     ],
+     [
+      "En un mes",
+      "Otro choque parecido. Te vuelven a preguntar a vos: el criterio está en tu cabeza."
+     ],
+     [
+      "En seis meses",
+      "Todo pasa por tu escritorio. El equipo espera que decidas en lugar de decidir."
+     ]
+    ]
+   },
+   {
+    "txt": "Decido este caso y esta semana escribimos juntos el criterio: qué priorizamos este año y por qué.",
+    "mejor": true,
+    "alternativa": "Si decidías y además escribían el criterio",
+    "titular": "Usaste el choque para dejar un criterio.",
+    "sigue": [
+     [
+      "Esta semana",
+      "Una reunión de una hora. Queda escrito: este año priorizamos cumplir con los clientes de siempre, salvo pedidos que superen cierto margen."
+     ],
+     [
+      "En un mes",
+      "El próximo choque lo resuelven entre ventas y producción, con el criterio en la mano."
+     ],
+     [
+      "En seis meses",
+      "Las decisiones de todos los días ya no pasan por vos. Te queda tiempo para las que sí."
+     ]
+    ]
+   }
+  ]
+ },
+ "tituloResultado": "Cómo sigue la historia",
+ "porque": "<p><b>Cuando el objetivo no está claro, cada área optimiza lo suyo.</b> No es mala voluntad: cada uno hace bien su parte, pero las partes no suman.</p><p>Un objetivo claro dice qué se prioriza cuando dos cosas buenas chocan. Si eso no está escrito, el que decide siempre es el dueño, y la empresa no puede crecer más allá de su agenda.</p>",
+ "introPalancas": "Son hábitos, no soluciones mágicas: elegí los que harías de verdad. El tiempo es una estimación.",
+ "palancas": [
+  {
+   "id": "l1",
+   "titulo": "Una prioridad del año, escrita",
+   "desc": "Una frase que diga qué va primero este año y qué queda para después. Se nombra en cada reunión de los lunes.",
+   "minutos": 5,
+   "cambia": "Cuando dos cosas chocan, hay algo a qué volver que no sos vos."
+  },
+  {
+   "id": "l2",
+   "titulo": "Resultado y fecha en cada encargo",
+   "desc": "Cada vez que delegás: qué resultado esperás y para cuándo, no los pasos.",
+   "minutos": 20,
+   "cambia": "El equipo sabe cuándo terminó una tarea y vos dejás de controlar cada paso."
+  },
+  {
+   "id": "l3",
+   "titulo": "Un repaso mensual de prioridades",
+   "desc": "Media hora por mes con los responsables de cada área: qué avanzó y qué chocó.",
+   "minutos": 10,
+   "cambia": "Los choques se ven antes de volverse personales."
+  }
+ ],
+ "enlaces": [
+  [
+   "../inconstancia/",
+   "Escenario 13: el plan que se cae en marzo"
+  ]
+ ]
+};
+const L=["Te describís con objetivos poco compartidos. Es común: lo que el dueño sabe no siempre llega al equipo.", "Te describís a mitad de camino: el objetivo está, pero no todos lo leen igual.", "Te describís con objetivos claros y compartidos. Ahora mirá la escena."];
+C.espejo.lectura=n=>L[n];
+const LP={"l1": "<p><b>La prioridad escrita</b> parece obvia para el dueño. Para el equipo no lo es hasta que la lee.</p>", "l2": "<p><b>Resultado y fecha</b> es la diferencia entre delegar y dar órdenes: la persona decide cómo, vos decís qué.</p>", "l3": "<p><b>El repaso mensual</b> cuesta poco y mantiene el objetivo vivo: un objetivo que no se revisa se olvida.</p>"};
+C.lectura=ids=>ids.map(i=>LP[i]).join("")+`<p><b>La pregunta de fondo:</b> Si mañana le preguntás a tres personas de tu equipo cuál es la prioridad del año, ¿qué te dirían?</p>`;
+PanalDecision.escenario(C);
+})();
+</script>
+</body></html>

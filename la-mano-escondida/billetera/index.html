@@ -1,0 +1,81 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · La caja como billetera</title>
+<meta name="description" content="Simulá si lo que retirás de la empresa la deja crecer o la achica, con inflación. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+const MESES=24;
+/* Modelo en pesos de hoy (sin inflación en los números): cada mes la empresa gana `gan`.
+   Con inflación, para seguir vendiendo lo mismo tiene que reponer su capital de trabajo
+   (stock y lo que le deben) a precios más altos: eso se lleva ct × inflación por mes.
+   Lo que de verdad sobra es gan − ct × inf. Si el dueño retira más que eso, la empresa se achica. */
+function simular(d,pal){
+  pal=pal||{};
+  let ct=d.ct;const libera=pal.rota?d.ct*pal.rot:0;if(pal.rota)ct=d.ct*(1-pal.rot);
+  const sobra=d.gan-ct*d.inf;
+  const retiro=pal.solo?Math.max(0,sobra):pal.sueldo?d.gan*pal.pct:d.ret;
+  const saldo=[],base=[];let s=d.caja,b=d.caja;
+  for(let t=1;t<=MESES;t++){
+    s+=sobra-retiro+(t===1?libera:0);b+=0;saldo.push(s);base.push(b);
+  }
+  const roja=saldo.findIndex(v=>v<0);
+  return {saldo,base,sobra,retiro,fin:s,roja:roja<0?null:roja+1,repone:ct*d.inf,libera};
+}
+const clase=(r,d)=>r.fin>d.caja*1.05?0:r.fin>=d.caja*0.95?1:2;
+const TX=["que la empresa crecía","que se mantenía","que se achicaba"];
+
+Panal.escenario({
+  serie:"Escenario 7",
+  causas:["falta de controles", "márgenes que esconden ineficiencias"],
+  titulo:"Retirás lo que ganás… ¿o más?",
+  lede:"Todos los meses sacás plata de la empresa para vos. El contador dice que ganás. ¿Lo que retirás deja crecer la empresa o la va achicando sin que se note?",
+  unidad:"mes",ejeTexto:"Caja de la empresa mes a mes, en pesos de hoy",
+  campos:[
+    {id:"caja",tipo:"$",valor:4000000,label:"Plata disponible hoy en la empresa",ayuda:"Bancos más efectivo."},
+    {id:"gan",tipo:"$",valor:3000000,label:"Lo que gana la empresa por mes",ayuda:"Antes de tus retiros. El número del contador o tu mejor estimación."},
+    {id:"ret",tipo:"$",valor:2800000,label:"Lo que retirás vos por mes",ayuda:"Todo lo que sacás para gastos personales, aunque no lo llames sueldo."},
+    {id:"ct",tipo:"$",valor:20000000,label:"Tu capital de trabajo",ayuda:"Stock + lo que te deben los clientes − lo que les debés a tus proveedores."},
+    {id:"inf",tipo:"%",valor:2,label:"Inflación mensual que esperás",ayuda:"Con inflación, reponer el stock cuesta más cada mes."}
+  ],
+  datos:g=>({caja:g("caja"),gan:g("gan"),ret:g("ret"),ct:g("ct"),inf:g("inf")}),
+  base:d=>`De los ${money(d.gan)} que ganás por mes, ${money(d.ct*d.inf)} se van en reponer tu capital de trabajo a precios nuevos. Lo que de verdad sobra son ${money(d.gan-d.ct*d.inf)}. Todo en pesos de hoy.`,
+  apuesta:{titulo:"Con lo que retirás hoy, ¿qué le pasa a la empresa en dos años?",intro:"Lo primero que te sale.",
+    opciones:[["0","Crece"],["1","Se mantiene"],["2","Se achica"]]},
+  tituloResultado:"La caja de tu empresa, los próximos dos años",
+  leyenda:[["var(--honey)","Con tus retiros de hoy"],["var(--neg)","Mes en rojo"],["var(--gap)","Retirando solo lo que sobra"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r,d);
+    return `<span class="big ${r.fin<d.caja?"neg":"ok"}">${r.fin<d.caja?`En dos años la empresa pierde ${money(d.caja-r.fin)} de caja`:`En dos años la caja crece ${money(r.fin-d.caja)}`}, en pesos de hoy.</span>`+
+      `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Se achica más de lo que pensabas. La ganancia del contador no descuenta lo que cuesta reponer el stock con inflación.":"Le va mejor de lo que pensabas."}${r.roja?` La caja se pone roja en el mes ${r.roja}.`:""}</p>`},
+  kpis:(d,r)=>[[money(r.sobra),"podés retirar por mes sin achicar la empresa"],[money(d.ret-r.sobra),"retirás de más cada mes",d.ret>r.sobra],[money(r.repone),"se van por mes en reponer stock y créditos a precios nuevos"]],
+  porque:(d,r)=>`<p><b>Ganar no es lo mismo que tener plata para retirar.</b> Con inflación, una parte de la ganancia queda atada a reponer lo que vendiste. Si retirás la ganancia entera, la empresa vende lo mismo con cada vez menos plata propia, hasta que necesita deuda para seguir.</p>`,
+  tabla:{columnas:["Mes","Con tus retiros","Retirando lo que sobra"],fila:i=>String(i+1)},
+  introPalancas:"No se trata de retirar menos porque sí, sino de saber cuánto se puede.",
+  palancas:[
+    {id:"l1",titulo:"Retirar solo lo que sobra",desc:"Cada mes calculás la ganancia, le restás lo que cuesta reponer el capital de trabajo, y retirás eso."},
+    {id:"l2",titulo:"Ponerte un sueldo fijo",desc:"Te asignás un porcentaje fijo de la ganancia como sueldo, y el resto queda en la empresa.",opt:"Sueldo {pct} de la ganancia",opts:[{id:"pct",valor:70}]},
+    {id:"l3",titulo:"Rotar más rápido el stock",desc:"Trabajás con menos stock y cobrás antes. Liberás plata una vez y además reponés menos cada mes.",opt:"Achicás {rot} el capital de trabajo",opts:[{id:"rot",valor:20}]}
+  ],
+  leerPalancas:(g,on)=>({solo:on("l1"),sueldo:on("l2"),pct:g("pct"),rota:on("l3"),rot:g("rot")}),
+  veredicto2:(d,r)=>`<span class="big ${r.fin<d.caja?"neg":"ok"}">${r.fin<d.caja?`Igual pierde ${money(d.caja-r.fin)} en dos años.`:`La caja termina en ${money(r.fin)}: no se achica.`}</span><p>Retirás ${money(r.retiro)} por mes.</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.solo)L.push(`<p><b>Retirar lo que sobra</b> mantiene la empresa del mismo tamaño. Para que crezca, una parte de lo que sobra se tiene que quedar adentro.</p>`);
+    if(pal.sueldo)L.push(`<p><b>Un sueldo fijo</b> separa tus gastos de la caja de la empresa. Funciona si el porcentaje está calculado sobre lo que sobra, no sobre la ganancia del contador.</p>`);
+    if(pal.rota)L.push(`<p><b>Rotar más rápido</b> libera ${money(r.libera)} una sola vez y achica lo que tenés que reponer todos los meses. Es la palanca que mejor combina con las otras.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿la caja de la empresa y tu billetera están separadas? Si no lo están, ningún número de la empresa dice la verdad.</p>`);
+    return L.join("")},
+  enlaces:[["../inflacion-lista/","Escenario 8: inflación con lista fija"]]
+});
+})();
+</script>
+</body></html>

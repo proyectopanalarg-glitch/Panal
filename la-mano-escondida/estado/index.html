@@ -1,0 +1,90 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Venderle al Estado</title>
+<meta name="description" content="Simulá cuánto margen te queda de una licitación cuando el organismo paga tarde. Todo se calcula en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/motor.js"></script>
+<script>
+(function(){
+"use strict";
+const {money,pctTxt}=Panal.U;
+/* Modelo: entregás en la semana 1. A tu proveedor le pagás la mercadería `pp` días después;
+   el organismo te paga `pc` días después de la entrega. El costo de esperar es lo que cuesta
+   financiar la mercadería entre que la pagás y que cobrás, a la tasa que cargues. */
+function simular(d,pal){
+  pal=pal||{};
+  const cogs=d.monto*(1-d.margen),pp=d.pp+(pal.prov?30:0);
+  const wP=1+Math.round(pp/7),wC=1+Math.round(d.pc/7),n=Math.max(wC,wP)+4;
+  const ant=pal.anticipo?d.monto*pal.ant:0;
+  const meses=Math.max(0,(d.pc-pp)/30);
+  const costoEspera=Math.max(0,cogs-ant)*(Math.pow(1+d.tasa,meses)-1); // el anticipo achica lo que financiás vos
+  let costoCesion=0,wCes=null;
+  if(pal.cesion){wCes=3;const m=Math.max(0,(d.pc-14)/30);costoCesion=(d.monto-ant)*(1-1/Math.pow(1+pal.tc,m))}
+  const saldo=[],base=[];let s=d.caja,b=d.caja;
+  for(let t=1;t<=n;t++){
+    let mov=d.resto;
+    if(t===1)mov+=ant;
+    if(t===wP)mov-=cogs;
+    if(pal.cesion){if(t===wCes)mov+=d.monto-ant-costoCesion}else if(t===wC)mov+=d.monto-ant;
+    s+=mov;b+=d.resto;saldo.push(s);base.push(b);
+  }
+  const roja=saldo.findIndex(v=>v<0),min=Math.min(...saldo);
+  const bruto=d.monto*d.margen,neto=bruto-(pal.cesion?costoCesion:costoEspera);
+  return {saldo,base,min,roja:roja<0?null:roja+1,bruto,neto,costoEspera,costoCesion,cogs,wC,wP,meses};
+}
+const clase=r=>r.neto<0?3:r.neto<r.bruto*0.5?2:r.neto<r.bruto*0.8?1:0;
+const TX=["que te quedaba casi todo","que te quedaba más de la mitad","que te quedaba menos de la mitad","que perdías plata"];
+
+Panal.escenario({
+  serie:"Escenario 5",
+  causas:["márgenes que esconden ineficiencias", "financiación inadecuada"],
+  titulo:"Le vendés al Estado: buen margen, cobro lento",
+  lede:"Ganaste una licitación con un margen lindo. El organismo paga, pero tarde. ¿Cuánto de ese margen te queda después de financiar la espera?",
+  campos:[
+    {id:"caja",tipo:"$",valor:8000000,label:"Plata disponible hoy",ayuda:"Bancos más efectivo."},
+    {id:"resto",tipo:"$",valor:400000,label:"Lo que te sobra por semana con el resto del negocio",ayuda:"Lo que te queda cada semana sin esta venta. Si te falta, ponelo con signo menos."},
+    {id:"monto",tipo:"$",valor:20000000,label:"Monto de la orden de compra",ayuda:"Lo que vas a facturar."},
+    {id:"margen",tipo:"%",valor:25,label:"Tu margen sobre esa venta",ayuda:"Lo que te queda después de pagar la mercadería o los insumos."},
+    {id:"pp",tipo:"n",valor:30,label:"Días que tenés para pagarle a tu proveedor",ayuda:"Contados desde la entrega."},
+    {id:"tasa",tipo:"%",valor:4,label:"Costo del dinero por mes",ayuda:"La tasa de tu descubierto o crédito, o lo que te rendiría esa plata."},
+    {id:"pc",tipo:"chips",valor:120,label:"¿En cuántos días te paga, de verdad?",aria:"Plazo real de cobro",opciones:[[60,"60 días"],[90,"90 días"],[120,"120 días"],[180,"180 días"]]}
+  ],
+  introDatos:"Cargá el plazo de cobro real, el que viviste o te contaron otros proveedores, no el que dice el pliego.",
+  datos:g=>({caja:g("caja"),resto:g("resto"),monto:g("monto"),margen:g("margen"),pp:g("pp"),tasa:g("tasa"),pc:g("pc")}),
+  base:d=>{const cogs=d.monto*(1-d.margen);return `Margen bruto: ${money(d.monto*d.margen)}. Le pagás ${money(cogs)} al proveedor a los ${d.pp} días y cobrás ${money(d.monto)} a los ${d.pc}: financiás esa mercadería ${Math.max(0,d.pc-d.pp)} días.`},
+  apuesta:{titulo:"¿Cuánto del margen creés que te queda después de esperar el cobro?",intro:"Sin hacer cuentas.",
+    opciones:[["0","Casi todo"],["1","Más de la mitad"],["2","Menos de la mitad"],["3","Pierdo plata"]]},
+  tituloResultado:"Lo que te queda y lo que pasa con tu caja",
+  leyenda:[["var(--honey)","Con la licitación"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin la licitación"]],
+  simular,
+  veredicto:(d,r,ap)=>{const c=clase(r);
+    return `<span class="big ${r.neto<0?"neg":""}">Te quedan ${money(r.neto)} de los ${money(r.bruto)} de margen: un ${pctTxt(Math.max(0,r.neto)/r.bruto)}.</span>`+
+      `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Te queda menos de lo que pensabas. El plazo de cobro es parte del precio, aunque no figure en la oferta.":"Te queda más de lo que pensabas."}${r.roja?` Además, tu caja se pone roja en la semana ${r.roja}.`:""}</p>`},
+  kpis:(d,r)=>[[money(r.bruto),"de margen bruto, en el papel"],[money(r.costoEspera),"te cuesta financiar la mercadería hasta cobrar"],[money(d.monto+r.costoEspera),"tendrías que haber ofertado para conservar el margen"]],
+  porque:(d,r)=>`<p><b>El precio de una licitación incluye el plazo, aunque nadie lo escriba.</b> Con ${Math.round(r.meses*10)/10} meses de financiamiento al ${pctTxt(d.tasa)} mensual, una parte del margen se va en esperar. En la próxima oferta, el costo de la espera tiene que estar adentro del precio.</p>`,
+  tabla:{columnas:["Semana","Con la licitación","Sin ella"],fila:i=>String(i+1)},
+  introPalancas:"Probá cada una. Algunas dependen de lo que permita el pliego o de tu relación con el banco.",
+  palancas:[
+    {id:"l1",titulo:"Ceder la factura a un banco",desc:"Cedés los derechos de cobro: el banco te adelanta la plata en unas dos semanas y cobra él al organismo. Requiere notificar la cesión y lleva trámite.",opt:"Tasa de la cesión {tc} por mes",opts:[{id:"tc",valor:4.5}]},
+    {id:"l2",titulo:"Pedirle 30 días más al proveedor",desc:"Si le comprás seguido, puede que te los dé. Achica el tiempo que financiás vos."},
+    {id:"l3",titulo:"Pedir anticipo financiero",desc:"Solo si el pliego lo prevé: cobrás una parte al firmar, normalmente contra una garantía.",opt:"Anticipo {ant} del monto",opts:[{id:"ant",valor:20}]}
+  ],
+  leerPalancas:(g,on)=>({cesion:on("l1"),tc:g("tc"),prov:on("l2"),anticipo:on("l3"),ant:g("ant")}),
+  veredicto2:(d,r)=>`<span class="big ${r.neto<0?"neg":""}">Te quedan ${money(r.neto)} de margen.</span><p>${r.roja?`Tu caja igual se pone roja en la semana ${r.roja}.`:`Tu caja no se pone roja: el punto más bajo es ${money(r.min)}.`}</p>`,
+  lectura:(d,r,pal)=>{const L=[];
+    if(pal.cesion)L.push(`<p><b>Ceder la factura</b> te cuesta ${money(r.costoCesion)}: cambiás margen por caja y por certeza. Conviene cuando el organismo es lento pero seguro.</p>`);
+    if(pal.prov)L.push(`<p><b>Más plazo del proveedor</b> reduce lo que financiás vos. Es la palanca más barata, si el proveedor la acepta.</p>`);
+    if(pal.anticipo)L.push(`<p><b>El anticipo</b> alivia la caja, pero suele pedir una garantía que también tiene costo. Leé bien el pliego antes de contar con él.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> ¿tu precio de oferta incluye el costo de esperar? Si no lo incluye, cuanto más vendés al Estado, más financiás al Estado.</p>`);
+    return L.join("")},
+  enlaces:[["../vender-mas/","Escenario 4: vendés más y te quedás sin caja"]]
+});
+})();
+</script>
+</body></html>

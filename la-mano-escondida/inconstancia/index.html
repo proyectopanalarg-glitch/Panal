@@ -1,0 +1,150 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · El plan que se cae en marzo</title>
+<meta name="description" content="Arrancaste el año con un plan. ¿Cuánto dura cuando llegan las urgencias? Todo queda en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/decision.js"></script>
+<script>
+(function(){
+"use strict";
+const C={
+ "serie": "Escenario 13",
+ "titulo": "El plan que se cae en marzo",
+ "lede": "Todos los años hay un plan: ordenar los costos, armar la página, capacitar al equipo. Y todos los años llegan las urgencias. La diferencia está en qué pasa con el plan cuando llegan.",
+ "causas": [
+  "la inconstancia de la dirección"
+ ],
+ "campus": [
+  "../../campus/habilidades/#curso-tiempo",
+  "En el Campus: Tu tiempo, tus prioridades"
+ ],
+ "espejo": {
+  "intro": "Pensá en lo que te propusiste a principio de este año.",
+  "items": [
+   "Tengo un horario fijo en la semana para lo importante que no es urgente.",
+   "Los proyectos que empiezo los termino, aunque tarden más de lo previsto.",
+   "Cuando dejo algo en pausa, digo cuándo lo retomo."
+  ]
+ },
+ "escena": {
+  "titulo": "¿Qué hacés con el plan?",
+  "intro": "Marzo. En enero arrancaste a ordenar los costos con tu contadora: una reunión cada quince días. Hoy toca la tercera.",
+  "quien": "Tu encargada de ventas · Vos",
+  "lineas": [
+   [
+    "E",
+    "Entró un pedido grande de un cliente nuevo y quieren presupuesto para mañana. ¿Lo armás vos?"
+   ],
+   [
+    "Vos",
+    "…"
+   ]
+  ],
+  "pregunta": "La reunión con la contadora es en una hora. ¿Qué hacés?",
+  "opciones": [
+   {
+    "txt": "Hago la reunión y le pido a la encargada que arme el borrador. Lo reviso a la noche.",
+    "mejor": true,
+    "alternativa": "Si sostenías la reunión y delegabas el borrador",
+    "titular": "Atendiste lo urgente sin soltar lo importante.",
+    "sigue": [
+     [
+      "Hoy",
+      "La reunión se hace. El presupuesto sale igual, con tu revisión."
+     ],
+     [
+      "En un mes",
+      "El ordenamiento de costos avanza. La encargada ya arma presupuestos sola."
+     ],
+     [
+      "En seis meses",
+      "Tenés los costos ordenados antes de que el margen te avise."
+     ]
+    ]
+   },
+   {
+    "txt": "Hago las dos cosas yo: acorto la reunión y después armo el presupuesto.",
+    "titular": "Cumpliste con todo, a costa de tu tiempo.",
+    "sigue": [
+     [
+      "Hoy",
+      "Reunión de veinte minutos sin decisiones. El presupuesto sale a la medianoche."
+     ],
+     [
+      "En un mes",
+      "Seguís haciendo todo vos. Las reuniones se acortan cada vez más."
+     ],
+     [
+      "En seis meses",
+      "El proyecto sigue vivo en el papel, pero no avanza. Vos estás agotado."
+     ]
+    ]
+   },
+   {
+    "txt": "Suspendo la reunión con la contadora. El pedido es plata ya; los costos pueden esperar.",
+    "titular": "Hoy no pasa nada. El problema es la quinta vez que pase.",
+    "sigue": [
+     [
+      "Hoy",
+      "Presupuesto enviado. La reunión se pasa «para la semana que viene»."
+     ],
+     [
+      "En un mes",
+      "Dos reuniones suspendidas más. Nadie dijo que el proyecto se terminó, pero se terminó."
+     ],
+     [
+      "En seis meses",
+      "Volvés a pensar en los costos cuando el margen ya bajó. Empezás de cero."
+     ]
+    ]
+   }
+  ]
+ },
+ "tituloResultado": "Cómo sigue la historia",
+ "porque": "<p><b>Un plan no se abandona de golpe: se posterga de a una reunión.</b> Cada urgencia, sola, justifica la postergación. Sumadas, dejan a la empresa haciendo siempre lo mismo.</p><p>La salida no es negar las urgencias, sino que lo importante tenga un lugar fijo en la agenda y que alguien más pueda atender parte de lo urgente.</p>",
+ "introPalancas": "Son hábitos, no soluciones mágicas: elegí los que harías de verdad. El tiempo es una estimación.",
+ "palancas": [
+  {
+   "id": "l1",
+   "titulo": "Un bloque fijo para lo importante",
+   "desc": "Dos horas por semana, siempre el mismo día, para el proyecto del año. Se mueve, pero no se borra.",
+   "minutos": 120,
+   "cambia": "Lo importante deja de competir con cada urgencia: tiene su lugar."
+  },
+  {
+   "id": "l2",
+   "titulo": "Delegar lo urgente que otro puede hacer",
+   "desc": "Antes de suspender algo, preguntar quién más puede atender la urgencia.",
+   "minutos": 30,
+   "cambia": "La mitad de las urgencias las resuelve otra persona, y el equipo aprende."
+  },
+  {
+   "id": "l3",
+   "titulo": "Pausar con fecha",
+   "desc": "Si algo se suspende, se anota cuándo se retoma y se avisa al equipo.",
+   "minutos": 5,
+   "cambia": "Los proyectos dejan de morir en silencio: o se retoman o se decide cerrarlos."
+  }
+ ],
+ "enlaces": [
+  [
+   "../objetivos/",
+   "Escenario 14: cada uno tira para su lado"
+  ]
+ ]
+};
+const L=["Te describís con poca constancia. Es lo más común en una PyME: el día a día se come todo.", "Te describís con constancia a medias: algunos proyectos llegan y otros quedan por el camino.", "Te describís como alguien constante. Ahora mirá la escena."];
+C.espejo.lectura=n=>L[n];
+const LP={"l1": "<p><b>El bloque fijo</b> es el hábito más caro en tiempo y el que más sostiene un plan. Sin él, lo importante depende de que sobre tiempo, y nunca sobra.</p>", "l2": "<p><b>Delegar lo urgente</b> también es una forma de constancia: libera tu tiempo para lo que solo vos podés hacer.</p>", "l3": "<p><b>Pausar con fecha</b> cuesta cinco minutos y evita la peor forma de abandonar un proyecto: sin decidirlo.</p>"};
+C.lectura=ids=>ids.map(i=>LP[i]).join("")+`<p><b>La pregunta de fondo:</b> ¿Qué te propusiste en enero que sigue sin empezar? ¿Cuántas veces lo postergaste?</p>`;
+PanalDecision.escenario(C);
+})();
+</script>
+</body></html>

@@ -1,0 +1,150 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Tus clientes no saben lo que hacés</title>
+<meta name="description" content="Tenés un servicio nuevo y nadie lo pide. Qué pasa cuando el mensaje no llega a quien tiene que llegar. Todo queda en tu navegador.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+</head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/decision.js"></script>
+<script>
+(function(){
+"use strict";
+const C={
+ "serie": "Escenario 15",
+ "titulo": "Tus clientes no saben lo que hacés",
+ "lede": "Hace tres meses sumaste un servicio nuevo. Lo contaste en una publicación y en la firma del mail. Casi nadie lo pidió. ¿El problema es el servicio o cómo llegó el mensaje?",
+ "causas": [
+  "una comunicación que no llega a tus clientes"
+ ],
+ "campus": [
+  "../../campus/habilidades/#curso-claridad",
+  "En el Campus: Comunicar con claridad"
+ ],
+ "espejo": {
+  "intro": "Pensá en cómo te comunicás con tus clientes, no en tu publicidad.",
+  "items": [
+   "Puedo decir en una frase para qué tipo de cliente es cada cosa que vendo.",
+   "A los clientes importantes les cuento las novedades uno por uno, no solo en un mensaje general.",
+   "Sé por qué los clientes que perdí dejaron de comprarme."
+  ]
+ },
+ "escena": {
+  "titulo": "¿Cómo lo comunicás?",
+  "intro": "Tu servicio nuevo es mantenimiento preventivo para los equipos que vendés. Uno de tus clientes de siempre te escribe.",
+  "quien": "Cliente de hace cinco años · Vos",
+  "lineas": [
+   [
+    "C",
+    "Se nos rompió otra vez la máquina que nos vendieron. ¿Cuándo pueden venir?"
+   ],
+   [
+    "Vos",
+    "…"
+   ]
+  ],
+  "pregunta": "¿Qué le respondés?",
+  "opciones": [
+   {
+    "txt": "«Mañana a la mañana va el técnico.» Y listo: es lo que pidió.",
+    "titular": "Resolviste la urgencia. El cliente sigue sin saber del servicio nuevo.",
+    "sigue": [
+     [
+      "Mañana",
+      "El técnico arregla la máquina. El cliente queda conforme."
+     ],
+     [
+      "En tres meses",
+      "Se rompe de nuevo. El cliente empieza a pensar que tu máquina es mala."
+     ],
+     [
+      "En un año",
+      "Le compra la próxima a otro. Nunca supo que tenías la solución."
+     ]
+    ]
+   },
+   {
+    "txt": "«Mañana a la mañana va el técnico. Y te cuento algo: desde marzo hacemos mantenimiento preventivo para evitar justo esto. ¿Te paso los detalles?»",
+    "mejor": true,
+    "alternativa": "Si aprovechabas el momento para ofrecerlo",
+    "titular": "Le ofreciste la solución en el momento en que la necesita.",
+    "sigue": [
+     [
+      "Mañana",
+      "El técnico arregla la máquina y deja la propuesta de mantenimiento."
+     ],
+     [
+      "En un mes",
+      "El cliente contrata el servicio. Se lo comenta a otro cliente tuyo."
+     ],
+     [
+      "En un año",
+      "El servicio nuevo crece por boca en boca entre los clientes de siempre."
+     ]
+    ]
+   },
+   {
+    "txt": "«Mañana va el técnico.» Y después le mando el folleto del servicio nuevo por mail.",
+    "titular": "Comunicaste, pero en el canal y el momento equivocados.",
+    "sigue": [
+     [
+      "Mañana",
+      "El técnico arregla la máquina."
+     ],
+     [
+      "En una semana",
+      "El folleto queda entre otros cincuenta mails sin abrir."
+     ],
+     [
+      "En tres meses",
+      "Se rompe de nuevo. El folleto sigue sin leer."
+     ]
+    ]
+   }
+  ]
+ },
+ "tituloResultado": "Cómo sigue la historia",
+ "porque": "<p><b>Un mensaje general para todos no le llega a nadie en particular.</b> Los clientes no leen tus novedades: leen sus problemas. El mejor momento para contar una solución es cuando el cliente tiene el problema que resuelve.</p><p>Esto se trabaja hacia afuera, con los clientes. La comunicación dentro del equipo es otro tema, y está en el escenario del clima interno.</p>",
+ "introPalancas": "Son hábitos, no soluciones mágicas: elegí los que harías de verdad. El tiempo es una estimación.",
+ "palancas": [
+  {
+   "id": "l1",
+   "titulo": "Una frase por producto",
+   "desc": "Para cada cosa que vendés: para quién es y qué problema le resuelve, en una frase. Se repasa con el equipo una vez por semana.",
+   "minutos": 10,
+   "cambia": "Todos cuentan lo mismo, y el cliente entiende si es para él."
+  },
+  {
+   "id": "l2",
+   "titulo": "Cinco llamados por semana",
+   "desc": "Llamar a cinco clientes importantes: preguntar cómo les va y contar una sola novedad que les sirva.",
+   "minutos": 60,
+   "cambia": "Las novedades llegan a quien le sirven, y te enterás de lo que el cliente necesita."
+  },
+  {
+   "id": "l3",
+   "titulo": "Preguntar por qué se fue",
+   "desc": "Cuando un cliente deja de comprar, un llamado corto para preguntar qué pasó.",
+   "minutos": 15,
+   "cambia": "Dejás de suponer por qué perdés clientes y empezás a saberlo."
+  }
+ ],
+ "enlaces": [
+  [
+   "../mejor-cliente/",
+   "Escenario 3: se va tu mejor cliente"
+  ]
+ ]
+};
+const L=["Te describís con una comunicación general, para todos igual. Es lo más habitual: es lo que menos tiempo lleva.", "Te describís a mitad de camino: algunos clientes reciben un trato a medida y otros, el mensaje general.", "Te describís con una comunicación pensada para cada cliente. Ahora mirá la escena."];
+C.espejo.lectura=n=>L[n];
+const LP={"l1": "<p><b>La frase por producto</b> ordena el mensaje antes de salir a contarlo. Si no entra en una frase, el cliente tampoco lo va a entender.</p>", "l2": "<p><b>Los llamados</b> son caros en tiempo, pero son el canal que más se escucha: un cliente atiende a una persona antes que a un folleto.</p>", "l3": "<p><b>Preguntar por qué se fue</b> es incómodo y es la información más barata que vas a conseguir sobre tu mercado.</p>"};
+C.lectura=ids=>ids.map(i=>LP[i]).join("")+`<p><b>La pregunta de fondo:</b> ¿Cuál de tus clientes de siempre no sabe todavía lo que podrías resolverle?</p>`;
+PanalDecision.escenario(C);
+})();
+</script>
+</body></html>
