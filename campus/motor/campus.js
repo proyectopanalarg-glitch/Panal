@@ -23,9 +23,10 @@ const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const today=()=>dkey(new Date());
 const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dkey(d);};
 
-const blank={onboarded:false,name:"",empresa:"",email:"",uid:"",role:"colaborador",goal:10,xp:0,done:{},hist:[],tests:{},refl:{},badges:{}};
+const blank={onboarded:false,name:"",empresa:"",email:"",uid:"",role:"colaborador",goal:10,xp:0,done:{},hist:[],tests:{},refl:{},badges:{},autoeval:{}};
 let S;
 try{S=Object.assign({},blank,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=Object.assign({},blank);}
+if(!S.autoeval)S.autoeval={};
 if(!S.uid)S.uid="p-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
 let pushT=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(pushT);pushT=setTimeout(pushRemote,1200);}
@@ -170,7 +171,7 @@ function vRutas(){return `<div class="eyebrow">Catálogo</div><h1 style="font-si
 function vRuta(id){const p=PATHS.find(x=>x.id===id);if(!p)return vRutas();const x=pathPct(p);
  return `<button class="back" data-go="rutas">← Todas las rutas</button>
  <div class="card pathhead" style="background:${tinte(p.soft)};border-color:transparent">${hexIc(p,"ic\" style=\"background:var(--papel)")}<div style="flex:1"><div class="eyebrow" style="color:${tono(p.color)}">Ruta${p.tag?" · "+esc(p.tag):""}</div><h1 style="font-size:30px;margin:4px 0">${esc(p.title)}</h1><div style="margin-bottom:10px">${esc(p.desc)}</div><div class="bar" style="background:var(--papel)"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones completadas</div></div></div>
-  ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
+  ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}${aeBloque(p,x)}`;}
 
 function lessonList(c){const firstOpen=c.lessons.find(l=>!S.done[l.id]);
  return `<div class="lessonlist">${c.lessons.map((l,i)=>{const d=S.done[l.id];return `<button class="card lrow ${d?"done":""} ${firstOpen&&firstOpen.id===l.id?"next":""}" data-play="${l.id}"><div class="hex n">${d?"✓":i+1}</div><div><b style="color:var(--carbon)">${esc(l.title)}</b><div class="muted" style="font-size:13px">${l.min} min · ${l.steps.length} pasos${d?` · ${d.score}/${d.total} aciertos`:""}</div></div><span class="go">${d?"Repasar":"Empezar →"}</span></button>`;}).join("")}</div>`;}
@@ -238,13 +239,76 @@ function vPanel(){
  </tbody></table></div></section>`;
 }
 let view="inicio";
+
+/* ---------- autoevaluación por ruta y devolución FODA (opcional: window.DEVOLUCION) ---------- */
+const DEV=window.DEVOLUCION||null;
+function aeBloque(p,x){
+ if(!DEV||!DEV.rutas[p.id])return"";const hecha=S.autoeval[p.id];
+ return `<section><div class="card" style="padding:18px;display:grid;gap:10px;background:${tinte(p.soft)};border-color:transparent"><div class="eyebrow" style="color:${tono(p.color)}">Al terminar la ruta</div><h2 style="margin:0">Autoevaluación de ${esc(p.title)}</h2>
+ <p style="margin:0">${DEV.rutas[p.id].items.length} afirmaciones sobre cómo trabajás hoy, unos 2 minutos. Con tus respuestas armamos tu devolución: fortalezas, debilidades, oportunidades y amenazas en tu equipo, y qué lecciones conviene repasar.</p>
+ ${x.p<100&&!hecha?`<p class="muted" style="margin:0;font-size:14px">Conviene hacerla al terminar la ruta: te faltan ${x.t-x.n} lecciones.</p>`:""}
+ <div style="display:flex;gap:10px;flex-wrap:wrap">${hecha?`<button class="btn miel" data-go="devolucion">Ver tu devolución</button><button class="btn" data-autoeval="${p.id}">Volver a responder</button>`:`<button class="btn miel" data-autoeval="${p.id}">Hacer la autoevaluación</button>`}</div></div></section>`;}
+function runAutoeval(id){
+ const R=DEV.rutas[id];const P=PATHS.find(x=>x.id===id);let i=0;const r={};
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="overlay" role="dialog" aria-label="Autoevaluación"><div class="ph"><button class="x" id="aClose" aria-label="Cerrar">✕</button><div class="segs">${R.items.map(()=>"<i></i>").join("")}</div></div><div class="pbody"><div class="pinner" id="aBody"></div></div></div>`;
+ document.body.style.overflow="hidden";
+ const close=()=>{layer.innerHTML="";document.body.style.overflow="";route();};
+ $("#aClose").onclick=close;const body=$("#aBody");
+ const draw=()=>{
+  document.querySelectorAll(".segs i").forEach((s,k)=>s.classList.toggle("on",k<=i));
+  const it=R.items[i];
+  body.innerHTML=`<div class="stepk">${P?P.icon+" ":""}Autoevaluación · ${i+1} de ${R.items.length}</div><h2 class="steph">${esc(it.txt)}</h2><p class="stepp muted">Pensá en las últimas semanas, no en cómo te gustaría ser.</p><div class="opts">${DEV.escala.map(([v,t])=>`<button class="opt" data-v="${v}">${esc(t)}</button>`).join("")}</div>`;
+  body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{r[it.id]=+b.dataset.v;b.classList.add("ok");setTimeout(()=>{i++;i<R.items.length?draw():fin();},200);});
+ };
+ const fin=()=>{
+  const first=!S.autoeval[id];S.autoeval[id]={r,date:today()};if(first)S.xp+=15;save();topStats();track("autoevaluacion",R.titulo);
+  body.innerHTML=`<div class="endscr" style="text-align:left;max-width:600px;margin:0 auto"><div class="stepk">Listo</div><h1 style="font-size:32px;margin-bottom:12px">Tu devolución se actualizó</h1><p class="stepp">Suma lo que respondiste en ${esc(R.titulo)} a las otras rutas que ya autoevaluaste.</p>${first?`<p class="muted">+15 🍯 por completar la autoevaluación</p>`:""}<div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn miel" id="aVer">Ver tu devolución</button><button class="btn" id="aBack">Volver a la ruta</button></div></div>`;
+  $("#aBack").onclick=close;$("#aVer").onclick=()=>{layer.innerHTML="";document.body.style.overflow="";go("devolucion");};
+ };
+ draw();
+}
+function devCalc(){
+ const F=[],D=[],O=[],A=[],bajos=[];const rutas=[];
+ PATHS.forEach(p=>{const R=DEV.rutas[p.id],a=S.autoeval[p.id];if(!R||!a)return;rutas.push(p);
+  let ok=0,tot=0;p.courses.forEach(c=>c.lessons.forEach(l=>{const d=S.done[l.id];if(d&&d.total){ok+=d.score;tot+=d.total;}}));
+  p._ej=tot?Math.round(ok/tot*100):null;
+  R.items.forEach(it=>{const v=a.r[it.id];if(v==null)return;const tag={ruta:p.title,color:p.color};
+   if(v>=3){F.push([it.F,tag]);O.push([it.O,tag]);}else{D.push([it.D,tag]);A.push([it.A,tag]);bajos.push({v,it,p});}});});
+ bajos.sort((a,b)=>a.v-b.v);
+ const vistos={},areas=[];bajos.forEach(b=>{if(areas.length<3&&!vistos[b.it.lec]){vistos[b.it.lec]=1;areas.push(b);}});
+ return {F,D,O,A,areas,rutas};
+}
+function vDevolucion(){
+ const c=devCalc();const total=Object.keys(DEV.rutas).length;
+ if(!c.rutas.length)return `<button class="back" data-go="rutas">← Rutas</button><h1>Tu devolución</h1><p class="muted">Todavía no hiciste ninguna autoevaluación. Está al final de cada ruta.</p>`;
+ const L=(arr,cls)=>arr.length?`<ul style="margin:8px 0 0;padding-left:18px;display:grid;gap:6px">${arr.map(([t,g])=>`<li>${esc(t)} <span class="muted" style="font-size:12px">· ${esc(g.ruta)}</span></li>`).join("")}</ul>`:`<p class="muted" style="margin:8px 0 0">${cls}</p>`;
+ const lec=id=>{for(const p of PATHS)for(const co of p.courses){const l=co.lessons.find(x=>x.id===id);if(l)return {l,co};}return null;};
+ const lectura=c.F.length>=c.D.length?`Tenés más fortalezas que debilidades en lo que autoevaluaste. El trabajo está en sostenerlas y en ocuparte de ${c.D.length===1?"la que falta":"las que faltan"}.`:`Hoy aparecen más debilidades que fortalezas. Es un punto de partida honesto: elegí una de las áreas de abajo y trabajala un mes antes de pasar a otra.`;
+ return `<button class="back" data-go="progreso">← Tu progreso</button>
+ <div class="eyebrow">Devolución · ${c.rutas.length} de ${total} rutas</div><h1 style="font-size:32px;margin:6px 0 8px">${S.name?esc(S.name.split(" ")[0])+", esta es tu devolución":"Tu devolución"}</h1>
+ <p style="max-width:62ch;margin:0 0 6px">${lectura}</p>
+ <p class="muted" style="max-width:62ch;margin:0 0 18px;font-size:14px">Sale de cómo te describiste. Las fortalezas y debilidades son tuyas; las oportunidades y amenazas, lo que eso genera en tu equipo.</p>
+ <div class="grid g2">
+  <div class="card" style="padding:16px 18px;border-left:5px solid #3F7D4E"><b>Fortalezas</b>${L(c.F,"Todavía ninguna marcada como hábito.")}</div>
+  <div class="card" style="padding:16px 18px;border-left:5px solid #B3261E"><b>Debilidades</b>${L(c.D,"No marcaste ninguna. Buen momento para pedirle a alguien del equipo que responda pensando en vos.")}</div>
+  <div class="card" style="padding:16px 18px;border-left:5px solid #2F6DB0"><b>Oportunidades en tu equipo</b>${L(c.O,"Aparecen a medida que se consolidan tus fortalezas.")}</div>
+  <div class="card" style="padding:16px 18px;border-left:5px solid #B87503"><b>Amenazas en tu equipo</b>${L(c.A,"Sin amenazas a la vista en lo que autoevaluaste.")}</div>
+ </div>
+ <section><h2>Áreas a trabajar</h2>${c.areas.length?`<div style="display:grid;gap:10px">${c.areas.map((b,k)=>{const x=lec(b.it.lec);return `<div class="card" style="padding:14px 16px;display:grid;gap:6px"><div class="eyebrow">${k+1} · ${esc(b.p.title)}</div><b>${esc(b.it.D)}</b>${x?`<div>Repasá <a href="#curso-${x.co.id}">${esc(x.l.title)}</a> <span class="muted">· ${esc(x.co.title)}</span></div>`:""}</div>`;}).join("")}</div>`:`<p class="muted">No marcaste áreas débiles. Para contrastar, pedile a alguien del equipo que responda las mismas preguntas pensando en vos.</p>`}</section>
+ <section><h2>Rutas incluidas</h2><div style="display:grid;gap:6px">${c.rutas.map(p=>`<div>${p.icon} ${esc(p.title)} <span class="muted" style="font-size:13px">· autoevaluada el ${esc(S.autoeval[p.id].date.split("-").reverse().join("/"))}${p._ej!=null?` · ${p._ej}% de aciertos en los ejercicios`:""}</span></div>`).join("")}${PATHS.filter(p=>DEV.rutas[p.id]&&!S.autoeval[p.id]).map(p=>`<div class="muted">${p.icon} ${esc(p.title)} · <a href="#ruta-${p.id}">todavía sin autoevaluar</a></div>`).join("")}</div></section>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><button class="btn" id="copyDev">Copiar mi devolución</button></div>
+ <p class="muted" style="font-size:13px;margin-top:18px">Equipo Panal · Esta devolución se arma en tu navegador con tus respuestas; no se envía a ningún lado.</p>`;}
+function devAviso(){return DEV&&Object.keys(S.autoeval).length?`<div class="card" style="padding:16px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b style="flex:1">Tu devolución está lista: fortalezas, debilidades y áreas a trabajar.</b><button class="btn miel" data-go="devolucion">Ver tu devolución</button></div>`:"";}
+function devTexto(){const c=devCalc();const b=a=>a.map(([t,g])=>"- "+t+" ("+g.ruta+")").join("\n")||"- (ninguna)";
+ return `Mi devolución · Campus Panal\n\nFortalezas\n${b(c.F)}\n\nDebilidades\n${b(c.D)}\n\nOportunidades en mi equipo\n${b(c.O)}\n\nAmenazas en mi equipo\n${b(c.A)}\n\nÁreas a trabajar\n${c.areas.map((x,k)=>(k+1)+". "+x.it.D).join("\n")||"- (ninguna)"}`;}
 function route(){
  const h=(location.hash||"#inicio").slice(1)||"inicio";view=h;
  let html;
  if(h==="rutas")html=vRutas(); else if(h.startsWith("ruta-"))html=vRuta(h.slice(5)); else if(h.startsWith("curso-"))html=vCurso(h.slice(6));
- else if(h==="tests")html=vTests(); else if(h==="progreso")html=vProgreso(); else if(h==="panel")html=vPanel(); else {view="inicio";html=vInicio();}
+ else if(h==="tests")html=vTests(); else if(h==="progreso")html=devAviso()+vProgreso(); else if(h==="panel")html=vPanel(); else if(h==="devolucion"&&DEV)html=vDevolucion(); else {view="inicio";html=vInicio();}
  app.innerHTML=html;
- const tab=view.startsWith("ruta")||view.startsWith("curso")?"rutas":view;
+ const tab=view.startsWith("ruta")||view.startsWith("curso")?"rutas":view==="devolucion"?"progreso":view;
  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
  const tp=$("#tabPanel");if(tp)tp.style.display=IS_OWNER&&DB?"":"none";
  topStats();
@@ -256,6 +320,8 @@ document.addEventListener("click",e=>{
  const t=e.target.closest("#tabs button");if(t){go(t.dataset.v);return;}
  const p=e.target.closest("[data-play]");if(p&&!e.target.closest(".overlay")){play(p.dataset.play);return;}
  const ts=e.target.closest("[data-test]");if(ts){runTest(ts.dataset.test);return;}
+ const ae=e.target.closest("[data-autoeval]");if(ae){runAutoeval(ae.dataset.autoeval);return;}
+ if(e.target.id==="copyDev")copyText(devTexto());
  if(e.target.id==="resetAll")confirmReset(); if(e.target.id==="editProfile")onboarding(true);
  if(e.target.id==="copySum")copyText(summaryText());
  if(e.target.id==="pnRef")loadPanel();
