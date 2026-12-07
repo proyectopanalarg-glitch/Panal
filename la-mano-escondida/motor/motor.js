@@ -122,6 +122,7 @@ function escenario(C){
     $("kpis").innerHTML=C.kpis(d,r).map(([v,t,neg])=>`<div class="kpi"><b class="${neg?"neg":""}">${v}</b><span>${t}</span></div>`).join("");
     $("porque").innerHTML=C.porque?C.porque(d,r):"";
     $("causa").innerHTML=causaHtml();
+    if(window.PanalMedir&&C.resultadoComoApuesta)PanalMedir.ofrecer({apuesta,resultado:C.resultadoComoApuesta(d,r)});
     grafico($("graf"),r);tabla(r);
   }
   function palancas(){

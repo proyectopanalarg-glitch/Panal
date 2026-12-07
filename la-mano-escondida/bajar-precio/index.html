@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -53,6 +54,7 @@ Panal.escenario({
   tituloResultado:"Tu ganancia, los próximos seis meses",
   leyenda:[["var(--honey)","Con el precio nuevo"],["var(--neg)","Mes con pérdida"],["var(--gap)","Con el precio de hoy"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r.nec)),
   veredicto:(d,r,ap)=>{const c=clase(r.nec);
     return `<span class="big">Para ganar lo mismo tenés que vender ${fmtNec(r.nec)} más.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es bastante más de lo que pensabas, como le pasa a casi todos: la baja sale entera de tu margen, no del precio.":"Es menos de lo que pensabas."} Con el ${pctTxt(d.inc)} que esperás, ${r.fin>=r.g0?"ganás más que hoy.":`ganás ${money(r.g0-r.fin)} menos por mes.`}</p>`},
   kpis:(d,r)=>[[fmtNec(r.nec),"más tenés que vender para ganar lo mismo"],[money(r.fin),"ganás por mes con lo que esperás vender",r.fin<0],[money(r.fin-r.g0),"de diferencia con hoy, por mes",r.fin<r.g0]],

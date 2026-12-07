@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -54,6 +55,7 @@ Panal.escenario({
   tituloResultado:"Tu ganancia mes a mes, en pesos de hoy",
   leyenda:[["var(--honey)","Con tu frecuencia de hoy"],["var(--neg)","Mes con pérdida"],["var(--gap)","Con la lista siempre al día"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r)),
   veredicto:(d,r,ap)=>{const c=clase(r);
     return `<span class="big neg">En el año perdés ${money(r.perdida)}: el ${pctTxt(r.perdida/r.anual)} de tu ganancia.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. La pérdida no se ve en ningún mes en particular: se reparte en todos.":"Es menos de lo que pensabas."}</p>`},
   kpis:(d,r)=>[[money(r.perdida),"de ganancia perdida en el año, en pesos de hoy",true],[(r.perdida/(d.ventas*(1-d.cv)-d.fijos)).toLocaleString("es-AR",{maximumFractionDigits:1}),"meses de ganancia que se van por año"],[money(r.min),"tu peor mes, justo antes de actualizar",r.min<0]],

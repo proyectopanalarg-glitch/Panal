@@ -38,3 +38,11 @@ Para sumar uno, copiá `temor-al-error/` y cambiá la configuración. Las consec
 - Sin autores nombrados y sin las palabras prohibidas del proyecto.
 - Ninguna palanca puede sugerir incumplir una obligación legal (pagar sueldos o aguinaldo fuera de término, no pagar cargas, etc.).
 - Si cambiás `motor.js`, probá todos los escenarios: un cambio ahí los afecta a todos.
+
+## Medición anónima de apuestas
+
+`medicion.js` ofrece, después del resultado, sumar la apuesta a las estadísticas de Panal. Solo envía si la persona toca el botón, y solo el escenario, la apuesta, el resultado y el mes: ningún número cargado ni datos de la persona o la empresa.
+
+Está apagada mientras `MEDIR_URL` esté vacía. Para activarla, seguí los pasos de `tools/medicion-apps-script.gs`.
+
+En los escenarios con números, cada configuración trae `resultadoComoApuesta(d, r)`, que traduce el resultado a una de las opciones de la apuesta. Si sumás un escenario nuevo, agregala.

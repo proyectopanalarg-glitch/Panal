@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -59,6 +60,7 @@ Panal.escenario({
   tituloResultado:"Tu caja, los próximos cuatro meses",
   leyenda:[["var(--honey)","Vendiendo más"],["var(--neg)","Semana en rojo"],["var(--gap)","Vendiendo lo mismo que hoy"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r,d)),
   veredicto:(d,r,ap)=>{const c=clase(r,d);
     return (r.roja?`<span class="big neg">Se pone roja en la semana ${r.roja}, y toca ${money(r.min)}.</span>`:r.min<d.caja*0.97?`<span class="big">Baja hasta ${money(r.min)} en la semana ${r.iMin+1} y después sube.</span>`:`<span class="big ok">Sube desde el principio.</span>`)+
       `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es peor de lo que pensabas, y es lo más común: casi todos esperan que vender más traiga plata enseguida.":"Es mejor de lo que pensabas."}</p>`},

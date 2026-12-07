@@ -54,3 +54,5 @@ th,td{text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}th:fi
 footer{margin-top:30px;font-size:.84rem;color:var(--muted);display:grid;gap:6px}
 
 .causa{background:var(--honey-soft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}.causa:empty{display:none}.causa a{color:var(--ink)}
+.medir{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:.92rem}
+.medir .btn{justify-self:start}
