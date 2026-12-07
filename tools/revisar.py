@@ -12,7 +12,8 @@ Revisa:
   5. Dependencias externas de fuentes o librerías (Google Fonts, CDNs).
   6. Códigos de invitación de Classroom publicados.
   7. Referencias a la publicación vieja en Netlify.
-  8. Que los escenarios de La Mano Escondida no envíen ni guarden datos.
+  8. Que los escenarios de La Mano Escondida no guarden datos y que solo medicion.js pueda enviar
+     (la apuesta anónima, con consentimiento). Leer el resultado del test sí está permitido.
 """
 import os, re, sys
 
@@ -47,7 +48,7 @@ re_prohibidas = re.compile(r"\b(consultor\w*|socios?)\b", re.I)
 for f in sorted(archivos(".html")):
     s = open(f, encoding="utf-8").read()
     for attr, u in re.findall(r'(href|src)="([^"]+)"', s):
-        if "${" in u or u.startswith(("http:", "https:", "data:", "mailto:", "#", "javascript:", "tel:")):
+        if "${" in u or "'+" in u or u.startswith(("http:", "https:", "data:", "mailto:", "#", "javascript:", "tel:")):
             continue
         if u.startswith("/"):
             mal("ruta absoluta", f, u); continue
@@ -76,13 +77,16 @@ for f in sorted(archivos(".js")):
         mal("palabra prohibida", f, m)
     for m in set(re_autores.findall(visible)):
         mal("autor nombrado", f, m)
-    if f.startswith("la-mano-escondida/") and re.search(r"fetch\(|sendBeacon|XMLHttpRequest|localStorage", s):
-        mal("privacidad", f, "un escenario no puede enviar ni guardar datos")
+    if f.startswith("la-mano-escondida/"):
+        if re.search(r"localStorage\.setItem|sessionStorage|document\.cookie", s):
+            mal("privacidad", f, "un escenario no puede guardar datos")
+        if f != "la-mano-escondida/motor/medicion.js" and re.search(r"fetch\(|sendBeacon|XMLHttpRequest", s):
+            mal("privacidad", f, "solo medicion.js puede enviar, y solo la apuesta con consentimiento")
 
 for f in sorted(archivos(".html")):
     if f.startswith("la-mano-escondida/"):
         s = open(f, encoding="utf-8").read()
-        if re.search(r"fetch\(|sendBeacon|XMLHttpRequest|localStorage\.", s):
+        if re.search(r"fetch\(|sendBeacon|XMLHttpRequest|localStorage\.setItem|sessionStorage|document\.cookie", s):
             mal("privacidad", f, "un escenario no puede enviar ni guardar datos")
 
 if problemas:

@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -55,6 +56,7 @@ Panal.escenario({
   tituloResultado:"Tu caja, los próximos seis meses",
   leyenda:[["var(--honey)","Sin ese cliente"],["var(--neg)","Semana en rojo"],["var(--gap)","Si se hubiera quedado"]],
   simular,
+  resultadoComoApuesta:(d,r)=>R(r.roja),
   veredicto:(d,r,ap)=>{const iR=ORD.indexOf(R(r.roja)),iA=ORD.indexOf(ap);
     const m=iR===iA?"Le pegaste.":iR<iA?"Pasa antes de lo que pensabas. Esa diferencia es lo que conviene trabajar.":"Aguanta más de lo que pensabas, pero mirá la tendencia: si la caja baja todas las semanas, es cuestión de tiempo.";
     return (r.roja?`<span class="big neg">La caja se pone roja en la semana ${r.roja}.</span>`:`<span class="big ok">En seis meses no se pone roja.</span>`)+`<p>Vos dijiste ${TX[ap]}. ${m}</p>`},
