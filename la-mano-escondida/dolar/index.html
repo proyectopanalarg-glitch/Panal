@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -56,6 +57,7 @@ Panal.escenario({
   tituloResultado:"Tu ganancia, los próximos seis meses",
   leyenda:[["var(--honey)","Con la suba"],["var(--neg)","Mes con pérdida"],["var(--gap)","Sin la suba"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r)),
   veredicto:(d,r,ap)=>{const c=clase(r);
     return `<span class="big neg">El primer mes perdés ${money(r.primer)}: el ${pctTxt(r.primer/r.g0)} de tu ganancia.</span><p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. El dólar pega sobre el costo, pero se mide contra la ganancia, que es mucho más chica.":"Es menos de lo que pensabas."}</p>`},
   kpis:(d,r)=>[[money(r.perdida),"de ganancia perdida en seis meses",r.perdida>0],[money(r.primer),"te come el primer mes",true],[pctTxt(d.cd),"de tus ventas están atadas al dólar"]],

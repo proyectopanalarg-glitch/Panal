@@ -24,10 +24,10 @@
 <div class="wrap">
 
 <header class="hero"><span class="serie">Panal · <span data-n="manoEscondida">La Mano Escondida</span></span><h1>Aprender decidiendo</h1>
-<p class="lede">Juegos para probar decisiones sin poner en riesgo tu plata ni tu proyecto. Cada juego está ligado a un tema de Panal: jugás, ves qué pasó y por qué.</p></header>
-<section class="sec"><div class="sec-h"><span class="secn">Juegos</span><h2>Para jugar</h2></div>
-<div class="grid"><div class="card off"><span class="tag">Próximamente</span><h3 data-n="maquinaCaja">La Máquina de Caja</h3><p>Llevás un taller metalúrgico: cotizás, fijás precios y tratás de que la caja aguante mes a mes. Al final ves dónde se escapó la plata.</p></div>
-<a class="card" href="../eslabones/test/"><span class="serie">Mientras tanto</span><h3>El hexágono de tu PyME</h3><p>12 situaciones, 5 minutos. Ves cómo está tu empresa en seis frentes.</p><span class="go">Hacer el test →</span></a></div></section>
+<p class="lede">Escenarios para probar decisiones sin poner en riesgo tu plata ni tu proyecto. Antes de mirar apostás qué va a pasar; después comparás y probás qué podés hacer.</p></header>
+<section class="sec" id="empeza"><div class="sec-h"><span class="secn">Empezá por acá</span><h2 id="empeza-t">Tres para arrancar</h2></div>
+<p class="lede" id="empeza-p" style="margin-bottom:14px">Si todavía no hiciste el test del hexágono, empezá por alguno de estos. Si lo hiciste, te recomendamos los de tus dos áreas.</p>
+<div class="grid" id="empeza-g"><a class="card" href="atraso-cliente/"><span class="tag">Recomendado</span><h3>Tu cliente grande te paga tarde</h3><p>Te sigue comprando, pero te paga un mes después. ¿En qué semana se te pone roja la caja?</p><span class="go">Jugar →</span></a><a class="card" href="aguinaldo/"><span class="tag">Recomendado</span><h3>¿Llegás con el aguinaldo?</h3><p>El aguinaldo, las cargas del mes siguiente y la cobranza floja, todo junto.</p><span class="go">Jugar →</span></a><a class="card" href="vender-mas/"><span class="tag">Recomendado</span><h3>Vendés más y te quedás sin caja</h3><p>Ganás más plata y tenés menos. El crecimiento se paga antes de cobrarse.</p><span class="go">Jugar →</span></a><a class="card" href="../eslabones/test/" id="empeza-test"><span class="serie">5 minutos</span><h3>El hexágono de tu PyME</h3><p>12 situaciones. Ves cómo está tu empresa en seis frentes y cuáles son tus dos áreas para trabajar primero.</p><span class="go">Hacer el test →</span></a></div></section>
 <section class="sec"><div class="sec-h"><span class="secn">Escenarios</span><h2>Probá con tus números</h2></div>
 <p class="lede" style="margin-bottom:14px">Situaciones que cualquier PyME vive tarde o temprano. Cargás tus números o te describís, apostás qué va a pasar antes de mirar, y después probás qué podés hacer. Todo queda en tu navegador.</p>
 <h3 style="margin:18px 0 10px">Caja <span class="eyebrow" style="font-weight:400">· Que la plata alcance</span></h3>
@@ -39,6 +39,27 @@
 <h3 style="margin:18px 0 10px">Cómo se decide <span class="eyebrow" style="font-weight:400">· Lo que no aparece en los números</span></h3>
 <div class="grid"><a class="card" href="temor-al-error/"><span class="tag">Prototipo</span><h3>El error que nadie quiere contar</h3><p>Lo caro no es el error: es enterarte tarde.</p><div class="areas"><span>Aprendizaje</span><span>Equipo</span></div><span class="go">Jugar →</span></a><a class="card" href="inconstancia/"><span class="tag">Prototipo</span><h3>El plan que se cae en marzo</h3><p>Lo urgente grita; lo importante espera hasta que es tarde.</p><div class="areas"><span>Rumbo</span></div><span class="go">Jugar →</span></a><a class="card" href="objetivos/"><span class="tag">Prototipo</span><h3>Cada uno tira para su lado</h3><p>Trabajar mucho no es lo mismo que ir al mismo lado.</p><div class="areas"><span>Rumbo</span><span>Equipo</span></div><span class="go">Jugar →</span></a><a class="card" href="comunicacion-clientes/"><span class="tag">Prototipo</span><h3>Tus clientes no saben lo que hacés</h3><p>Lo que no se comunica bien, para el cliente no existe.</p><div class="areas"><span>Mercado</span></div><span class="go">Jugar →</span></a><a class="card" href="clima/"><span class="tag">Prototipo</span><h3>El clima que no aparece en el balance</h3><p>El clima no se ve en los números hasta que se ve en todos.</p><div class="areas"><span>Equipo</span></div><span class="go">Jugar →</span></a></div>
 </section>
+<section class="sec"><div class="sec-h"><span class="secn">En el taller</span><h2>El juego grande que viene</h2></div>
+<div class="grid"><div class="card off"><span class="tag">En construcción</span><h3 data-n="maquinaCaja">La Máquina de Caja</h3><p>Un año entero de un taller metalúrgico en 20 minutos: cotizás, fijás precios, comprás, cobrás y tratás de que la caja aguante mes a mes. Al final ves dónde se escapó la plata.</p><p class="muted">Los escenarios de arriba son el entrenamiento: cada uno es una de las cosas que te van a pasar en el taller.</p></div></div></section>
 <footer><span><b>Panal</b> · <span data-n="manoEscondida">La Mano Escondida</span>. Simulaciones educativas con números aproximados.</span></footer>
 
-</div></body></html>
+</div><script>
+/* Si el test del hexágono se hizo en este navegador, recomienda los escenarios de las dos áreas. Solo lee: no guarda ni envía nada. */
+(function(){
+ var NOM=["Rumbo","Caja","Mercado","Equipo","Aprendizaje","Contexto"];
+ var REC=[["inconstancia","El plan que se cae en marzo","Lo urgente grita; lo importante espera hasta que es tarde."],
+  ["atraso-cliente","Tu cliente grande te paga tarde","Te sigue comprando, pero te paga un mes después. ¿En qué semana se te pone roja la caja?"],
+  ["mejor-cliente","Se va tu mejor cliente","Ya no es un atraso: se fue. ¿Cuánto aguanta tu estructura sin él?"],
+  ["alguien-clave","Se va alguien clave","Lo caro no es reemplazarla: es lo que se pierde mientras tanto."],
+  ["temor-al-error","El error que nadie quiere contar","Lo caro no es el error: es enterarte tarde."],
+  ["inflacion-lista","La inflación con tu lista quieta","Cuánto de tu ganancia se pierde entre una actualización y la siguiente."]];
+ var H=null;try{H=JSON.parse(localStorage.getItem("panal_hexagono_resultado_v1")||"null")}catch(e){}
+ if(!H||!Array.isArray(H.low)||H.low.length!==2)return;
+ document.getElementById("empeza-t").textContent="Para tus dos áreas: "+NOM[H.low[0]]+" y "+NOM[H.low[1]];
+ document.getElementById("empeza-p").innerHTML="Según tu test del hexágono, estos son los escenarios para empezar. Para trabajar cada área completa, seguí <a href=\"../campus/seis-areas/\">Las seis áreas de tu empresa</a>.";
+ var g=document.getElementById("empeza-g");
+ g.innerHTML=H.low.map(function(i){var r=REC[i];return '<a class="card" href="'+r[0]+'/"><span class="tag">'+NOM[i]+'</span><h3>'+r[1]+'</h3><p>'+r[2]+'</p><span class="go">Jugar →</span></a>'}).join("")+
+  '<a class="card" href="../campus/seis-areas/"><span class="serie">Recorrido</span><h3>Las seis áreas de tu empresa</h3><p>Cada área con su pregunta, un ejercicio con tus números y lo que podés jugar, leer y estudiar.</p><span class="go">Ir al recorrido →</span></a>';
+})();
+</script>
+</body></html>

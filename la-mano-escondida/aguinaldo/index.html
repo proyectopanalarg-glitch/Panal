@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -92,6 +93,7 @@ Panal.escenario({
   leyenda:[["var(--honey)","Tu caja"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin aguinaldo ni período flojo"],["var(--sunk)","Período flojo"]],
   grafico:{etiqueta:i=>cortoF(CAL.sem[i].ini),titulo:i=>`Semana del ${cortoF(CAL.sem[i].ini)}`,marca:i=>i===CAL.iSac?"SAC":i===CAL.iCar?"cargas":"",sombra:i=>CAL.sem[i].flojo},
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r.min,d.pagos)),
   veredicto:(d,r,ap)=>{const c=clase(r.min,d.pagos),w=CAL.sem[r.iMin];
     const msj=c===+ap?"Le pegaste.":c>+ap?"Te queda más ajustada de lo que pensabas. Esa diferencia es lo que conviene mirar.":"Te queda mejor de lo que pensabas, pero mirá en qué semana está el punto más bajo.";
     return (r.min<0?`<span class="big neg">Te faltan ${money(-r.min)} en la semana del ${largo(w.ini)}.</span>`:`<span class="big ok">Llegás: en la semana más ajustada te quedan ${money(r.min)}.</span>`)+

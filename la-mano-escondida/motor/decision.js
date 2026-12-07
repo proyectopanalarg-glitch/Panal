@@ -7,7 +7,7 @@
      3. Lo que pasa: cómo sigue la historia con esa decisión, al lado de la alternativa.
         El punto ciego es la distancia entre cómo se describió y lo que eligió.
      4. Qué podés hacer: hábitos concretos, con el tiempo que cuestan por semana.
-   Todo corre en el navegador: no se envía ni se guarda nada. */
+   Todo corre en el navegador. Lo único que puede salir es la apuesta, si la persona acepta sumarla (ver medicion.js). */
 (function(){
 "use strict";
 /* Barra de navegación del sitio, igual que en el resto de Panal */
@@ -74,6 +74,7 @@ function escenario(C){
       (ok?"":`<div><h3>${mejor.alternativa||"Si hacías otra cosa"}</h3>${lineaTiempo(mejor.sigue,false)}</div>`);
     $("porque").innerHTML=C.porque;
     $("causa").innerHTML=causaHtml();
+    if(window.PanalMedir)PanalMedir.ofrecer({apuesta,resultado:ok?"mejor":"otra",extra:nv});
   }
   function palancas(){
     const sel=C.palancas.filter(p=>$(p.id).checked),min=sel.reduce((a,p)=>a+p.minutos,0);

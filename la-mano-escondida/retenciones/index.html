@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -52,6 +53,7 @@ Panal.escenario({
   tituloResultado:"Tu saldo a favor, los próximos doce meses",
   leyenda:[["var(--honey)","Saldo a favor acumulado"],["var(--gap)","Si solo te retuvieran sobre tus ventas"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r,d)),
   veredicto:(d,r,ap)=>{const c=clase(r,d);
     return `<span class="big">Al cabo de un año tenés ${money(r.fin)} atrapados.</span><p>Vos dijiste ${TX[+ap]}, y son ${TX[c]}. ${c===+ap?"Le pegaste.":c>+ap?"Es más de lo que pensabas. Casi nadie mira este número porque no aparece como un gasto.":"Es menos de lo que pensabas."}</p>`},
   kpis:(d,r)=>[[money(r.fin),"de saldo a favor al final del año"],[money(r.erosion),"que pierde ese saldo por inflación en el año"],[pctTxt(d.otras/(d.ventas+d.otras)),"de lo que te retienen sale de plata que no es venta"]],

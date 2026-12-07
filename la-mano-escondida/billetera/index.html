@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -53,6 +54,7 @@ Panal.escenario({
   tituloResultado:"La caja de tu empresa, los próximos dos años",
   leyenda:[["var(--honey)","Con tus retiros de hoy"],["var(--neg)","Mes en rojo"],["var(--gap)","Retirando solo lo que sobra"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r,d)),
   veredicto:(d,r,ap)=>{const c=clase(r,d);
     return `<span class="big ${r.fin<d.caja?"neg":"ok"}">${r.fin<d.caja?`En dos años la empresa pierde ${money(d.caja-r.fin)} de caja`:`En dos años la caja crece ${money(r.fin-d.caja)}`}, en pesos de hoy.</span>`+
       `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Se achica más de lo que pensabas. La ganancia del contador no descuenta lo que cuesta reponer el stock con inflación.":"Le va mejor de lo que pensabas."}${r.roja?` La caja se pone roja en el mes ${r.roja}.`:""}</p>`},

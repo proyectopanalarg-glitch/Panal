@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -62,6 +63,7 @@ Panal.escenario({
   tituloResultado:"Lo que te queda y lo que pasa con tu caja",
   leyenda:[["var(--honey)","Con la licitación"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin la licitación"]],
   simular,
+  resultadoComoApuesta:(d,r)=>String(clase(r)),
   veredicto:(d,r,ap)=>{const c=clase(r);
     return `<span class="big ${r.neto<0?"neg":""}">Te quedan ${money(r.neto)} de los ${money(r.bruto)} de margen: un ${pctTxt(Math.max(0,r.neto)/r.bruto)}.</span>`+
       `<p>Vos dijiste ${TX[+ap]}. ${c===+ap?"Le pegaste.":c>+ap?"Te queda menos de lo que pensabas. El plazo de cobro es parte del precio, aunque no figure en la oferta.":"Te queda más de lo que pensabas."}${r.roja?` Además, tu caja se pone roja en la semana ${r.roja}.`:""}</p>`},

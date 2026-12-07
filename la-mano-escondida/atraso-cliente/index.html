@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../motor/motor.css">
 </head><body>
 <div class="wrap" id="app"><noscript><p style="padding:24px 0">Este escenario necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/medicion.js"></script>
 <script src="../motor/motor.js"></script>
 <script>
 (function(){
@@ -54,6 +55,7 @@ Panal.escenario({
   tituloResultado:"Tu caja, las próximas 13 semanas",
   leyenda:[["var(--honey)","Con el atraso"],["var(--neg)","Semana en rojo"],["var(--gap)","Sin el atraso"]],
   simular,
+  resultadoComoApuesta:(d,r)=>rango(r.roja),
   veredicto:(d,r,ap)=>{
     const iR=ORD.indexOf(rango(r.roja)),iA=ORD.indexOf(ap);
     const msj=iR===iA?"Le pegaste: tenés buena lectura de tu caja."
