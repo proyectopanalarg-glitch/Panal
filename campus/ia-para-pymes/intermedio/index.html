@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA para tu Pyme · Nivel intermedio · Panal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --miel:#F2A900; --ambar:#C77A00; --carbon:#221D16; --tinta:#3A332A; --gris:#7A7064;
+ --crema:#FFF8EC; --papel:#FFFFFF; --linea:#EFE3CC; --ok:#2F8A57; --okbg:#E3F4EA; --err:#C8483B; --errbg:#FBE6E3;
+ --r:18px; --sombra:0 1px 2px rgba(60,40,0,.06),0 8px 24px rgba(60,40,0,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--tinta);background:var(--crema);font-size:16px;line-height:1.5;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0l28 16v32L28 64 0 48V16zM28 64v33M0 16L-28 0M56 16l28-16' fill='none' stroke='%23F2D9A6' stroke-opacity='.35' stroke-width='1'/%3E%3C/svg%3E");}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",serif;color:var(--carbon);margin:0;letter-spacing:-.01em;line-height:1.15}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--miel);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:22px;color:var(--carbon)}
+.logo small{font-family:"DM Sans";font-weight:500;font-size:12px;color:var(--gris);display:block;margin-top:-2px;letter-spacing:.02em}
+nav.tabs{display:flex;gap:4px;margin-left:auto}
+nav.tabs button{padding:8px 14px;border-radius:999px;font-weight:500;color:var(--gris)}
+nav.tabs button.on{background:var(--carbon);color:#fff}
+.chip-stat{display:flex;align-items:center;gap:6px;font-weight:700;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--linea);font-size:14px}
+.top-stats{display:flex;gap:8px}
+@media (max-width:760px){
+ nav.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linea);justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));margin:0}
+ nav.tabs button{font-size:13px;padding:8px 10px}
+ body{padding-bottom:70px}
+ .top-stats{margin-left:auto}
+ header.top{backdrop-filter:none;background:var(--crema)}
+ .pathhead{flex-direction:column;align-items:flex-start;padding:22px}
+ .pathhead .ic{width:64px;height:58px;font-size:28px}
+ .steph{font-size:23px}
+ .mcols{gap:8px} .mcols .tile{font-size:14px;padding:10px 12px}
+}
+main{padding:28px 0 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;font-weight:700;background:var(--carbon);color:#fff;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn.miel{background:var(--miel);color:var(--carbon)}
+.btn.ghost{background:transparent;border:1.5px solid var(--linea);color:var(--tinta)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--r);box-shadow:var(--sombra)}
+.muted{color:var(--gris)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.g2,.g3{grid-template-columns:1fr}}
+section{margin-top:36px}
+section > h2{font-size:22px;margin-bottom:14px}
+.hex.ic{width:48px;height:44px;font-size:22px;flex:none}
+.hex{clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%);display:grid;place-items:center}
+/* home */
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.today{padding:28px;position:relative;overflow:hidden;background:var(--carbon);color:#F6EBD6;border:0}
+.today h1{color:#fff;font-size:30px;margin:8px 0 10px}
+.today .eyebrow{color:var(--miel)}
+.today p{margin:0 0 20px;color:#D9CCB4;max-width:46ch}
+.today .deco{position:absolute;right:-30px;bottom:-40px;opacity:.9;pointer-events:none}
+.today .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:#CDBFA6;margin-bottom:20px}
+.habit{padding:22px;display:flex;flex-direction:column;gap:16px}
+.ring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--miel) calc(var(--p)*1%),#F3E8D3 0);display:grid;place-items:center;flex:none}
+.ring > div{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.1}
+.week{display:flex;justify-content:space-between;gap:4px}
+.week .d{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--gris)}
+.week .d .hex{width:34px;height:30px;background:#F3E8D3;font-size:14px}
+.week .d.on .hex{background:var(--miel)}
+.week .d.hoy span{color:var(--carbon);font-weight:700}
+.pathcard{padding:20px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:transform .15s}
+.pathcard:hover{transform:translateY(-2px)}
+.pathcard .ic{width:48px;height:44px;font-size:22px}
+.bar{height:8px;border-radius:99px;background:#F3E8D3;overflow:hidden}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--miel)}
+.coursecard{padding:18px 20px;display:flex;gap:16px;align-items:center;text-align:left;width:100%}
+.coursecard .ic{width:52px;height:46px;font-size:22px;flex:none}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+/* path page */
+.pathhead{padding:28px;display:flex;gap:20px;align-items:center}
+.pathhead .ic{width:84px;height:76px;font-size:38px;flex:none}
+.lessonlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.lrow{display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;width:100%}
+.lrow .n{width:44px;height:40px;font-weight:800;font-family:"Bricolage Grotesque";flex:none;background:#F3E8D3}
+.lrow.done .n{background:var(--miel)}
+.lrow.next{outline:2px solid var(--miel)}
+.lrow .go{margin-left:auto;font-weight:700;font-size:14px;color:var(--ambar);white-space:nowrap}
+.back{font-weight:700;color:var(--gris);margin-bottom:14px;display:inline-flex;gap:6px}
+/* tests */
+.testcard{padding:24px;display:flex;flex-direction:column;gap:10px}
+.testcard .ic{font-size:34px}
+/* progress */
+.stat{padding:18px}
+.stat b{font-family:"Bricolage Grotesque";font-size:30px;color:var(--carbon);display:block}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;padding:20px}
+.heat .hex{aspect-ratio:1.1;background:#F3E8D3}
+.heat .hex.l1{background:#F8D688}.heat .hex.l2{background:var(--miel)}.heat .hex.l3{background:var(--ambar)}
+.badge{padding:16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.badge .hex{width:62px;height:56px;font-size:26px;background:#F3E8D3;filter:grayscale(1);opacity:.5}
+.badge.on .hex{background:#FFE6A3;filter:none;opacity:1}
+.badge b{font-size:14px;color:var(--carbon)} .badge span{font-size:12px;color:var(--gris)}
+.hist{padding:6px 18px}
+.hist div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.hist div:last-child{border:0}
+/* overlay player */
+.overlay{position:fixed;inset:0;z-index:50;background:var(--crema);display:flex;flex-direction:column}
+.ph{display:flex;align-items:center;gap:14px;padding:14px 20px;max-width:760px;width:100%;margin:0 auto}
+.ph .x{width:38px;height:38px;border-radius:12px;font-size:20px;color:var(--gris)}
+.ph .x:hover{background:#F3E8D3}
+.segs{flex:1;display:flex;gap:4px}
+.segs i{flex:1;height:7px;border-radius:9px;background:#EADCC2}
+.segs i.on{background:var(--miel)}
+.listen{font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;border:1.5px solid var(--linea);white-space:nowrap}
+.listen.on{background:var(--carbon);color:#fff;border-color:var(--carbon)}
+.pbody{flex:1;overflow:auto;padding:10px 20px 30px}
+.pinner{max-width:680px;margin:0 auto}
+.pf{border-top:1px solid var(--linea);background:#fff;padding:14px 20px calc(14px + env(safe-area-inset-bottom))}
+.pf .pinner{display:flex;align-items:center;gap:12px}
+.pf .fb{flex:1;font-size:15px}
+.pf.ok{background:var(--okbg);border-color:#BFE3CD}.pf.err{background:var(--errbg);border-color:#F2C4BE}
+.pf.ok .fb b{color:var(--ok)} .pf.err .fb b{color:var(--err)}
+.stepk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ambar);margin:18px 0 8px}
+.steph{font-size:28px;margin-bottom:14px}
+.stepp{font-size:18px;line-height:1.65;color:var(--tinta)}
+.concept{padding:28px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.opt{text-align:left;padding:15px 18px;border-radius:14px;background:#fff;border:2px solid var(--linea);font-size:16px;transition:border-color .15s}
+.opt:hover:not([disabled]){border-color:var(--miel)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.err{border-color:var(--err);background:var(--errbg)}
+.opt[disabled]{cursor:default}
+.opt .ofb{display:block;font-size:14px;margin-top:6px;color:var(--tinta)}
+.chat{display:flex;flex-direction:column;gap:10px;padding:20px;background:#FFFDF8}
+.bub{max-width:82%;padding:11px 15px;border-radius:16px;font-size:16px;animation:pop .3s ease both}
+.bub small{display:block;font-size:12px;font-weight:700;margin-bottom:2px;opacity:.75}
+.bub.A{background:#F3E8D3;align-self:flex-start;border-bottom-left-radius:4px}
+.bub.B{background:var(--carbon);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pool,.answer{display:flex;flex-direction:column;gap:8px}
+.answer{min-height:60px;padding:12px;border:2px dashed var(--linea);border-radius:14px;margin:14px 0}
+.tile{text-align:left;padding:12px 16px;border-radius:12px;background:#fff;border:2px solid var(--linea);font-size:15px;display:flex;gap:10px;align-items:center}
+.tile .k{font-weight:800;color:var(--ambar);font-family:"Bricolage Grotesque"}
+.tile.ok{border-color:var(--ok);background:var(--okbg)} .tile.err{border-color:var(--err);background:var(--errbg)}
+.mcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mcol{display:flex;flex-direction:column;gap:8px}
+.tile.sel{border-color:var(--miel);background:#FFF3D1}
+.tile.done{opacity:.45;border-color:var(--ok);background:var(--okbg);cursor:default}
+.tile.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+textarea{width:100%;min-height:130px;border:2px solid var(--linea);border-radius:14px;padding:14px;font:inherit;font-size:16px;background:#fff;resize:vertical}
+.take li{margin:10px 0;font-size:17px;padding-left:6px}
+.take li::marker{content:"⬢  ";color:var(--miel)}
+.endscr{text-align:center;padding:40px 20px}
+.endscr .big{font-size:64px}
+.endstats{display:flex;justify-content:center;gap:14px;margin:24px 0}
+.endstats .card{padding:14px 22px}
+.endstats b{display:block;font-family:"Bricolage Grotesque";font-size:28px;color:var(--carbon)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(34,29,22,.55);display:grid;place-items:center;padding:20px}
+.modal .card{max-width:520px;width:100%;padding:30px;max-height:92vh;overflow:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+.chips button{padding:10px 16px;border-radius:12px;border:2px solid var(--linea);background:#fff;font-weight:500}
+.chips button.on{border-color:var(--carbon);background:var(--carbon);color:#fff}
+input[type=text]{width:100%;padding:13px 15px;border:2px solid var(--linea);border-radius:12px;font:inherit;margin:8px 0 18px}
+label.l{font-weight:700;font-size:14px;color:var(--carbon)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--carbon);color:#fff;padding:12px 18px;border-radius:14px;z-index:70;font-weight:500;animation:pop .3s}
+.burst{position:fixed;pointer-events:none;z-index:80;width:14px;height:13px;background:var(--miel);clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0 50%)}
+footer{padding:30px 0 50px;color:var(--gris);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="../" style="text-decoration:none" title="Volver a IA para tu Pyme"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#F2A900"/><path d="M20 11l7.8 4.5v9L20 29l-7.8-4.5v-9z" fill="#221D16"/></svg><div>IA para tu Pyme<small>Nivel intermedio · Panal</small></div></a>
+ <nav class="tabs" id="tabs">
+  <button data-v="inicio">Inicio</button><button data-v="rutas">Módulos</button><button data-v="tests">Diagnóstico</button><button data-v="progreso">Progreso</button><button data-v="panel" id="tabPanel" style="display:none">Panel</button>
+ </nav>
+ <div class="top-stats"><span class="chip-stat" title="Racha de días">🔥 <span id="tStreak">0</span></span><span class="chip-stat" title="Puntos de miel">🍯 <span id="tXp">0</span></span></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer>Panal · Campus · IA para tu Pyme · Nivel intermedio. Las lecciones son introductorias y no reemplazan asesoramiento legal o profesional. Tu avance se guarda en este navegador.</footer>
+<div id="layer"></div>
+<script>
+const PATHS = [
+{
+id:"intermedio", title:"Nivel intermedio · Flujos de trabajo con IA", icon:"🔁", color:"#2E7D5B", soft:"#DDF1E6", tag:"20 horas",
+desc:"Para quienes ya hicieron el nivel inicial: resolver un proceso real de la empresa con un flujo de IA documentado, trabajar con planillas sin exponer datos y armar escenarios.",
+courses:[
+{ id:"n0", title:"0. La regla de este nivel", desc:"1 h · Qué vas a construir y la regla que no se negocia: en la nube, solo datos verdes.",
+lessons:[
+{ id:"t01", title:"De pedir bien a armar procesos", min:5, steps:[
+ {t:"card", h:"Un paso más", p:"En el nivel inicial aprendiste a pedirle bien a un asistente. Acá el foco cambia: no se trata de una respuesta buena, sino de <b>un proceso que funcione siempre igual</b>. Un <b>flujo de trabajo con IA</b> es una secuencia de pasos donde el resultado de uno es la entrada del siguiente, con reglas claras y una persona que revisa."},
+ {t:"card", h:"Qué te llevás", p:"• Un <b>mapa de procesos</b> de tu empresa, con los que conviene automatizar primero.<br>• Un <b>asistente personalizado</b> para una tarea repetitiva.<br>• Un <b>flujo probado y documentado</b> que resuelve un proceso real.<br>• La lista de procesos que conviene llevar a un <b>asistente propio</b> (nivel avanzado)."},
+ {t:"order", q:"Ordená el recorrido del nivel.", items:["Mapear procesos y elegir uno","Armar un asistente que repite bien","Trabajar planillas sin exponer datos","Construir el flujo automático","Probar ideas con prototipos sin programar"]},
+ {t:"take", pts:["Del buen pedido al proceso que funciona siempre.","Cada paso alimenta al siguiente.","Siempre hay una persona que revisa."]}
+]},
+{ id:"t02", title:"En la nube, solo datos verdes", min:6, steps:[
+ {t:"card", h:"La regla del nivel", p:"Las herramientas de este nivel (asistentes, plataformas de automatización, generadores de apps) <b>corren en servidores de otras empresas</b>. Por eso la regla es simple: <b>en la nube trabajás solo con datos verdes o ficticios</b>. Lo amarillo se anonimiza antes de entrar al flujo. Lo rojo no entra. Cuando un proceso necesita datos amarillos o rojos para funcionar, va a la lista del <b>asistente propio</b> del nivel avanzado, que corre en una computadora de la empresa."},
+ {t:"card", h:"Un ejemplo para tenerlo claro", p:"Google avisa en sus condiciones que, en los servicios gratuitos de AI Studio, personas pueden leer lo que enviás para mejorar sus productos, y pide no cargar información sensible, confidencial o personal. Otras plataformas tienen reglas parecidas o distintas: leé siempre las condiciones del plan que uses."},
+ {t:"match", q:"¿Qué hacés con cada dato en un flujo en la nube?", pairs:[
+  ["Preguntas frecuentes publicadas en la web","Entra tal cual"],
+  ["Consultas de clientes con nombre y teléfono","Se anonimiza antes"],
+  ["Legajos con datos de salud","No entra: va al asistente propio"],
+  ["Lista de precios al público","Entra tal cual"]]},
+ {t:"quiz", q:"Querés automatizar la respuesta a reclamos, pero cada reclamo trae nombre, DNI y dirección del cliente. ¿Qué hacés?", o:[
+  ["Lo automatizás igual: es más rápido",0,"Mandás datos personales a un servicio externo sin necesidad."],
+  ["Diseñás el flujo para que trabaje solo con el texto del reclamo, sin datos personales, o lo anotás para el asistente propio",1,"Exacto. Sacás lo identificable o lo llevás a un entorno propio."],
+  ["Abandonás la idea",0,"No hace falta: hay formas de hacerlo cuidando los datos."]]},
+ {t:"take", pts:["En la nube, solo verde o ficticio.","Amarillo: se anonimiza antes de entrar.","Rojo o imprescindible: a la lista del asistente propio."]}
+]}
+]},
+{ id:"n1", title:"1. Mapear procesos y elegir uno", desc:"4 h · Qué automatizar primero y cómo pensar un flujo desde el resultado. Entrega: el mapa de procesos de tu empresa.",
+lessons:[
+{ id:"t11", title:"Qué conviene automatizar primero", min:7, steps:[
+ {t:"card", h:"La pregunta de siempre en Panal", p:"No todo lo que se puede automatizar conviene automatizarlo. Para cada proceso, mirá cuatro cosas:<br>• <b>Frecuencia:</b> ¿cuántas veces por semana pasa?<br>• <b>Tiempo:</b> ¿cuánto lleva cada vez?<br>• <b>Riesgo:</b> ¿qué pasa si sale mal?<br>• <b>Datos:</b> ¿de qué color son en el semáforo?<br>Lo primero que conviene: <b>frecuente, que lleve tiempo, de bajo riesgo y con datos verdes</b>."},
+ {t:"match", q:"¿Qué haría Panal con cada proceso?", pairs:[
+  ["Responder 40 consultas diarias de horarios y medios de pago","Automatizar primero"],
+  ["Decidir aumentos de sueldo","No automatizar: decide una persona"],
+  ["Armar el informe mensual de ventas por rubro","Automatizar con revisión"],
+  ["Responder consultas sobre deudas de clientes con sus datos","Asistente propio (nivel avanzado)"]]},
+ {t:"quiz", q:"¿Cuál de estos procesos conviene automatizar primero?", o:[
+  ["Uno que pasa dos veces por año y lleva un día entero",0,"Lleva tiempo, pero es poco frecuente: el ahorro anual es chico."],
+  ["Uno que pasa 30 veces por día, lleva 3 minutos, es de bajo riesgo y usa datos públicos",1,"Exacto. Es el candidato ideal: frecuente, de bajo riesgo y con datos verdes."],
+  ["Uno de alto riesgo legal que nadie quiere hacer",0,"El riesgo alto pide más control humano, no menos."]]},
+ {t:"take", pts:["Frecuencia × tiempo, filtrado por riesgo y datos.","Primero: frecuente, bajo riesgo, datos verdes.","Lo sensible va al asistente propio."]}
+]},
+{ id:"t12", title:"Pensar el flujo desde el resultado", min:6, steps:[
+ {t:"card", h:"Empezá por el final", p:"Para diseñar un flujo, empezá por el <b>resultado que necesitás</b> y retrocedé paso a paso. Para cada paso definí:<br>• <b>Quién lo hace</b> (una persona, un asistente, una herramienta).<br>• <b>Qué recibe</b> y <b>qué entrega</b>.<br>• <b>Cómo se sabe que salió bien</b> (criterio de calidad).<br>Cerrá siempre con una <b>verificación final</b> antes de que el resultado salga de la empresa."},
+ {t:"order", q:"Ordená el flujo «responder consultas por mail con borrador», desde que llega el mail.", items:["Llega una consulta nueva","Se toma el texto de la consulta (sin datos personales)","El asistente arma una respuesta usando solo las preguntas frecuentes","La respuesta queda como borrador","Una persona revisa y envía"]},
+ {t:"quiz", q:"¿Por qué conviene que el flujo deje un borrador en vez de enviar solo?", o:[
+  ["Porque las herramientas no pueden enviar mails",0,"Sí pueden: es una decisión de diseño."],
+  ["Porque una persona revisa antes de que algo salga en nombre de la empresa",1,"Exacto. La revisión humana es parte del flujo, no un agregado."],
+  ["Porque así se gastan menos créditos",0,"Puede ser, pero el motivo es el control."]]},
+ {t:"take", pts:["Del resultado hacia atrás.","Cada paso: quién, qué recibe, qué entrega, cómo se controla.","Verificación final antes de salir de la empresa."]}
+]},
+{ id:"t13", title:"Tu mapa de procesos", min:5, steps:[
+ {t:"card", h:"La entrega del módulo", p:"Armá una tabla con <b>8 a 12 procesos</b> de tus áreas prioritarias. Para cada uno: frecuencia, tiempo, riesgo, color de los datos y una decisión: <b>automatizar ahora</b>, <b>automatizar con revisión</b>, <b>asistente propio</b> o <b>no automatizar</b>. Marcá el proceso que vas a resolver en este nivel."},
+ {t:"card", h:"Cómo elegir el proceso del nivel", p:"Elegí uno que puedas probar en pocas semanas, con datos verdes o que se puedan anonimizar, y cuyo resultado puedas medir (minutos ahorrados, errores evitados, respuestas en el día)."},
+ {t:"reflect", q:"Escribí tres procesos de tu empresa con su frecuencia, tiempo, riesgo y color de datos. ¿Cuál elegirías para este nivel y por qué?"},
+ {t:"take", pts:["Entre 8 y 12 procesos con su decisión.","Uno elegido para resolver en este nivel.","Lo sensible ya queda anotado para el nivel avanzado."]}
+]}
+]},
+{ id:"n2", title:"2. Asistentes que repiten bien", desc:"4 h · Convertir una tarea repetitiva en un asistente con instrucciones de procedimiento. Entrega: tu asistente y sus pruebas.",
+lessons:[
+{ id:"t21", title:"Instrucciones como un procedimiento", min:7, steps:[
+ {t:"card", h:"Escribilo como un manual para alguien nuevo", p:"Un asistente personalizado funciona bien cuando sus instrucciones se parecen a un <b>procedimiento operativo</b>:<br>• <b>Objetivo:</b> qué resultado entrega.<br>• <b>Entradas válidas:</b> qué recibe y qué hace si recibe otra cosa.<br>• <b>Pasos:</b> en orden.<br>• <b>Formato de salida:</b> siempre el mismo.<br>• <b>Límites:</b> lo que nunca hace.<br>• <b>Ejemplos:</b> una o dos entradas con su salida esperada."},
+ {t:"card", h:"Dónde se arma", p:"En Gemini se pueden crear <b>Gems</b> gratis desde la versión web. En ChatGPT, los <b>GPTs</b> propios suelen requerir un plan pago, y los <b>Proyectos</b> están también en la versión gratuita con un límite de archivos. Las condiciones cambian seguido: revisalas al momento de armarlo. Lo importante es el procedimiento: se puede llevar de una herramienta a otra."},
+ {t:"order", q:"Ordená las partes de las instrucciones.", items:["Objetivo","Entradas válidas","Pasos","Formato de salida","Límites","Ejemplos"]},
+ {t:"quiz", q:"¿Qué instrucción de «límites» es mejor para un asistente que redacta presupuestos?", o:[
+  ["«Tené cuidado con los números»",0,"Es vaga: el asistente no sabe qué hacer en concreto."],
+  ["«Usá solo los precios de la tabla adjunta. Si falta un precio, escribí [CONSULTAR] y no lo estimes»",1,"Exacto. Dice qué fuente usar y qué hacer cuando falta información."],
+  ["«No te equivoques»",0,"No le da ninguna regla para evitarlo."]]},
+ {t:"take", pts:["Instrucciones como procedimiento operativo.","Entradas, pasos, salida, límites y ejemplos.","El procedimiento se lleva de una herramienta a otra."]}
+]},
+{ id:"t22", title:"Probar antes de confiar", min:6, steps:[
+ {t:"card", h:"Una batería de pruebas", p:"Antes de usar el asistente con el equipo, preparalo como si fuera un examen: <b>10 entradas de prueba</b> con la salida que esperás. Incluí casos normales, casos raros (datos incompletos, pedidos fuera de tema) y un caso donde la respuesta correcta es «no sé» o «lo consulto»."},
+ {t:"match", q:"¿Qué prueba cada caso?", pairs:[
+  ["Una consulta común de precios","Caso normal"],
+  ["Un producto que no está en la lista","Qué hace cuando no sabe"],
+  ["Un cliente que pide un descuento especial","Límites"],
+  ["Una pregunta sobre el clima","Pedido fuera de tema"]]},
+ {t:"quiz", q:"Tu asistente acierta 9 de 10 pruebas, pero en la que falla inventa un precio. ¿Qué hacés?", o:[
+  ["Lo usás igual: 90 % es muy bueno",0,"Un precio inventado puede costar plata y confianza."],
+  ["Ajustás las instrucciones para ese caso y repetís todas las pruebas",1,"Exacto. Corregís y volvés a probar todo, porque un cambio puede afectar otros casos."],
+  ["Le agregás «no te equivoques»",0,"No le da una regla concreta."]]},
+ {t:"take", pts:["10 pruebas con salida esperada.","Normales, raros y de «no sé».","Después de cada cambio, se prueba todo de nuevo."]}
+]},
+{ id:"t23", title:"Mantenerlo sano", min:5, steps:[
+ {t:"card", h:"Un asistente también se mantiene", p:"• <b>Un responsable:</b> alguien con nombre y apellido que lo actualiza.<br>• <b>Versiones:</b> anotá qué cambiaste y cuándo.<br>• <b>Archivos al día:</b> si cambian los precios o el manual, se reemplazan.<br>• <b>Revisión periódica:</b> una vez por mes, repetir la batería de pruebas."},
+ {t:"quiz", q:"Cambió la lista de precios. ¿Qué es lo mínimo que hay que hacer?", o:[
+  ["Nada: el asistente se da cuenta solo",0,"No: usa los archivos que le cargaste."],
+  ["Reemplazar el archivo, anotar el cambio y repetir las pruebas de precios",1,"Exacto. Archivo, registro y pruebas."],
+  ["Avisarle al equipo que desconfíe de los precios",0,"Eso deja el problema sin resolver."]]},
+ {t:"reflect", q:"¿Quién va a ser responsable de tu asistente y cada cuánto lo va a revisar?"},
+ {t:"take", pts:["Responsable, versiones, archivos al día.","Revisión mensual con las mismas pruebas.","Es la entrega del módulo, con su batería de pruebas."]}
+]}
+]},
+{ id:"n3", title:"3. Planillas y escenarios sin exponer datos", desc:"3 h · Usar la IA con números sin subir tus planillas, y armar escenarios para tu sector.",
+lessons:[
+{ id:"t31", title:"Pedí la fórmula, no subas la planilla", min:6, steps:[
+ {t:"card", h:"La IA no necesita tus datos para ayudarte con una planilla", p:"Para muchas tareas con planillas alcanza con describir <b>la estructura</b>: «En la columna A tengo la fecha, en la B el cliente, en la C el monto y en la D la fecha de pago. Quiero una fórmula que calcule los días de atraso y marque en rojo los de más de 30». Te devuelve la fórmula y vos la aplicás en tu planilla. <b>Tus datos nunca salen.</b>"},
+ {t:"card", h:"Otras formas de cuidar los números", p:"• Pasar <b>encabezados y 3 filas inventadas</b> con el mismo formato.<br>• Trabajar con <b>totales agregados</b> (por mes, por rubro) en vez de operación por operación.<br>• <b>Escalar</b> los montos (multiplicarlos todos por un mismo número) si la proporción importa más que el valor."},
+ {t:"quiz", q:"Necesitás una tabla dinámica de ventas por vendedor. ¿Qué le pasás al asistente?", o:[
+  ["La planilla completa con clientes y montos",0,"No hace falta: es información amarilla o roja."],
+  ["Los nombres de las columnas y unas filas inventadas, pidiéndole los pasos para armarla",1,"Exacto. Obtenés el método sin exponer los datos."],
+  ["Nada: la IA no sirve para planillas",0,"Sirve mucho, solo que no necesita tus datos reales."]]},
+ {t:"take", pts:["Describí la estructura, pedí la fórmula.","Filas inventadas con el mismo formato.","Agregados o escalados cuando hace falta analizar."]}
+]},
+{ id:"t32", title:"Escenarios para tu sector", min:6, steps:[
+ {t:"card", h:"Qué pasaría si…", p:"Un uso muy valioso para una pyme es pensar <b>escenarios</b>: «¿Qué pasa con mi caja si las ventas caen 15 % y el proveedor aumenta 10 %?». La IA te ayuda a <b>armar el modelo</b> (qué variables mirar, cómo se relacionan, qué fórmula usar) y a <b>pensar riesgos</b> que no estabas mirando. Los números los ponés vos, en tu planilla."},
+ {t:"card", h:"Cómo pedirlo", p:"«Sos analista financiero de pymes del rubro [tu rubro] en Argentina. Ayudame a armar en una planilla tres escenarios (base, pesimista y optimista) para los próximos 6 meses. Decime qué variables conviene incluir, cómo calcular cada una y qué supuestos debería revisar. No uses números reales: los cargo yo.»"},
+ {t:"order", q:"Ordená los pasos para armar escenarios con IA.", items:["Pedir qué variables mirar en tu rubro","Armar la planilla con las fórmulas sugeridas","Cargar tus números en tu computadora","Pedir la mejor objeción a tus supuestos (sin números reales)","Decidir vos"]},
+ {t:"quiz", q:"¿Qué parte del trabajo de escenarios conviene hacer sin la IA?", o:[
+  ["Elegir las variables",0,"Ahí la IA aporta ideas útiles."],
+  ["Cargar los números reales y decidir",1,"Exacto. Los datos y la decisión quedan en tu empresa."],
+  ["Pensar qué podría salir mal",0,"Ahí la IA también ayuda, sin necesidad de tus datos."]]},
+ {t:"reflect", q:"¿Qué escenario te gustaría modelar para tu empresa en los próximos 6 meses? ¿Qué variables creés que tendría?"},
+ {t:"take", pts:["La IA arma el modelo, vos ponés los números.","Base, pesimista y optimista.","Pedí la mejor objeción a tus supuestos."]}
+]}
+]},
+{ id:"n4", title:"4. Flujos automáticos", desc:"5 h · Conectar herramientas para que un proceso corra solo, con revisión humana. Entrega: tu flujo probado y documentado.",
+lessons:[
+{ id:"t41", title:"Cómo funciona una automatización", min:7, steps:[
+ {t:"card", h:"Piezas que se encadenan", p:"Las plataformas de automatización (como <b>Make</b> o <b>n8n</b>) conectan aplicaciones que no se hablan entre sí: el correo, una planilla, un documento, un asistente de IA. Un flujo tiene:<br>• <b>Disparador:</b> lo que lo pone en marcha (llega un mail, se completa un formulario, es lunes a las 9).<br>• <b>Módulos:</b> cada acción (leer un documento, pedirle algo a la IA, agregar una fila).<br>• <b>Router o condiciones:</b> caminos distintos según el caso.<br>• <b>Salida:</b> el resultado (un borrador, una fila, un aviso)."},
+ {t:"match", q:"¿Qué pieza es cada una?", pairs:[
+  ["Llega un formulario nuevo","Disparador"],
+  ["Pedirle al asistente que clasifique la consulta","Módulo"],
+  ["Si es reclamo va por un camino, si es consulta por otro","Router o condición"],
+  ["Queda un borrador en la bandeja","Salida"]]},
+ {t:"card", h:"Cuánto cuesta (al momento de escribir esto)", p:"• <b>Make</b> tiene un plan gratuito de 1.000 créditos por mes, con hasta 2 escenarios activos. Cada acción de cada módulo consume créditos, así que un flujo de 5 pasos que corre muchas veces los gasta rápido.<br>• <b>n8n</b> se puede instalar gratis en una computadora o servidor propio para uso interno de la empresa; el costo es mantener esa máquina.<br>Revisá los planes vigentes antes de empezar."},
+ {t:"quiz", q:"Un flujo tiene 5 módulos y corre 300 veces por mes. ¿Alcanza el plan gratuito de Make?", o:[
+  ["Sí, sobra",0,"5 × 300 = 1.500 acciones: supera los 1.000 créditos del plan gratuito."],
+  ["No: son unas 1.500 acciones y el plan gratuito trae 1.000 créditos",1,"Exacto. Hacé esta cuenta antes de diseñar el flujo."],
+  ["Depende del color de los datos",0,"El color importa para la privacidad, no para el consumo."]]},
+ {t:"take", pts:["Disparador, módulos, condiciones y salida.","Cada acción consume créditos: hacé la cuenta.","n8n instalado en casa es otra opción."]}
+]},
+{ id:"t42", title:"El flujo modelo: consultas con borrador", min:7, steps:[
+ {t:"card", h:"Un flujo seguro para empezar", p:"<b>1. Disparador:</b> llega un mail a la casilla de consultas.<br><b>2. Contexto:</b> se lee el documento de <b>preguntas frecuentes</b> de la empresa (datos verdes).<br><b>3. IA:</b> «Respondé esta consulta usando <b>únicamente</b> la información de las preguntas frecuentes. Si la respuesta no está, escribí [DERIVAR]».<br><b>4. Salida:</b> la respuesta queda como <b>borrador</b>, no se envía.<br><b>5. Registro:</b> se anota en una planilla la fecha y el tema de la consulta (sin datos personales)."},
+ {t:"card", h:"Lo que no hace este flujo", p:"• No envía nada sin que una persona lo revise.<br>• No guarda nombres, mails ni teléfonos en la planilla de registro.<br>• No agrega textos de venta automáticos: si querés sumar una oferta, que la decida la persona que revisa."},
+ {t:"scene", who:{A:"Carla · administración", B:"Martín · dueño"}, lines:[
+  ["A","El flujo ya anda. ¿Lo ponemos para que mande las respuestas solo? Ahorraríamos más tiempo."],
+  ["B","Esperá. ¿Cuántas veces escribió [DERIVAR] o respondió algo raro esta semana?"]],
+  q:"¿Qué conviene hacer?", o:[
+  ["Activar el envío automático ya",0,"Sin datos de cómo viene funcionando, es un riesgo innecesario."],
+  ["Medir durante unas semanas cuántos borradores salen bien sin cambios y decidir con esos números",1,"Exacto. Se decide con evidencia, y solo para los casos de bajo riesgo."],
+  ["Apagar el flujo",0,"No hace falta: el flujo con borrador ya ahorra tiempo."]]},
+ {t:"take", pts:["Responde solo con las preguntas frecuentes.","Deja borradores, no envía.","El registro no guarda datos personales."]}
+]},
+{ id:"t43", title:"Documentar y medir tu flujo", min:6, steps:[
+ {t:"card", h:"Un flujo sin documentar es un riesgo", p:"Si la persona que lo armó se va, nadie sabe cómo funciona. Documentá en una página:<br>• <b>Qué resuelve</b> y para quién.<br>• <b>Pasos</b> y herramientas que usa.<br>• <b>Datos que toca</b> y su color.<br>• <b>Quién revisa</b> y qué hace si algo falla.<br>• <b>Cómo se apaga</b>.<br>• <b>Métricas:</b> tiempo ahorrado, borradores aceptados sin cambios, errores."},
+ {t:"order", q:"Ordená la puesta en marcha.", items:["Armar el flujo con datos de prueba","Probarlo con 10 casos","Documentarlo en una página","Usarlo con revisión durante unas semanas","Medir y decidir ajustes"]},
+ {t:"quiz", q:"¿Qué métrica muestra mejor si el flujo funciona?", o:[
+  ["Cuántos módulos tiene",0,"Más módulos no significa mejor resultado."],
+  ["Qué porcentaje de borradores se envían sin cambios y cuánto tiempo se ahorra",1,"Exacto. Mide calidad y ahorro."],
+  ["Cuántas veces se abrió la plataforma",0,"No dice nada del resultado."]]},
+ {t:"reflect", q:"Escribí la documentación en borrador de tu flujo: qué resuelve, pasos, datos y su color, quién revisa y cómo se apaga."},
+ {t:"take", pts:["Una página: qué, cómo, datos, quién revisa, cómo se apaga.","Probar, usar con revisión, medir.","Es la entrega del módulo."]}
+]}
+]},
+{ id:"n5", title:"5. Prototipos sin programar", desc:"3 h · Vibe coding: describir una herramienta interna y obtener un prototipo que funciona. Entrega final: flujo, mapa y lista para el asistente propio.",
+lessons:[
+{ id:"t51", title:"Qué es el vibe coding", min:6, steps:[
+ {t:"card", h:"Describir en vez de programar", p:"Con el <b>vibe coding</b> describís en lenguaje natural la herramienta que querés (una calculadora de presupuestos, un checklist de cierre, un registro de asistencia) y la IA escribe el código y te muestra un prototipo que funciona. Herramientas como <b>Google AI Studio (Build)</b> o <b>Lovable</b> lo hacen desde el navegador. El término lo popularizó Andrej Karpathy, cofundador de OpenAI."},
+ {t:"card", h:"Para qué sirve y para qué no", p:"<b>Sirve para:</b> prototipos, herramientas internas simples, probar una idea antes de invertir.<br><b>No sirve (todavía) para:</b> sistemas críticos, datos sensibles, aplicaciones con muchos usuarios o que manejan pagos. Para eso hace falta desarrollo profesional.<br>Los planes gratuitos tienen límites: Lovable, por ejemplo, da unos pocos créditos por día. Revisá también si el proyecto queda público o privado."},
+ {t:"match", q:"¿Es buen caso para vibe coding?", pairs:[
+  ["Checklist de apertura y cierre del local","Sí: herramienta interna simple"],
+  ["Sistema de cobro con tarjeta para clientes","No: requiere desarrollo profesional"],
+  ["Calculadora de presupuestos con precios públicos","Sí: prototipo útil"],
+  ["Base de historias clínicas de pacientes","No: datos sensibles"]]},
+ {t:"take", pts:["Describís, la IA construye un prototipo.","Ideal para herramientas internas simples.","Nada crítico, nada sensible, siempre con datos ficticios."]}
+]},
+{ id:"t52", title:"Pedir una app: del requisito al prototipo", min:7, steps:[
+ {t:"card", h:"Primero el documento de requisitos", p:"Antes de pedirle a la herramienta que construya, escribí (o pedile a un asistente que te ayude a escribir) un <b>documento de requisitos</b> corto:<br>• Qué problema resuelve y para quién.<br>• Qué tiene que poder hacer la persona usuaria.<br>• Qué pantallas tiene.<br>• Qué datos guarda (¡y de qué color son!).<br>• Qué es lo mínimo para probarla.<br>Con eso, el primer resultado sale mucho mejor."},
+ {t:"card", h:"Iterar con palabras precisas", p:"La primera versión casi nunca es la final. Ajustala con pedidos concretos: «hacé el botón principal más visible», «mostrá un mensaje de error si el campo está vacío», «que se vea bien en el celular». Pensá primero en que <b>funcione</b> y después en que se vea lindo."},
+ {t:"order", q:"Ordená el proceso.", items:["Describir el problema y quién lo usa","Escribir el documento de requisitos","Pedir el prototipo","Probarlo con datos ficticios","Iterar con pedidos concretos"]},
+ {t:"quiz", q:"El prototipo calcula mal un total. ¿Cuál es el mejor pedido?", o:[
+  ["«Está mal, arreglalo»",0,"No dice qué está mal ni cómo debería ser."],
+  ["«El total tiene que ser horas × precio por hora + 21 % de IVA. Con 10 horas a $1.000 debería dar $12.100 y da $10.000»",1,"Exacto. Regla, ejemplo y resultado esperado."],
+  ["Empezar de cero con otra herramienta",0,"Primero conviene corregir con un pedido preciso."]]},
+ {t:"take", pts:["Requisitos antes de construir.","Primero que funcione, después que se vea bien.","Iterá con reglas y ejemplos concretos."]}
+]},
+{ id:"t53", title:"Entrega final del nivel", min:5, steps:[
+ {t:"card", h:"Lo que entregás", p:"• Tu <b>mapa de procesos</b> actualizado.<br>• Tu <b>flujo probado y documentado</b>, con las métricas de las primeras semanas.<br>• Tu <b>asistente personalizado</b> con su batería de pruebas.<br>• La <b>lista de procesos para el asistente propio</b>: los que necesitan datos amarillos o rojos y por eso no pueden ir a la nube.<br>Opcional: un prototipo hecho con vibe coding."},
+ {t:"quiz", q:"¿Por qué la lista de procesos para el asistente propio es parte de la entrega?", o:[
+  ["Porque es el punto de partida del nivel avanzado: lo que no puede ir a la nube, se resuelve en casa",1,"Exacto. Une los dos niveles."],
+  ["Porque hay que llenar la plantilla",0,"No es un trámite: es la base del siguiente paso."],
+  ["Porque todo debería ir a un asistente propio",0,"No: lo verde puede quedarse en la nube."]]},
+ {t:"reflect", q:"¿Qué procesos de tu empresa no pudiste automatizar por los datos que usan? Anotalos: son el punto de partida del nivel avanzado."},
+ {t:"take", pts:["Mapa, flujo documentado, asistente y lista para el asistente propio.","Lo que no va a la nube, va al nivel avanzado.","Medí antes de ampliar."]}
+]}
+]}
+]}
+];
+
+const TESTS = [
+{ id:"listo-flujos", title:"¿Tu empresa está lista para automatizar?", icon:"🔁", desc:"Diagnóstico del punto de partida del nivel intermedio.", min:3,
+ qs:[
+  ["¿Tenés escritos los pasos de tus procesos principales?",[["No, están en la cabeza de cada uno","A"],["Algunos, en mails o mensajes","B"],["Varios, en documentos","C"],["Sí, con responsables y controles","D"]]],
+  ["¿Tenés un semáforo de datos acordado con el equipo?",[["No","A"],["Lo tengo yo, el equipo no lo conoce","B"],["Sí, del nivel inicial","C"],["Sí, y lo revisamos","D"]]],
+  ["¿Usan hoy asistentes personalizados o proyectos?",[["No","A"],["Alguna vez probé","B"],["Tengo uno o dos que uso","C"],["Sí, documentados y compartidos","D"]]],
+  ["¿Usaron alguna herramienta de automatización (Make, n8n, Zapier u otra)?",[["Nunca","A"],["La conozco de nombre","B"],["Hice alguna prueba","C"],["Tenemos alguna andando","D"]]],
+  ["Cuando algo se automatiza, ¿quién revisa el resultado?",[["No lo pensé","A"],["El que lo armó, si se acuerda","B"],["Hay una persona definida","C"],["Hay persona, criterio y registro","D"]]]
+ ],
+ res:{
+  A:{n:"Procesos en la cabeza", d:"Antes de automatizar, hay que escribir. Este nivel te va a servir mucho, empezando por el mapa de procesos.", tip:"Escribí los pasos de un proceso frecuente tal como se hace hoy, aunque sea en una lista."},
+  B:{n:"Primeros ensayos", d:"Ya probaste algunas cosas. Te falta ordenar: qué automatizar primero y con qué datos.", tip:"Pasá tus tres procesos más frecuentes por los cuatro criterios: frecuencia, tiempo, riesgo y datos."},
+  C:{n:"Listo para un flujo", d:"Tenés base para armar un flujo real. Tu foco: revisión humana, documentación y métricas.", tip:"Elegí el proceso del nivel y definí cómo vas a medir si funciona."},
+  D:{n:"Automatización en marcha", d:"Ya automatizás con control. Este nivel te ayuda a sistematizar y a preparar el salto al asistente propio.", tip:"Armá la lista de procesos que no pueden ir a la nube por sus datos."}
+ }}
+];
+
+const BADGES = [
+ {id:"primera", n:"Primer paso", d:"Completaste tu primera lección", i:"🐣"},
+ {id:"racha3", n:"Ritmo de abeja", d:"3 días seguidos aprendiendo", i:"🔥"},
+ {id:"racha7", n:"Semana dorada", d:"7 días seguidos aprendiendo", i:"🏆"},
+ {id:"cinco", n:"Obrera incansable", d:"5 lecciones completadas", i:"🐝"},
+ {id:"perfecta", n:"Puntería perfecta", d:"Una lección sin errores", i:"🎯"},
+ {id:"curso", n:"Módulo completo", d:"Terminaste un módulo entero", i:"🍯"},
+ {id:"tests", n:"Punto de partida", d:"Hiciste el diagnóstico", i:"🧭"},
+ {id:"reflexion", n:"Mente reflexiva", d:"Escribiste 3 reflexiones", i:"✍️"}
+];
+
+const SITE = {
+ key:"campus-panal-ia-intermedio-v1",
+ brand:"IA para tu Pyme",
+ brandSub:"Nivel intermedio · Panal",
+ back:"../",
+ welcome:"Bienvenido/a al nivel intermedio",
+ intro:"Lecciones cortas para pasar del buen pedido al proceso que funciona siempre. Regla del nivel: en la nube, solo datos verdes o ficticios.",
+ pathsTitle:"Módulos del nivel",
+ pathsDesc:"Seis módulos con lecciones de 5 a 8 minutos. Cada uno suma una pieza a tu entrega final: mapa de procesos, asistente, flujo documentado y lista para el asistente propio.",
+ testsTitle:"Diagnóstico",
+ testsDesc:"Respondé según cómo trabaja hoy tu empresa. Te da tu punto de partida y un primer paso concreto.",
+ testsMin:1,
+ aulaUrl:"",
+ hexUrl:"../../../eslabones/test/"
+};
+
+</script>
+<script>
+(function(){
+/* ===== CONFIGURACIÓN DE TRAZABILIDAD (ver guía en trazabilidad-apps-script.gs) =====
+   sheetUrl: URL de la aplicación web de Google Apps Script que guarda el avance en una planilla.
+             Solo funciona si el campus se publica en un hosting propio (Netlify, GitHub Pages, etc.).
+   formUrlTemplate: link prellenado de un Formulario de Google, con los marcadores
+             {nombre} {email} {empresa} {rol} {lecciones} {miel} {racha} {resumen}. Funciona en cualquier lado. */
+const CONFIG={sheetUrl:"",formUrlTemplate:""};
+const KEY=SITE.key;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const strip=s=>String(s).replace(/<br\s*\/?>/g,". ").replace(/<[^>]+>/g,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const today=()=>dkey(new Date());
+const daysAgo=n=>{const d=new Date();d.setDate(d.getDate()-n);return dkey(d);};
+
+const blank={onboarded:false,name:"",empresa:"",email:"",uid:"",role:"colaborador",goal:10,xp:0,done:{},hist:[],tests:{},refl:{},badges:{}};
+let S;
+try{S=Object.assign({},blank,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){S=Object.assign({},blank);}
+if(!S.uid)S.uid="p-"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+let pushT=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}clearTimeout(pushT);pushT=setTimeout(pushRemote,1200);}
+save();
+
+// index
+const LESSONS=[];const COURSES={};
+PATHS.forEach(p=>p.courses.forEach(c=>{COURSES[c.id]={...c,path:p};c.lessons.forEach((l,i)=>LESSONS.push({...l,course:c,path:p,idx:i}));}));
+const LBY=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+
+const ROLE_ORDER={colaborador:["cultura","comunicacion","autogestion","liderazgo","at","profesionalizar"],lider:["liderazgo","comunicacion","at","cultura","autogestion","profesionalizar"],duenio:["profesionalizar","at","cultura","liderazgo","comunicacion","autogestion"]};
+function recommended(){
+ const nx=LESSONS.find(l=>!S.done[l.id]); return nx||null;
+}
+function recommendedOld(){
+ const order=ROLE_ORDER[S.role]||ROLE_ORDER.colaborador;
+ for(const pid of order){const l=LESSONS.find(x=>x.path.id===pid&&!S.done[x.id]);if(l)return l;}
+ return null;
+}
+function streak(){
+ const days=new Set(S.hist.map(h=>h.date));let n=0;let i=days.has(today())?0:1;
+ while(days.has(daysAgo(i))){n++;i++;}return n;
+}
+function bestStreak(){
+ const days=[...new Set(S.hist.map(h=>h.date))].sort();let best=0,cur=0,prev=null;
+ days.forEach(d=>{const t=new Date(d+"T12:00:00");if(prev&&(t-prev)/864e5<1.5)cur++;else cur=1;best=Math.max(best,cur);prev=t;});return best;
+}
+function minutesToday(){return S.hist.filter(h=>h.date===today()).reduce((a,h)=>a+h.min,0);}
+function coursePct(c){const n=c.lessons.filter(l=>S.done[l.id]).length;return {n,t:c.lessons.length,p:Math.round(n/c.lessons.length*100)};}
+function pathPct(p){let n=0,t=0;p.courses.forEach(c=>{const r=coursePct(c);n+=r.n;t+=r.t;});return {n,t,p:Math.round(n/t*100)};}
+const LEVELS=[[0,"Larva curiosa"],[100,"Abeja obrera"],[250,"Exploradora"],[450,"Constructora de panal"],[700,"Guardiana de la miel"],[1000,"Reina del panal"]];
+function level(){let cur=LEVELS[0],next=null;for(let i=0;i<LEVELS.length;i++){if(S.xp>=LEVELS[i][0]){cur=LEVELS[i];next=LEVELS[i+1]||null;}}return {cur,next};}
+
+function checkBadges(){
+ const got=[];const give=id=>{if(!S.badges[id]){S.badges[id]=today();got.push(id);}};
+ const nd=Object.keys(S.done).length;
+ if(nd>=1)give("primera"); if(nd>=5)give("cinco");
+ const st=Math.max(streak(),bestStreak()); if(st>=3)give("racha3"); if(st>=7)give("racha7");
+ if(Object.values(S.done).some(d=>d.total>0&&d.score===d.total))give("perfecta");
+ if(Object.values(COURSES).some(c=>coursePct(c).p===100))give("curso");
+ if(Object.keys(S.tests).length>=(SITE.testsMin||2))give("tests");
+ if(Object.values(S.refl).filter(v=>v&&v.trim()).length>=3)give("reflexion");
+ save(); return got;
+}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600);}
+function burst(){for(let i=0;i<28;i++){const b=document.createElement("div");b.className="burst";const x=innerWidth/2,y=innerHeight/2;b.style.left=x+"px";b.style.top=y+"px";document.body.appendChild(b);const a=Math.random()*Math.PI*2,r=120+Math.random()*220;b.animate([{transform:"translate(0,0) rotate(0)",opacity:1},{transform:`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish=()=>b.remove();}}
+
+function topStats(){$("#tStreak").textContent=streak();$("#tXp").textContent=S.xp;}
+
+/* ---------- trazabilidad ---------- */
+const ROLES={colaborador:"Colaborador/a",lider:"Líder de equipo",duenio:"Dueño/a o socio/a"};
+function summary(){
+ const porRuta={};PATHS.forEach(p=>{porRuta[p.id]=pathPct(p).p;});
+ return {uid:S.uid,nombre:S.name,email:S.email,empresa:S.empresa,rol:S.role,lecciones:Object.keys(S.done).length,total:LESSONS.length,miel:S.xp,racha:streak(),ultima:(S.hist[S.hist.length-1]||{}).date||"",porRuta,tests:Object.fromEntries(Object.entries(S.tests).map(([k,v])=>{const t=TESTS.find(x=>x.id===k);return [k,t?t.res[v].n:v];}))};
+}
+function summaryText(){const s=summary();
+ return `${SITE.brand} · Avance de ${s.nombre||"(sin nombre)"}${s.empresa?" ("+s.empresa+")":""}\nRol: ${ROLES[s.rol]}\nLecciones: ${s.lecciones}/${s.total} · Miel: ${s.miel} · Racha: ${s.racha} días · Última actividad: ${s.ultima||"-"}\n`+PATHS.map(p=>`- ${p.title}: ${s.porRuta[p.id]}%`).join("\n")+(Object.keys(s.tests).length?`\nTests: `+Object.values(s.tests).join(", "):"")+`\nCódigo: ${s.uid}`;}
+function track(evento,detalle){
+ if(!CONFIG.sheetUrl)return;
+ try{fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...summary(),evento,detalle,fecha:new Date().toISOString()})}).catch(()=>{});}catch(e){}
+}
+function formLink(){if(!CONFIG.formUrlTemplate)return "";const s=summary();const m={nombre:s.nombre,email:s.email,empresa:s.empresa,rol:ROLES[s.rol],lecciones:s.lecciones+"/"+s.total,miel:s.miel,racha:s.racha,resumen:summaryText()};
+ return CONFIG.formUrlTemplate.replace(/\{(\w+)\}/g,(x,k)=>encodeURIComponent(m[k]!=null?m[k]:""));}
+async function copyText(t){try{await navigator.clipboard.writeText(t);toast("Copiado. Pegalo en un mail o WhatsApp para Panal.");}catch(e){const L=$("#layer");L.innerHTML=`<div class="modal"><div class="card"><h2 style="font-size:22px">Copiá este texto</h2><textarea readonly style="min-height:200px;margin:12px 0">${esc(t)}</textarea><button class="btn" id="cpClose">Cerrar</button></div></div>`;$("#cpClose").onclick=()=>L.innerHTML="";}}
+
+// Sincronización con la base de datos del artifact (si el visitante tiene permiso de escritura)
+let DB=null,USER=null,UID=null,SYNC="local",IS_OWNER=false,pushing=false,dirty=false,lastRefl="";
+async function pushRemote(){
+ if(!DB||!UID)return; if(pushing){dirty=true;return;} pushing=true;
+ const st={...S};delete st.refl;
+ try{
+  await DB.doc("progreso/"+UID).set({state:st,...summary(),actualizado:new Date().toISOString()});
+  const r=JSON.stringify(S.refl||{});if(r!==lastRefl){await DB.doc("data/users/"+UID+"/bitacora").set({refl:S.refl||{}});lastRefl=r;}
+  SYNC="cloud";
+ }catch(e){if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")){DB=null;SYNC="local";}}
+ pushing=false; if(dirty){dirty=false;pushRemote();}
+}
+(async()=>{
+ try{
+  if(!window.claude||!window.claude.use)return;
+  USER=await window.claude.use("user"); DB=await window.claude.use("db");
+  if(USER){try{IS_OWNER=!!USER.isOwner();}catch(e){}}
+  if(!DB||!USER){DB=null;route();return;}
+  UID=await USER.id(); if(!UID){DB=null;route();return;}
+  const snap=await DB.doc("progreso/"+UID).get();
+  if(snap.exists){const r=snap.data();if(r&&r.state&&(r.state.hist||[]).length>S.hist.length){S=Object.assign({},blank,r.state,{refl:S.refl});}}
+  try{const b=await DB.doc("data/users/"+UID+"/bitacora").get();if(b.exists){S.refl=Object.assign({},b.data().refl||{},S.refl);lastRefl=JSON.stringify(S.refl);}}catch(e){}
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  await pushRemote();
+  if(!$("#layer").innerHTML)route();
+ }catch(e){DB=null;}
+})();
+
+/* ---------- views ---------- */
+const app=$("#app");
+function hexIc(p,cls="ic",content){return `<div class="hex ${cls}" style="background:${p.soft}">${content||p.icon}</div>`;}
+
+function vInicio(){
+ const r=recommended();const st=streak();const mt=minutesToday();const pct=Math.min(100,Math.round(mt/S.goal*100));
+ const lv=level();
+ const wk=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);const on=S.hist.some(h=>h.date===k);wk.push(`<div class="d ${on?"on":""} ${i===0?"hoy":""}"><div class="hex">${on?"🐝":""}</div><span>${"DLMMJVS"[d.getDay()]}</span></div>`);}
+ const inprog=Object.values(COURSES).filter(c=>{const x=coursePct(c);return x.n>0&&x.p<100;});
+ const hello=S.name?`Hola, ${esc(S.name)}`:"Hola";
+ return `
+ <div class="hero">
+  <div class="card today">
+   <svg class="deco" width="230" height="230" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F2A900" stroke-width="1.4" opacity=".55"><path d="M50 8l18 10v21L50 49 32 39V18z"/><path d="M68 39l18 10v21L68 80 50 70V49z"/><path d="M32 39l18 10v21L32 80 14 70V49z" fill="#F2A900" fill-opacity=".25"/></g></svg>
+   <div class="eyebrow">${hello} · Tu lección de hoy</div>
+   ${r?`<h1>${esc(r.title)}</h1>
+   <div class="meta"><span>${r.path.icon} ${esc(r.path.title)}</span><span>· ${esc(r.course.title)}</span><span>· ${r.min} min</span></div>
+   <p>Unos minutos al día alcanzan para construir hábitos que se notan en el equipo. Leé, escuchá, practicá y sumá miel a tu panal.</p>
+   <button class="btn miel" data-play="${r.id}">Empezar lección →</button>`
+   :`<h1>¡Completaste todo el campus! 🍯</h1><p>Podés repasar cualquier lección o volver a hacer los tests de autoconocimiento.</p><button class="btn miel" data-go="rutas">Repasar lecciones</button>`}
+  </div>
+  <div class="card habit">
+   <div style="display:flex;gap:18px;align-items:center">
+    <div class="ring" style="--p:${pct}"><div>${mt}/${S.goal}<br><span class="muted" style="font-size:11px;font-weight:500">min hoy</span></div></div>
+    <div><h3 style="font-size:20px">${st>0?`🔥 ${st} ${st===1?"día":"días"} de racha`:"Empezá tu racha hoy"}</h3>
+    <div class="muted" style="font-size:14px">${pct>=100?"¡Meta diaria cumplida!":"Meta diaria: "+S.goal+" minutos"}</div></div>
+   </div>
+   <div class="week">${wk.join("")}</div>
+   <div><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><b>${lv.cur[1]}</b><span class="muted">${lv.next?`${S.xp}/${lv.next[0]} 🍯`:"Nivel máximo"}</span></div>
+   <div class="bar"><i style="width:${lv.next?Math.round((S.xp-lv.cur[0])/(lv.next[0]-lv.cur[0])*100):100}%"></i></div></div>
+  </div>
+ </div>
+ ${inprog.length?`<section><h2>Seguí donde dejaste</h2><div class="grid g2">${inprog.map(courseCard).join("")}</div></section>`:""}
+ ${SITE.aulaUrl?`<section><div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#DDE8F5;border-color:transparent"><div style="font-size:34px">🏫</div><div style="flex:1;min-width:220px"><h3 style="font-size:19px">Entregas, foro y devoluciones</h3><div class="muted" style="font-size:14px">Están en el aula de Google Classroom. Cada módulo tiene su entrega o actividad y un foro de consultas.</div></div><a class="btn" href="${SITE.aulaUrl}" target="_blank" rel="noopener" style="text-decoration:none">Ir al aula →</a></div></section>`:""}
+ <section><h2>${SITE.pathsTitle}</h2>${PATHS.map(p=>`<div class="grid g2">${p.courses.map(courseCard).join("")}</div>`).join("")}</section>
+ <section><h2>${SITE.testsTitle}</h2><div class="grid g2">${TESTS.map(testCard).join("")}</div></section>`;
+}
+function pathCard(p){const x=pathPct(p);const nl=p.courses.reduce((a,c)=>a+c.lessons.length,0);
+ return `<button class="card pathcard" data-go="ruta-${p.id}">${hexIc(p)}${p.tag?`<span class="tag" style="background:${p.soft};color:${p.color};align-self:flex-start">${esc(p.tag)}</span>`:""}<h3 style="font-size:18px">${esc(p.title)}</h3><div class="muted" style="font-size:14px;flex:1">${esc(p.desc)}</div><div class="muted" style="font-size:13px">${p.courses.length} cursos · ${nl} lecciones</div><div class="bar"><i style="width:${x.p}%;background:${p.color}"></i></div></button>`;}
+function courseCard(c){c=COURSES[c.id]||c;const x=coursePct(c);const p=c.path;
+ return `<button class="card coursecard" data-go="curso-${c.id}">${hexIc(p)}<div style="flex:1;min-width:0"><div class="eyebrow" style="color:${p.color}">${esc(p.title)}</div><h3 style="font-size:18px;margin:2px 0 4px">${esc(c.title)}</h3><div class="muted" style="font-size:14px;margin-bottom:8px">${x.n} de ${x.t} lecciones</div><div class="bar"><i style="width:${x.p}%;background:${p.color}"></i></div></div></button>`;}
+function testCard(t){const r=S.tests[t.id];
+ return `<div class="card testcard"><div class="ic">${t.icon}</div><h3 style="font-size:20px">${esc(t.title)}</h3><div class="muted">${esc(t.desc)}</div>${r?`<div style="font-size:15px">Tu resultado: <b>${esc(t.res[r].n)}</b></div>`:""}<div><button class="btn ${r?"ghost":""}" data-test="${t.id}">${r?"Repetir test":"Hacer el test · "+t.min+" min"}</button></div></div>`;}
+
+function vRutas(){return `<div class="eyebrow">Catálogo</div><h1 style="font-size:34px;margin:6px 0 6px">${SITE.pathsTitle}</h1><p class="muted" style="max-width:60ch;margin:0">${SITE.pathsDesc}</p>
+ ${PATHS.map(p=>`<section><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">${hexIc(p,"ic\" style=\"width:44px;height:40px;font-size:20px;background:"+p.soft)}<div><h2 style="font-size:22px">${esc(p.title)}${p.tag?` <span class="tag" style="background:${p.soft};color:${p.color};vertical-align:middle">${esc(p.tag)}</span>`:""}</h2><div class="muted" style="font-size:14px">${esc(p.desc)}</div></div></div><div class="grid g2">${p.courses.map(courseCard).join("")}</div></section>`).join("")}`;}
+
+function vRuta(id){const p=PATHS.find(x=>x.id===id);if(!p)return vRutas();const x=pathPct(p);
+ return `<button class="back" data-go="rutas">← Todas las rutas</button>
+ <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Ruta${p.tag?" · "+esc(p.tag):""}</div><h1 style="font-size:30px;margin:4px 0">${esc(p.title)}</h1><div style="margin-bottom:10px">${esc(p.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones completadas</div></div></div>
+ ${p.id==="at"?`<div class="card" style="padding:16px 18px;margin-top:16px;font-size:14px"><b>Referencia:</b> Kertész, R. <i>Manual para la empresa familiar</i>, Universidad de Flores, 2010, capítulos IV y V: «El análisis transaccional en las empresas familiares» (partes 1 y 2). El enfoque de Kertész se usa como referencia: las lecciones, ejemplos y ejercicios son de elaboración propia y no reemplazan la lectura del libro.</div>`:""}
+ ${p.courses.map(c=>`<section><h2>${esc(c.title)}</h2><p class="muted" style="margin:-8px 0 0">${esc(c.desc)}</p>${lessonList(c)}</section>`).join("")}`;}
+
+function lessonList(c){const firstOpen=c.lessons.find(l=>!S.done[l.id]);
+ return `<div class="lessonlist">${c.lessons.map((l,i)=>{const d=S.done[l.id];return `<button class="card lrow ${d?"done":""} ${firstOpen&&firstOpen.id===l.id?"next":""}" data-play="${l.id}"><div class="hex n">${d?"✓":i+1}</div><div><b style="color:var(--carbon)">${esc(l.title)}</b><div class="muted" style="font-size:13px">${l.min} min · ${l.steps.length} pasos${d?` · ${d.score}/${d.total} aciertos`:""}</div></div><span class="go">${d?"Repasar":"Empezar →"}</span></button>`;}).join("")}</div>`;}
+
+function vCurso(id){const c=COURSES[id];if(!c)return vRutas();const p=c.path;const x=coursePct(c);
+ return `<button class="back" data-go="ruta-${p.id}">← ${esc(p.title)}</button>
+ <div class="card pathhead" style="background:${p.soft};border-color:transparent">${hexIc(p,"ic\" style=\"background:#fff")}<div style="flex:1"><div class="eyebrow" style="color:${p.color}">Curso</div><h1 style="font-size:30px;margin:4px 0">${esc(c.title)}</h1><div style="margin-bottom:10px">${esc(c.desc)}</div><div class="bar" style="background:#fff"><i style="width:${x.p}%;background:${p.color}"></i></div><div class="muted" style="font-size:13px;margin-top:6px">${x.n} de ${x.t} lecciones · ${c.lessons.reduce((a,l)=>a+l.min,0)} minutos en total</div></div></div>
+ ${lessonList(c)}`;}
+
+function vTests(){return `<div class="eyebrow">Autoconocimiento</div><h1 style="font-size:34px;margin:6px 0 6px">${SITE.testsTitle}</h1><p class="muted" style="max-width:60ch;margin:0 0 20px">${SITE.testsDesc}</p><div class="grid g2">${TESTS.map(testCard).join("")}</div>`;}
+
+function vProgreso(){
+ const nd=Object.keys(S.done).length;const lv=level();
+ const cells=[];for(let i=27;i>=0;i--){const k=daysAgo(i);const m=S.hist.filter(h=>h.date===k).length;cells.push(`<div class="hex ${m>=3?"l3":m===2?"l2":m===1?"l1":""}" title="${k}: ${m} lecciones"></div>`);}
+ const hist=S.hist.slice().reverse().slice(0,12);
+ const refl=Object.entries(S.refl).filter(([k,v])=>v&&v.trim());
+ return `<div class="eyebrow">Tu panal</div><h1 style="font-size:34px;margin:6px 0 20px">Progreso</h1>
+ <div class="grid g4">
+  <div class="card stat"><b>🔥 ${streak()}</b><span class="muted">días de racha · mejor: ${bestStreak()}</span></div>
+  <div class="card stat"><b>${nd}/${LESSONS.length}</b><span class="muted">lecciones completadas</span></div>
+  <div class="card stat"><b>🍯 ${S.xp}</b><span class="muted">puntos de miel</span></div>
+  <div class="card stat"><b style="font-size:20px;padding:8px 0">${lv.cur[1]}</b><span class="muted">${lv.next?`faltan ${lv.next[0]-S.xp} para «${lv.next[1]}»`:"nivel máximo"}</span></div>
+ </div>
+ <section><h2>Últimas 4 semanas</h2><div class="card heat">${cells.join("")}</div></section>
+ <section><h2>Insignias</h2><div class="grid g4">${BADGES.map(b=>`<div class="card badge ${S.badges[b.id]?"on":""}"><div class="hex">${b.i}</div><b>${b.n}</b><span>${b.d}</span></div>`).join("")}</div></section>
+ <section><h2>Avance por ruta</h2><div class="grid g2">${PATHS.map(p=>{const x=pathPct(p);return `<div class="card" style="padding:18px;display:flex;gap:14px;align-items:center">${hexIc(p)}<div style="flex:1"><b style="color:var(--carbon)">${esc(p.title)}</b><div class="bar" style="margin:8px 0 4px"><i style="width:${x.p}%;background:${p.color}"></i></div><span class="muted" style="font-size:13px">${x.n} de ${x.t} lecciones</span></div></div>`;}).join("")}</div></section>
+ <section><h2>Historial</h2>${hist.length?`<div class="card hist">${hist.map(h=>{const l=LBY[h.id];return `<div><span>${l?l.path.icon+" "+esc(l.title):esc(h.id)}</span><span class="muted">${h.date.split("-").reverse().join("/")} · ${h.score}/${h.total}</span></div>`;}).join("")}</div>`:`<p class="muted">Todavía no completaste lecciones. ¡La primera te espera en Inicio!</p>`}</section>
+ <section><h2>Tu bitácora de reflexiones</h2>${refl.length?`<div class="grid g2">${refl.map(([k,v])=>{const l=LBY[k];return `<div class="card" style="padding:18px"><div class="eyebrow">${l?esc(l.title):""}</div><p style="margin:6px 0 0;white-space:pre-wrap">${esc(v)}</p></div>`;}).join("")}</div>`:`<p class="muted">Las respuestas que escribas en los ejercicios de reflexión van a aparecer acá.</p>`}</section>
+ <section><h2>Registro de tu avance</h2><div class="card" style="padding:20px;display:flex;flex-direction:column;gap:12px">
+  <div style="display:flex;gap:10px;align-items:center"><span style="font-size:22px">${SYNC==="cloud"?"☁️":"💾"}</span><div><b style="color:var(--carbon)">${SYNC==="cloud"?"Tu avance se sincroniza con tu cuenta":"Tu avance se guarda en este navegador"}</b><div class="muted" style="font-size:14px">${SYNC==="cloud"?"Panal puede ver tus lecciones, puntos y racha. Tus reflexiones quedan privadas.":(CONFIG.sheetUrl?"Cada lección completada se registra automáticamente en la planilla de Panal.":"Para que Panal registre tu avance, envialo con alguno de estos botones.")}</div></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${formLink()?`<a class="btn miel" href="${esc(formLink())}" target="_blank" rel="noopener" style="text-decoration:none">Enviar mi avance a Panal</a>`:""}<button class="btn ghost" id="copySum">Copiar resumen de mi avance</button></div>
+ </div></section>
+ <section><div class="card" style="padding:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><b style="color:var(--carbon)">Perfil</b><div class="muted" style="font-size:14px">${esc(S.name||"Sin nombre")}${S.empresa?" · "+esc(S.empresa):""} · ${ROLES[S.role]} · meta de ${S.goal} min por día</div></div><button class="btn ghost" id="editProfile">Editar perfil</button><button class="btn ghost" id="resetAll" style="color:var(--err)">Reiniciar progreso</button></div></section>`;
+}
+
+let PANEL={rows:null,err:"",filtro:""};
+async function loadPanel(){
+ PANEL.rows=null;PANEL.err="";
+ if(!DB){PANEL.err="El panel necesita la base de datos del campus, que solo está disponible dentro de Claude.";route();return;}
+ let done=false;const t=setTimeout(()=>{if(!done){PANEL.err="No se pudo leer la base de datos todavía. Probá de nuevo en unos segundos.";route();}},10000);
+ try{const q=await DB.collection("progreso").limit(1000).get();done=true;clearTimeout(t);
+  const rows=q.docs.map(d=>({id:d.id,...d.data()}));
+  try{const ps=await USER.profiles(rows.map(r=>r.id));rows.forEach(r=>{const p=ps&&ps[r.id];r.cuenta=p?(p.name||"")+(p.email?" · "+p.email:""):"";});}catch(e){}
+  PANEL.rows=rows;}catch(e){done=true;clearTimeout(t);PANEL.err="No se pudo leer la base de datos ("+(e&&e.code||"error")+").";}
+ if(view==="panel")route();
+}
+function panelCSV(rows){
+ const head=["Nombre","Cuenta","Empresa","Rol","Lecciones","Miel","Racha","Ultima actividad",...PATHS.map(p=>p.title),"Tests"];
+ const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';
+ return [head.map(q).join(","),...rows.map(r=>[r.nombre,r.cuenta,r.empresa,ROLES[r.rol]||r.rol,r.lecciones+"/"+r.total,r.miel,r.racha,r.ultima,...PATHS.map(p=>(r.porRuta||{})[p.id]+"%"),Object.values(r.tests||{}).join(" / ")].map(q).join(","))].join("\n");
+}
+function vPanel(){
+ if(!IS_OWNER)return `<p class="muted">El panel de seguimiento es solo para el equipo de Panal.</p>`;
+ if(PANEL.rows===null&&!PANEL.err){setTimeout(loadPanel,0);return `<h1 style="font-size:34px">Panel de seguimiento</h1><p class="muted">Cargando participantes…</p>`;}
+ if(PANEL.err)return `<h1 style="font-size:34px">Panel de seguimiento</h1><p class="muted">${esc(PANEL.err)}</p><button class="btn" id="pnRef">Reintentar</button>`;
+ const emp=[...new Set(PANEL.rows.map(r=>r.empresa||"(sin empresa)"))].sort();
+ const rows=PANEL.rows.filter(r=>!PANEL.filtro||(r.empresa||"(sin empresa)")===PANEL.filtro).sort((a,b)=>(b.ultima||"").localeCompare(a.ultima||""));
+ const act=rows.filter(r=>r.ultima&&r.ultima>=daysAgo(7)).length;
+ const avg=rows.length?Math.round(rows.reduce((s,r)=>s+(r.lecciones||0),0)/rows.length*10)/10:0;
+ return `<div class="eyebrow">Solo para Panal</div><h1 style="font-size:34px;margin:6px 0 16px">Panel de seguimiento</h1>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px"><select id="pnEmp" style="padding:10px 12px;border-radius:12px;border:2px solid var(--linea);font:inherit"><option value="">Todas las empresas</option>${emp.map(e=>`<option ${PANEL.filtro===e?"selected":""}>${esc(e)}</option>`).join("")}</select><button class="btn ghost" id="pnRef">Actualizar</button><button class="btn" id="pnCsv">Copiar CSV para Excel / Sheets</button></div>
+ <div class="grid g4"><div class="card stat"><b>${rows.length}</b><span class="muted">participantes</span></div><div class="card stat"><b>${act}</b><span class="muted">activos últimos 7 días</span></div><div class="card stat"><b>${avg}</b><span class="muted">lecciones promedio</span></div><div class="card stat"><b>${rows.filter(r=>r.lecciones>=r.total).length}</b><span class="muted">completaron todo</span></div></div>
+ <section><div class="card" style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:820px"><thead><tr style="text-align:left;background:#FFF3D1">${["Participante","Empresa","Rol","Lecciones","Racha","Miel","Última",...PATHS.map(p=>p.icon)].map(h=>`<th style="padding:10px 12px">${h}</th>`).join("")}</tr></thead><tbody>
+ ${rows.length?rows.map(r=>`<tr style="border-top:1px solid var(--linea)"><td style="padding:10px 12px"><b>${esc(r.nombre||"(sin nombre)")}</b><div class="muted" style="font-size:12px">${esc(r.cuenta||"")}</div></td><td style="padding:10px 12px">${esc(r.empresa||"")}</td><td style="padding:10px 12px">${esc(ROLES[r.rol]||"")}</td><td style="padding:10px 12px">${r.lecciones}/${r.total}</td><td style="padding:10px 12px">🔥 ${r.racha}</td><td style="padding:10px 12px">${r.miel}</td><td style="padding:10px 12px">${r.ultima?esc(r.ultima.split("-").reverse().join("/")):"-"}</td>${PATHS.map(p=>`<td style="padding:10px 12px">${(r.porRuta||{})[p.id]||0}%</td>`).join("")}</tr>`).join(""):`<tr><td colspan="12" style="padding:18px" class="muted">Todavía no hay participantes registrados.</td></tr>`}
+ </tbody></table></div></section>`;
+}
+let view="inicio";
+function route(){
+ const h=(location.hash||"#inicio").slice(1)||"inicio";view=h;
+ let html;
+ if(h==="rutas")html=vRutas(); else if(h.startsWith("ruta-"))html=vRuta(h.slice(5)); else if(h.startsWith("curso-"))html=vCurso(h.slice(6));
+ else if(h==="tests")html=vTests(); else if(h==="progreso")html=vProgreso(); else if(h==="panel")html=vPanel(); else {view="inicio";html=vInicio();}
+ app.innerHTML=html;
+ const tab=view.startsWith("ruta")||view.startsWith("curso")?"rutas":view;
+ document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+ const tp=$("#tabPanel");if(tp)tp.style.display=IS_OWNER&&DB?"":"none";
+ topStats();
+}
+function go(v){if(location.hash==="#"+v)route();else location.hash=v;window.scrollTo(0,0);}
+addEventListener("hashchange",()=>{const L=$("#layer");if(L.querySelector(".overlay")){stopSpeak();L.innerHTML="";document.body.style.overflow="";}route();window.scrollTo(0,0);});
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return;}
+ const t=e.target.closest("#tabs button");if(t){go(t.dataset.v);return;}
+ const p=e.target.closest("[data-play]");if(p&&!e.target.closest(".overlay")){play(p.dataset.play);return;}
+ const ts=e.target.closest("[data-test]");if(ts){runTest(ts.dataset.test);return;}
+ if(e.target.id==="resetAll")confirmReset(); if(e.target.id==="editProfile")onboarding(true);
+ if(e.target.id==="copySum")copyText(summaryText());
+ if(e.target.id==="pnRef")loadPanel();
+ if(e.target.id==="pnCsv"&&PANEL.rows)copyText(panelCSV(PANEL.rows.filter(r=>!PANEL.filtro||(r.empresa||"(sin empresa)")===PANEL.filtro)));
+});
+document.addEventListener("change",e=>{if(e.target.id==="pnEmp"){PANEL.filtro=e.target.value;route();}
+});
+
+/* ---------- speech ---------- */
+const canSpeak="speechSynthesis" in window;
+function speak(text,btn){
+ try{
+  if(speechSynthesis.speaking){speechSynthesis.cancel();btn&&btn.classList.remove("on");return;}
+  const u=new SpeechSynthesisUtterance(text);u.lang="es-AR";u.rate=1;
+  const v=speechSynthesis.getVoices().find(v=>/es[-_](AR|419|MX|US)/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^es/i.test(v.lang));if(v)u.voice=v;
+  u.onend=()=>btn&&btn.classList.remove("on");btn&&btn.classList.add("on");speechSynthesis.speak(u);
+ }catch(e){toast("El audio no está disponible en este navegador.");}
+}
+function stopSpeak(){try{canSpeak&&speechSynthesis.cancel();}catch(e){}}
+function stepText(s){
+ switch(s.t){case "card":return s.h+". "+strip(s.p);case "scene":return s.lines.map(l=>s.who[l[0]].split("·")[0]+" dice: "+l[1]).join(" ")+" "+s.q+" "+s.o.map(o=>o[0]).join(". ");
+ case "quiz":return s.q+" "+s.o.map((o,i)=>"Opción "+(i+1)+": "+o[0]).join(". ");case "order":case "match":case "reflect":return s.q;case "take":return "Para llevar: "+s.pts.join(". ");}return "";
+}
+
+/* ---------- player ---------- */
+const KIND={card:"Concepto",scene:"Escena",quiz:"Pregunta",order:"Ejercicio · Ordenar",match:"Ejercicio · Unir",reflect:"Reflexión",take:"Para llevar"};
+function play(id){
+ const L=LBY[id];if(!L)return;
+ let i=0,score=0,total=0,gained=0,perfect=true;
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="overlay" role="dialog" aria-label="Lección"><div class="ph"><button class="x" id="pClose" aria-label="Cerrar">✕</button><div class="segs">${L.steps.map(()=>"<i></i>").join("")}</div>${canSpeak?`<button class="listen" id="pListen">🔊 Escuchar</button>`:""}</div><div class="pbody"><div class="pinner" id="pBody"></div></div><div class="pf" id="pFoot"><div class="pinner"><div class="fb" id="pFb"></div><button class="btn" id="pNext">Continuar</button></div></div></div>`;
+ document.body.style.overflow="hidden";
+ const body=$("#pBody"),foot=$("#pFoot"),fb=$("#pFb"),next=$("#pNext");
+ $("#pClose").onclick=close;
+ if(canSpeak)$("#pListen").onclick=e=>speak(stepText(L.steps[i]),e.currentTarget);
+ function close(){stopSpeak();layer.innerHTML="";document.body.style.overflow="";route();}
+ function setFoot(state,msg,enabled){foot.className="pf"+(state?" "+state:"");fb.innerHTML=msg||"";next.disabled=!enabled;}
+ function award(ok){total++;if(ok){score++;gained+=10;}else perfect=false;}
+ function render(){
+  stopSpeak();const l=$("#pListen");l&&l.classList.remove("on");
+  document.querySelectorAll(".segs i").forEach((s,k)=>s.classList.toggle("on",k<=i));
+  const s=L.steps[i];body.parentElement.parentElement.scrollTop=0;
+  next.textContent=i===L.steps.length-1?"Terminar lección":"Continuar";
+  const head=`<div class="stepk">${KIND[s.t]}</div>`;
+  if(s.t==="card"){body.innerHTML=`${head}<div class="card concept"><h2 class="steph">${esc(s.h)}</h2><div class="stepp">${s.p}</div></div>`;setFoot("","",true);}
+  else if(s.t==="take"){body.innerHTML=`${head}<div class="card concept" style="background:#FFF3D1;border-color:#F6DE9C"><h2 class="steph">🍯 Lo que te llevás</h2><ul class="take" style="padding-left:20px;margin:0">${s.pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></div>`;setFoot("","",true);}
+  else if(s.t==="quiz"||s.t==="scene"){
+   let pre="";
+   if(s.t==="scene"){pre=`<div class="card chat" id="chat"><div class="muted" style="font-size:13px">${Object.values(s.who).map(esc).join(" &nbsp;·&nbsp; ")}</div></div>`;}
+   body.innerHTML=`${head}${pre}<h2 class="steph" style="font-size:24px;margin-top:${s.t==="scene"?"22px":"0"};${s.t==="scene"?"opacity:0":""}" id="qh">${esc(s.q)}</h2><div class="opts" id="opts" style="${s.t==="scene"?"opacity:0":""}">${s.o.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o[0])}</button>`).join("")}</div>`;
+   setFoot("","Elegí una opción",false);
+   if(s.t==="scene"){const chat=$("#chat");let k=0;const tick=()=>{if(!chat.isConnected)return;if(k<s.lines.length){const [w,t]=s.lines[k];const d=document.createElement("div");d.className="bub "+w;d.innerHTML=`<small>${esc(s.who[w].split("·")[0])}</small>${esc(t)}`;chat.appendChild(d);k++;setTimeout(tick,650);}else{["#qh","#opts"].forEach(q=>{const el=$(q);if(!el)return;el.style.transition="opacity .3s";el.style.opacity=1;});}};setTimeout(tick,250);}
+   body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const o=s.o[+b.dataset.k];const ok=!!o[1];award(ok);
+    body.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;const oo=s.o[k];if(oo[1])x.classList.add("ok");});
+    if(!ok)b.classList.add("err");
+    b.insertAdjacentHTML("beforeend",`<span class="ofb">${esc(o[2])}</span>`);
+    if(!ok){const c=body.querySelector(".opt.ok");c&&c.insertAdjacentHTML("beforeend",`<span class="ofb">${esc(s.o[+c.dataset.k][2])}</span>`);}
+    setFoot(ok?"ok":"err",ok?"<b>¡Bien!</b> +10 🍯":"<b>Casi.</b> Mirá la respuesta correcta.",true);
+   });
+  }
+  else if(s.t==="order"){
+   const pool=shuffle(s.items.map((t,k)=>({t,k})));let ans=[];
+   if(pool.every((p,k)=>p.k===k))pool.reverse();
+   const draw=(checked)=>{
+    body.innerHTML=`${head}<h2 class="steph" style="font-size:24px">${esc(s.q)}</h2><div class="muted" style="font-size:14px">Tocá los elementos en el orden correcto. Tocá uno ya ubicado para devolverlo.</div><div class="answer" id="ans">${ans.length?ans.map((a,k)=>`<button class="tile ${checked?(a.k===k?"ok":"err"):""}" data-a="${k}"><span class="k">${k+1}</span>${esc(a.t)}</button>`).join(""):`<span class="muted" style="font-size:14px;padding:8px">Tu orden aparece acá</span>`}</div><div class="pool">${pool.map((p,k)=>`<button class="tile" data-p="${k}">${esc(p.t)}</button>`).join("")}</div>${checked&&!ans.every((a,k)=>a.k===k)?`<div class="card" style="padding:16px;margin-top:6px"><b>Orden correcto</b><ol style="margin:8px 0 0">${s.items.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`:""}`;
+    if(checked)return;
+    body.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ans.push(pool.splice(+b.dataset.p,1)[0]);draw();upd();});
+    body.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{pool.push(ans.splice(+b.dataset.a,1)[0]);draw();upd();});
+   };
+   let checked=false;
+   const upd=()=>{if(!checked)setFoot("",ans.length===s.items.length?"¿Listo? Comprobá tu orden.":"Ordená todos los elementos",ans.length===s.items.length);next.textContent="Comprobar";};
+   draw();upd();
+   next.dataset.mode="check";
+   next.onclick=()=>{
+    if(next.dataset.mode==="check"){checked=true;const ok=ans.every((a,k)=>a.k===k);award(ok);draw(true);setFoot(ok?"ok":"err",ok?"<b>¡Orden perfecto!</b> +10 🍯":"<b>Casi.</b> Revisá el orden correcto.",true);next.dataset.mode="";next.textContent=i===L.steps.length-1?"Terminar lección":"Continuar";}
+    else{next.onclick=advance;advance();}
+   };
+   return;
+  }
+  else if(s.t==="match"){
+   const left=shuffle(s.pairs.map((p,k)=>({t:p[0],a:p[1],k})));const right=shuffle(s.pairs.map((p,k)=>({t:p[1],k})));
+   let sel=null,errs=0,doneN=0;const doneL=new Set(),doneR=new Set();
+   body.innerHTML=`${head}<h2 class="steph" style="font-size:24px">${esc(s.q)}</h2><div class="muted" style="font-size:14px">Tocá un elemento de la izquierda y después su pareja de la derecha.</div><div class="mcols"><div class="mcol">${left.map((x,k)=>`<button class="tile" data-l="${k}">${esc(x.t)}</button>`).join("")}</div><div class="mcol">${right.map((x,k)=>`<button class="tile" data-r="${k}">${esc(x.t)}</button>`).join("")}</div></div>`;
+   setFoot("","Uní todas las parejas",false);
+   body.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{if(doneL.has(+b.dataset.l))return;body.querySelectorAll("[data-l]").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=+b.dataset.l;});
+   body.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+    const r=+b.dataset.r;if(sel===null||doneR.has(r))return;const L0=left[sel];
+    if(right[r].t===L0.a){doneL.add(sel);doneR.add(r);body.querySelector(`[data-l="${sel}"]`).className="tile done";b.className="tile done";sel=null;doneN++;
+     if(doneN===s.pairs.length){const ok=errs===0;award(ok);setFoot(ok?"ok":"err",ok?"<b>¡Sin errores!</b> +10 🍯":`<b>Completado</b> con ${errs} ${errs===1?"error":"errores"}.`,true);}
+    }else{errs++;b.classList.add("shake","err");setTimeout(()=>b.classList.remove("shake","err"),400);}
+   });
+  }
+  else if(s.t==="reflect"){
+   body.innerHTML=`${head}<div class="card concept"><h2 class="steph" style="font-size:24px">✍️ ${esc(s.q)}</h2><p class="muted" style="margin-top:-4px">Tu respuesta es privada y se guarda en tu bitácora de Progreso.</p><textarea id="refl" placeholder="Escribí acá…">${esc(S.refl[L.id]||"")}</textarea></div>`;
+   setFoot("","Opcional, pero ayuda a fijar lo aprendido",true);
+   $("#refl").oninput=e=>{S.refl[L.id]=e.target.value;save();};
+  }
+  next.onclick=advance;
+ }
+ function advance(){if(i<L.steps.length-1){i++;render();}else finish();}
+ function finish(){
+  stopSpeak();const first=!S.done[L.id];const bonus=first?20:5;gained+=bonus;
+  S.xp+=gained;S.done[L.id]={date:today(),score,total};S.hist.push({id:L.id,date:today(),score,total,min:L.min});
+  const nb=checkBadges();save();topStats();track("leccion",L.title+" ("+score+"/"+total+")");
+  const st=streak();const nx=recommended();
+  $(".ph .segs").innerHTML=L.steps.map(()=>"<i class='on'></i>").join("");
+  body.innerHTML=`<div class="endscr"><div class="big">🍯</div><h1 style="font-size:32px;margin:10px 0 6px">¡Lección completada!</h1><p class="muted" style="margin:0">${esc(L.title)}</p>
+  <div class="endstats"><div class="card"><b>+${gained}</b><span class="muted">miel</span></div><div class="card"><b>${score}/${total}</b><span class="muted">aciertos</span></div><div class="card"><b>🔥 ${st}</b><span class="muted">${st===1?"día":"días"} de racha</span></div></div>
+  ${nb.length?`<div class="card" style="padding:16px;max-width:420px;margin:0 auto 20px;background:#FFF3D1;border-color:#F6DE9C"><b>¡Nueva insignia!</b><div style="margin-top:6px">${nb.map(id=>{const b=BADGES.find(x=>x.id===id);return `${b.i} ${esc(b.n)}`;}).join(" · ")}</div></div>`:""}
+  ${nx?`<p class="muted">Próxima lección sugerida: <b style="color:var(--carbon)">${esc(nx.title)}</b></p>`:""}</div>`;
+  foot.className="pf";fb.innerHTML="";next.disabled=false;
+  if(nx){next.textContent="Siguiente lección →";next.onclick=()=>play(nx.id);fb.innerHTML=`<button class="btn ghost" id="pDone">Volver al inicio</button>`;$("#pDone").onclick=()=>{close();go("inicio");};}
+  else{next.textContent="Volver al inicio";next.onclick=()=>{close();go("inicio");};}
+  burst();
+ }
+ render();
+}
+
+/* ---------- tests ---------- */
+function runTest(id){
+ const T=TESTS.find(t=>t.id===id);let i=0;const tally={};
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="overlay" role="dialog" aria-label="Test"><div class="ph"><button class="x" id="tClose" aria-label="Cerrar">✕</button><div class="segs">${T.qs.map(()=>"<i></i>").join("")}</div></div><div class="pbody"><div class="pinner" id="tBody"></div></div></div>`;
+ document.body.style.overflow="hidden";
+ const close=()=>{layer.innerHTML="";document.body.style.overflow="";route();};
+ $("#tClose").onclick=close;const body=$("#tBody");
+ const draw=()=>{
+  document.querySelectorAll(".segs i").forEach((s,k)=>s.classList.toggle("on",k<=i));
+  const [q,opts]=T.qs[i];
+  body.innerHTML=`<div class="stepk">${T.icon} ${esc(T.title)} · ${i+1} de ${T.qs.length}</div><h2 class="steph">${esc(q)}</h2><div class="opts">${shuffle(opts).map(o=>`<button class="opt" data-v="${esc(o[1])}">${esc(o[0])}</button>`).join("")}</div>`;
+  body.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{tally[b.dataset.v]=(tally[b.dataset.v]||0)+1;b.classList.add("ok");setTimeout(()=>{i++;i<T.qs.length?draw():result();},220);});
+ };
+ const result=()=>{
+  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];const first=!S.tests[id];S.tests[id]=top;if(first)S.xp+=15;const nb=checkBadges();save();topStats();track("test",T.title+": "+T.res[top].n);
+  const r=T.res[top];const max=T.qs.length;
+  body.innerHTML=`<div class="endscr" style="text-align:left;max-width:600px;margin:0 auto"><div class="stepk">Tu perfil</div><h1 style="font-size:36px;margin-bottom:12px">${T.icon} ${esc(r.n)}</h1><p class="stepp">${esc(r.d)}</p>
+  <div class="card" style="padding:18px;margin:18px 0;background:#FFF3D1;border-color:#F6DE9C"><b>💡 Para practicar esta semana</b><p style="margin:6px 0 0">${esc(r.tip)}</p></div>
+  <div class="card" style="padding:18px"><b>Tu distribución</b>${Object.keys(T.res).map(k=>`<div style="margin-top:10px;font-size:14px"><div style="display:flex;justify-content:space-between"><span>${esc(T.res[k].n)}</span><span class="muted">${tally[k]||0}</span></div><div class="bar"><i style="width:${(tally[k]||0)/max*100}%"></i></div></div>`).join("")}</div>
+  ${first?`<p class="muted">+15 🍯 por completar el test${nb.length?" · ¡nueva insignia!":""}</p>`:""}
+  <div style="margin-top:18px"><button class="btn" id="tBack">Listo</button></div></div>`;
+  $("#tBack").onclick=close;if(first)burst();
+ };
+ draw();
+}
+
+/* ---------- onboarding & reset ---------- */
+function onboarding(edit){
+ const layer=$("#layer");let role=S.role,goal=S.goal;
+ layer.innerHTML=`<div class="modal"><div class="card">
+  <svg width="48" height="48" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2l15.6 9v18L20 38 4.4 29V11z" fill="#F2A900"/><path d="M20 11l7.8 4.5v9L20 29l-7.8-4.5v-9z" fill="#221D16"/></svg>
+  <h1 style="font-size:28px;margin:10px 0 6px">${edit?"Tu perfil":SITE.welcome}</h1>
+  <p class="muted" style="margin:0 0 18px">${edit?"Ajustá tus datos y tu meta diaria.":SITE.intro}</p>
+  <form id="obForm">
+  <label class="l" for="obName">Nombre y apellido <span style="color:var(--err)">*</span></label><input type="text" id="obName" value="${esc(S.name)}" placeholder="Ej.: Laura Fernández" maxlength="60" required autocomplete="name">
+  <label class="l" for="obEmp">Empresa <span style="color:var(--err)">*</span></label><input type="text" id="obEmp" value="${esc(S.empresa)}" placeholder="¿En qué empresa trabajás?" maxlength="60" required autocomplete="organization">
+  ${CONFIG.sheetUrl||CONFIG.formUrlTemplate?`<label class="l" for="obMail">Email <span class="muted" style="font-weight:400">(para que Panal registre tu avance)</span></label><input type="text" id="obMail" value="${esc(S.email)}" placeholder="nombre@empresa.com" maxlength="80">`:""}
+  <label class="l">¿Cuál es tu rol?</label><div class="chips" id="obRole">${[["colaborador","Colaborador/a"],["lider","Líder de equipo"],["duenio","Dueño/a o socio/a"]].map(([k,v])=>`<button type="button" data-k="${k}" class="${role===k?"on":""}">${v}</button>`).join("")}</div>
+  <label class="l">Meta diaria</label><div class="chips" id="obGoal">${[[5,"5 min · Tranqui"],[10,"10 min · Constante"],[15,"15 min · Intensa"]].map(([k,v])=>`<button type="button" data-k="${k}" class="${goal===k?"on":""}">${v}</button>`).join("")}</div>
+  <div id="obErr" role="alert" style="color:var(--err);font-size:14px;font-weight:500;margin:-6px 0 12px;min-height:0"></div>
+  <p class="muted" style="font-size:12px;margin:0 0 12px"><span style="color:var(--err)">*</span> Campos obligatorios</p>
+  <button class="btn miel" style="width:100%" type="submit">${edit?"Guardar":"Empezar a aprender →"}</button></form></div></div>`;
+ $("#obRole").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.k;[...$("#obRole").children].forEach(x=>x.classList.toggle("on",x===b));};
+ $("#obGoal").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.k;[...$("#obGoal").children].forEach(x=>x.classList.toggle("on",x===b));};
+ $("#obForm").onsubmit=e=>{e.preventDefault();
+  const nm=$("#obName").value.trim().replace(/\s+/g," "),em=$("#obEmp").value.trim().replace(/\s+/g," ");const errs=[];
+  $("#obName").style.borderColor="";$("#obEmp").style.borderColor="";
+  if(nm.split(" ").filter(w=>w.length>=2).length<2){errs.push("Completá tu nombre y apellido.");$("#obName").style.borderColor="var(--err)";}
+  if(em.length<2){errs.push("Completá el nombre de tu empresa.");$("#obEmp").style.borderColor="var(--err)";}
+  if(errs.length){$("#obErr").textContent=errs.join(" ");(errs[0].includes("nombre y")?$("#obName"):$("#obEmp")).focus();return;}
+  $("#obName").value=nm;$("#obEmp").value=em;S.name=$("#obName").value.trim();S.empresa=$("#obEmp").value.trim();if($("#obMail"))S.email=$("#obMail").value.trim();S.role=role;S.goal=goal;S.onboarded=true;save();track("perfil","alta o edición de perfil");layer.innerHTML="";route();};
+}
+function confirmReset(){
+ const layer=$("#layer");
+ layer.innerHTML=`<div class="modal"><div class="card"><h2 style="font-size:24px">¿Reiniciar todo tu progreso?</h2><p class="muted">Se borran tus lecciones completadas, racha, miel, insignias, resultados de tests y reflexiones guardadas en este navegador.</p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn ghost" id="rNo">Cancelar</button><button class="btn" style="background:var(--err)" id="rYes">Sí, reiniciar</button></div></div></div>`;
+ $("#rNo").onclick=()=>layer.innerHTML="";
+ $("#rYes").onclick=()=>{const u=S.uid;S=Object.assign({},blank,{uid:u,refl:{}});save();layer.innerHTML="";onboarding();go("inicio");};
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const x=$("#pClose")||$("#tClose");x&&x.click();}});
+
+route();
+if(!S.onboarded||!S.name||!S.empresa)onboarding(S.onboarded);
+})();
+
+</script>
+</body>
+</html>

@@ -479,6 +479,76 @@ const SITE = {
  hexUrl:"../../../eslabones/test/"
 };
 
+// ---- Ampliación módulos 2 y 3 ----
+// Lecciones nuevas del nivel inicial (módulos 2 y 3)
+const ADD_M2 = [
+{ id:"i25", title:"Tres tipos de tarea, tres formas de pedir", min:6, steps:[
+ {t:"card", h:"No todo se pide igual", p:"Antes de escribir un pedido, preguntate qué tipo de tarea es:<br>• <b>Puntual:</b> la hacés una vez (un aviso de búsqueda, una carta a un proveedor). Alcanza con un buen pedido en un chat.<br>• <b>Por tema:</b> varias tareas distintas alrededor de un mismo asunto (todo lo de cobranzas, todo lo de un cliente grande). Conviene un <b>proyecto</b>: un espacio con instrucciones y archivos fijos.<br>• <b>Repetitiva:</b> la misma tarea, una y otra vez, con distintos datos (responder consultas de precios, resumir partes diarios). Conviene un <b>asistente personalizado</b> con instrucciones cerradas."},
+ {t:"card", h:"Un ingrediente más: especificaciones", p:"A los cinco ingredientes del pedido sumale las <b>especificaciones</b>: extensión, tono, qué incluir y qué no, palabras prohibidas, restricciones de confidencialidad. Ejemplo: «máximo 120 palabras, sin mencionar precios, tuteando, sin emojis». Acotan el resultado y evitan respuestas genéricas."},
+ {t:"match", q:"¿Qué tipo de tarea es cada una?", pairs:[
+  ["Redactar el reglamento de la fiesta de fin de año","Puntual"],
+  ["Todo lo que tiene que ver con la apertura de la nueva sucursal","Por tema"],
+  ["Contestar cada día las consultas de stock por WhatsApp","Repetitiva"],
+  ["Preparar la presentación para un banco","Puntual"]]},
+ {t:"quiz", q:"Todas las semanas resumís los partes de producción con el mismo formato. ¿Qué te conviene?", o:[
+  ["Escribir el pedido completo cada semana en un chat nuevo",0,"Funciona, pero repetís trabajo y el resultado varía de semana a semana."],
+  ["Un asistente personalizado con las instrucciones y el formato fijos",1,"Exacto. Es una tarea repetitiva: la convertís en herramienta."],
+  ["Pedirle a cualquier persona del equipo que lo haga a mano",0,"Es una opción, pero no aprovecha lo que aprendiste en este módulo."]]},
+ {t:"take", pts:["Puntual: buen pedido. Por tema: proyecto. Repetitiva: asistente personalizado.","Sumá especificaciones: extensión, tono, qué sí y qué no.","Elegir bien el formato ahorra repetir el contexto cada vez."]}
+]},
+{ id:"i26", title:"Proyectos y asistentes personalizados", min:7, steps:[
+ {t:"card", h:"Proyectos: un espacio con memoria del tema", p:"Un <b>proyecto</b> agrupa chats sobre un mismo tema, con <b>instrucciones</b> que se aplican a todos y <b>archivos de referencia</b>. ChatGPT tiene Proyectos también en la versión gratuita, con un límite de archivos (5 por proyecto al momento de escribir esto). Otros asistentes tienen funciones parecidas. Las condiciones cambian: revisá la página de planes de cada herramienta."},
+ {t:"card", h:"Asistentes personalizados: una tarea, siempre igual", p:"Un <b>asistente personalizado</b> (GPT en ChatGPT, Gem en Gemini) es un asistente con instrucciones fijas para una tarea repetitiva. En Gemini se pueden crear Gems gratis desde la web; en ChatGPT, crear GPTs propios suele requerir un plan pago. Escribí sus instrucciones como un procedimiento:<br>• <b>Objetivo:</b> qué tiene que lograr.<br>• <b>Cómo actuar:</b> rol y tono.<br>• <b>Pasos:</b> qué hace primero, qué después.<br>• <b>Qué no hacer:</b> por ejemplo, «no inventes precios», «no prometas plazos».<br>• <b>Ejemplos:</b> una entrada y la salida esperada."},
+ {t:"order", q:"Ordená las partes de las instrucciones de un asistente personalizado.", items:["Objetivo","Cómo actuar","Pasos","Qué no hacer","Ejemplos de entrada y salida"]},
+ {t:"quiz", q:"Armaste un asistente que responde consultas de precios. ¿Qué instrucción reduce más el riesgo de errores?", o:[
+  ["«Sé amable y profesional»",0,"Ayuda con el tono, pero no evita errores de contenido."],
+  ["«Respondé solo con los precios de la lista adjunta; si un producto no está, decí que lo consultás y no inventes»",1,"Exacto. Delimita la fuente y le dice qué hacer cuando no sabe."],
+  ["«Respondé lo más rápido posible»",0,"La velocidad no es el problema: lo es inventar."]]},
+ {t:"card", h:"Cuidado con lo que subís", p:"Los archivos que cargás en un proyecto o en un asistente personalizado <b>quedan guardados en la herramienta</b>. Aplicá el semáforo del módulo 3 antes de subirlos: una lista de precios pública está bien; una lista de clientes con teléfonos, no."},
+ {t:"reflect", q:"Elegí una tarea repetitiva de una de tus áreas y escribí las instrucciones de un asistente personalizado para ella: objetivo, cómo actuar, pasos, qué no hacer y un ejemplo."},
+ {t:"take", pts:["Proyecto: un tema, instrucciones y archivos compartidos.","Asistente personalizado: una tarea repetitiva, instrucciones como procedimiento.","Lo que subís queda guardado: pasalo por el semáforo."]}
+]}
+];
+
+const ADD_M3 = [
+{ id:"i35", title:"Memoria, proyectos y equipos: dónde quedan tus datos", min:6, steps:[
+ {t:"card", h:"El asistente recuerda más de lo que creés", p:"Muchos asistentes tienen <b>memoria</b>: guardan datos de tus conversaciones para usarlos después. Los <b>proyectos</b> recuerdan sus chats y archivos. Y los <b>proyectos compartidos</b> hacen que todo el equipo vea los mismos archivos. Es útil, pero cambia la pregunta del semáforo: no es solo «¿lo pego?», sino también <b>«¿dónde queda y quién más lo va a ver?»</b>."},
+ {t:"card", h:"Tres configuraciones para revisar", p:"• <b>Memoria:</b> si está activada, qué recuerda y cómo borrar recuerdos.<br>• <b>Memoria del proyecto:</b> algunos asistentes permiten que un proyecto use solo su propia información, separada del resto de tus chats. Para temas sensibles conviene esa opción, y en ChatGPT se elige al crear el proyecto.<br>• <b>Compartir:</b> si compartís un proyecto o un chat, las otras personas ven sus archivos e instrucciones."},
+ {t:"quiz", q:"Vas a compartir con tu contador un proyecto donde trabajás temas de caja. ¿Qué hacés antes?", o:[
+  ["Nada: es el contador, ya conoce los números",0,"Puede ser, pero el proyecto puede tener archivos y chats que no son para él."],
+  ["Revisar qué archivos y chats tiene el proyecto y sacar lo que no corresponde compartir",1,"Exacto. Compartir un proyecto es compartir todo lo que hay adentro."],
+  ["Borrar el proyecto y empezar otro con todo de nuevo",0,"No hace falta llegar a eso: alcanza con revisar el contenido."]]},
+ {t:"match", q:"¿Qué configuración resuelve cada situación?", pairs:[
+  ["No quiero que un tema sensible se mezcle con el resto de mis chats","Memoria solo del proyecto"],
+  ["Le conté al asistente un dato personal y quiero que lo olvide","Borrar recuerdos de la memoria"],
+  ["El equipo tiene que trabajar con el mismo manual","Proyecto compartido con archivos verdes"],
+  ["No quiero que mis chats se usen para entrenar","Configuración de uso de datos"]]},
+ {t:"take", pts:["Memoria, proyectos y equipos guardan información.","Preguntá dónde queda y quién la ve.","Revisá antes de compartir un proyecto."]}
+]},
+{ id:"i36", title:"Herramientas que escuchan, miran y copian", min:6, steps:[
+ {t:"card", h:"Más allá del chat", p:"Hay herramientas de IA que <b>graban y transcriben reuniones</b>, <b>clonan voces</b>, <b>mejoran fotos</b> o <b>convierten audios en texto</b>. Son muy útiles, pero tocan datos que a veces no son tuyos: la voz y la imagen de otras personas, lo que se dijo en una reunión, documentos de clientes."},
+ {t:"card", h:"Tres reglas prácticas", p:"<b>1. Avisá y pedí acuerdo</b> antes de grabar o transcribir una reunión con un asistente automático, sobre todo si hay clientes o proveedores.<br><b>2. Solo tu voz y tu imagen</b>, o las de alguien que lo autorizó por escrito. Clonar la voz de otra persona sin permiso es un riesgo legal y de confianza.<br><b>3. Leé qué dicen las condiciones de las versiones gratuitas.</b> Algunas lo dicen claro: Google, por ejemplo, avisa que en los servicios gratuitos de AI Studio personas pueden revisar lo que enviás y pide no cargar información sensible, confidencial o personal."},
+ {t:"scene", who:{A:"Gustavo · gerente comercial", B:"Sofía · socia"}, lines:[
+  ["A","Activé un grabador con IA en la reunión con el cliente de mañana. Así no tomo notas."],
+  ["B","¿Y el cliente sabe que se va a grabar?"]],
+  q:"¿Qué debería hacer Gustavo?", o:[
+  ["Nada: la herramienta es legal",0,"Que sea legal usarla no resuelve el consentimiento de quienes participan."],
+  ["Avisar al comienzo, pedir acuerdo y, si el cliente no quiere, desactivarla",1,"Exacto. Es una cuestión de confianza además de legal."],
+  ["Grabar y borrar después si alguien se queja",0,"Para entonces la confianza ya se perdió."]]},
+ {t:"quiz", q:"¿Cuál de estos usos de una herramienta gratuita es razonable?", o:[
+  ["Transcribir con una app gratuita la entrevista de evaluación de un empleado",0,"Es información personal sensible: no corresponde en una herramienta gratuita."],
+  ["Mejorar la calidad de las fotos de productos para la tienda online",1,"Exacto. Son imágenes públicas de productos: verde en el semáforo."],
+  ["Clonar la voz de un vendedor que ya no trabaja en la empresa",0,"Usa la voz de otra persona sin su autorización."]]},
+ {t:"take", pts:["Grabar o transcribir: avisar y pedir acuerdo.","Voz e imagen: solo las propias o autorizadas.","En las versiones gratuitas, solo datos verdes."]}
+]}
+];
+(function(){const c=id=>PATHS[0].courses.find(x=>x.id===id);
+ const m2=c("m2"); m2.lessons.splice(m2.lessons.findIndex(l=>l.id==="i24"),0,...ADD_M2);
+ const m3=c("m3"); m3.lessons.splice(m3.lessons.findIndex(l=>l.id==="i33"),0,...ADD_M3);
+ m2.desc="5 h · Rol, contexto, tarea, formato, especificaciones y criterio de calidad; proyectos y asistentes personalizados. Entrega en el aula: un prompt para cada una de tus áreas prioritarias.";
+ m3.desc="4 h · Qué datos no conviene compartir, qué dice la Ley 25.326, memoria y proyectos compartidos, herramientas que graban o clonan. Entrega en el aula: el semáforo de datos de tu empresa.";
+})();
+
 </script>
 <script>
 (function(){
