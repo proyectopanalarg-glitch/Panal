@@ -3,6 +3,18 @@
 Sitio de Panal publicado en Netlify: <https://proyectopanal.netlify.app/>. Es la única publicación.
 El repositorio es privado y GitHub Pages queda apagado. Para publicar un cambio, se sube la carpeta del repo a Netlify (ver «Publicar»).
 
+## Estado: privado hasta el lanzamiento
+
+Desde el 7-dic-2026 el repositorio es privado y el sitio no está publicado: GitHub Pages en el plan gratis solo publica repositorios públicos.
+
+- **Para verlo mientras tanto:** botón "Code" → "Download ZIP", descomprimir y abrir `index.html` en el navegador. Funciona completo porque no hay dependencias externas y todas las rutas son relativas.
+- **Para mostrarlo a terceros antes del lanzamiento:** publicar en Cloudflare Pages con Cloudflare Access (login por mail, lista de mails habilitados).
+- **El día del lanzamiento:**
+  1. Settings → General → Danger Zone → "Change repository visibility" → Public.
+  2. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
+  3. Esperar uno o dos minutos y abrir https://proyectopanalarg-glitch.github.io/Panal/
+  4. Revisar que el pie del sitio y los metadatos para compartir apunten a esa dirección.
+
 ## Qué hay en cada carpeta
 
 | Carpeta | Qué es |
