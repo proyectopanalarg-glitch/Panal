@@ -1,19 +1,14 @@
 # Sitio de Panal
 
-Sitio de Panal publicado en Netlify: <https://proyectopanal.netlify.app/>. Es la única publicación.
-El repositorio es privado y GitHub Pages queda apagado. Para publicar un cambio, se sube la carpeta del repo a Netlify (ver «Publicar»).
+Sitio de Panal publicado con GitHub Pages: <https://proyectopanalarg-glitch.github.io/Panal/>.
+El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main` se publica solo en uno o dos minutos.
 
-## Estado: privado hasta el lanzamiento
+## Estado
 
-Desde el 7-dic-2026 el repositorio es privado y el sitio no está publicado: GitHub Pages en el plan gratis solo publica repositorios públicos.
-
-- **Para verlo mientras tanto:** botón "Code" → "Download ZIP", descomprimir y abrir `index.html` en el navegador. Funciona completo porque no hay dependencias externas y todas las rutas son relativas.
-- **Para mostrarlo a terceros antes del lanzamiento:** publicar en Cloudflare Pages con Cloudflare Access (login por mail, lista de mails habilitados).
-- **El día del lanzamiento:**
-  1. Settings → General → Danger Zone → "Change repository visibility" → Public.
-  2. Settings → Pages → Source: "Deploy from a branch", rama `main`, carpeta `/ (root)`.
-  3. Esperar uno o dos minutos y abrir https://proyectopanalarg-glitch.github.io/Panal/
-  4. Revisar que el pie del sitio y los metadatos para compartir apunten a esa dirección.
+- **Repositorio:** público. Estuvo privado del 7 al 13 de diciembre de 2026; en ese tiempo el sitio no estuvo publicado.
+- **GitHub Pages:** encendido, rama `main`, carpeta `/ (root)` (Settings → Pages).
+- **Netlify:** <https://proyectopanal.netlify.app/> quedó con una versión vieja (22-nov-2026) y no se actualiza sola.
+- **Pendiente:** los metadatos para compartir (`og:url` y `og:image`) apuntan a Netlify. Si la publicación queda en GitHub Pages, hay que cambiarlos por la dirección de github.io.
 
 ## Qué hay en cada carpeta
 
@@ -29,7 +24,8 @@ Desde el 7-dic-2026 el repositorio es privado y el sitio no está publicado: Git
 | `panal.css`, `nombres.js` | Estilos comunes y nombres de las celdas (el único lugar donde se cambian). |
 | `probar/` | Página para compartir con dueños: test, escenario y recorrido de las seis áreas. Su imagen para compartir es `og/panal-probar.png`. |
 | `fuentes.md` | Todas las fuentes de datos citadas en Eslabones. |
-| `tools/` | Revisión automática del sitio. |
+| `tools/` | Revisión automática del sitio, armado para Netlify y scripts de Apps Script. |
+| `docs/` | Documentos internos (ver «Documentos internos»). |
 
 ## Reglas del contenido
 
@@ -64,11 +60,14 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 
 ## Publicar
 
-El sitio se publica en Netlify con un despliegue manual de la raíz del repo (no hay paso de compilación). Las rutas internas son relativas, así que el mismo código funciona en la raíz de Netlify y en local.
+- **GitHub Pages (publicación actual):** alcanza con que el cambio entre en `main`. No hay paso de compilación.
+- **Netlify (alternativa):** `netlify.toml` arma la carpeta `_sitio` con `tools/armar-sitio.sh`, que deja afuera `docs/`, `tools/` y el README. El sitio de Netlify no está conectado al repo: para actualizarlo hay que subir esa carpeta a mano.
+
+Las rutas internas son relativas, así que el mismo código funciona en GitHub Pages, en Netlify y en local.
 
 ## Documentos internos
 
-No se publican en el sitio (`tools/armar-sitio.sh` no los copia):
+No están enlazados desde el sitio, pero con el repo público cualquiera puede leerlos en GitHub, y GitHub Pages también los sirve por su dirección. Netlify los deja afuera (`tools/armar-sitio.sh` no los copia).
 
 - `docs/classroom/`: copias en texto de las guías del aula de IA y la plantilla de la entrega M0, tal como están en Google Docs.
 - `docs/diseno/las-seis-areas.md`: diseño del recorrido "Las seis áreas de tu empresa".
