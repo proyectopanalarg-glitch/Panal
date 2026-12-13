@@ -1,7 +1,7 @@
 # Sitio de Panal
 
-Sitio de Panal publicado con GitHub Pages en <https://proyectopanalarg-glitch.github.io/Panal/>.
-Es la única publicación: la copia vieja en Netlify se da de baja.
+Sitio de Panal publicado en Netlify: <https://proyectopanal.netlify.app/>. Es la única publicación.
+El repositorio es privado y GitHub Pages queda apagado. Para publicar un cambio, se sube la carpeta del repo a Netlify (ver «Publicar»).
 
 ## Qué hay en cada carpeta
 
@@ -49,3 +49,7 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 ## Direcciones viejas
 
 `/test/`, `/ruta/` y `/temas/...` redirigen a `eslabones/`.
+
+## Publicar
+
+El sitio se publica en Netlify con un despliegue manual de la raíz del repo (no hay paso de compilación). Las rutas internas son relativas, así que el mismo código funciona en la raíz de Netlify y en local.
