@@ -11,7 +11,7 @@ Revisa:
   4. Autores nombrados en el contenido (lista en tools/autores.txt).
   5. Dependencias externas de fuentes o librerías (Google Fonts, CDNs).
   6. Códigos de invitación de Classroom publicados.
-  7. Referencias a la publicación vieja en GitHub Pages (el sitio vive en Netlify).
+  7. Referencias a Netlify (dado de baja): el sitio vive en GitHub Pages.
   8. Que los escenarios de La Mano Escondida no guarden datos y que solo medicion.js pueda enviar
      (la apuesta anónima, con consentimiento). Leer el resultado del test sí está permitido.
 """

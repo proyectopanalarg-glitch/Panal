@@ -7,7 +7,7 @@ El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main`
 
 - **Repositorio:** público. Estuvo privado del 7 al 13 de diciembre de 2026; en ese tiempo el sitio no estuvo publicado.
 - **GitHub Pages:** encendido, rama `main`, carpeta `/ (root)` (Settings → Pages).
-- **Netlify:** no se usa. Quedó con una versión vieja (22-nov-2026) y no se actualiza.
+- **Netlify:** dado de baja el 13-dic-2026. Todo se trabaja y se publica en GitHub.
 - **Regla:** toda actualización se publica desde GitHub Pages, y los links y metadatos para compartir apuntan a `proyectopanalarg-glitch.github.io/Panal/`. `tools/revisar.py` marca cualquier referencia a Netlify.
 
 ## Qué hay en cada carpeta
@@ -24,7 +24,7 @@ El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main`
 | `panal.css`, `nombres.js` | Estilos comunes y nombres de las celdas (el único lugar donde se cambian). |
 | `probar/` | Página para compartir con dueños: test, escenario y recorrido de las seis áreas. Su imagen para compartir es `og/panal-probar.png`. |
 | `fuentes.md` | Todas las fuentes de datos citadas en Eslabones. |
-| `tools/` | Revisión automática del sitio, armado para Netlify y scripts de Apps Script. |
+| `tools/` | Revisión automática del sitio y scripts de Apps Script. |
 | `docs/` | Documentos internos (ver «Documentos internos»). |
 
 ## Reglas del contenido
@@ -62,7 +62,7 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 
 Alcanza con que el cambio entre en `main`: GitHub Pages lo publica en uno o dos minutos. No hay paso de compilación.
 
-`netlify.toml` y `tools/armar-sitio.sh` quedan solo como respaldo, sin uso. Las rutas internas son relativas, así que el sitio también funciona en local.
+Las rutas internas son relativas, así que el sitio también funciona en local.
 
 ## Documentos internos
 

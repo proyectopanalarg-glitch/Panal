@@ -6,7 +6,7 @@ const tono=c=>OSCURO&&c?`color-mix(in srgb, ${c} 45%, #fff)`:c;
 const tinte=c=>OSCURO&&c?`color-mix(in srgb, ${c} 22%, var(--papel))`:c;
 /* ===== CONFIGURACIÓN DE TRAZABILIDAD (ver guía en trazabilidad-apps-script.gs) =====
    sheetUrl: URL de la aplicación web de Google Apps Script que guarda el avance en una planilla.
-             Solo funciona si el campus se publica en un hosting propio (Netlify, GitHub Pages, etc.).
+             Solo funciona si el campus se publica en un hosting propio (como GitHub Pages).
    formUrlTemplate: link prellenado de un Formulario de Google, con los marcadores
              {nombre} {email} {empresa} {rol} {lecciones} {miel} {racha} {resumen}. Funciona en cualquier lado. */
 const CONFIG={sheetUrl:SITE.sheetUrl||"",formUrlTemplate:SITE.formUrlTemplate||""};
