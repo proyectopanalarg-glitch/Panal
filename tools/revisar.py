@@ -14,6 +14,8 @@ Revisa:
   7. Referencias a Netlify (dado de baja): el sitio vive en GitHub Pages.
   8. Que los escenarios de La Mano Escondida no guarden datos y que solo medicion.js pueda enviar
      (la apuesta anónima, con consentimiento). Leer el resultado del test sí está permitido.
+  9. Lista de publicación (tools/publicar.txt): que cada entrada exista, que no incluya carpetas
+     internas (docs/, tools/) y que ninguna página publicada enlace a algo que no se publica.
 """
 import os, re, sys
 
@@ -40,6 +42,16 @@ problemas = []
 def mal(regla, archivo, detalle):
     problemas.append(f"[{regla}] {archivo}: {detalle}")
 
+publicado = [l.strip().rstrip("/") for l in open("tools/publicar.txt", encoding="utf-8")
+             if l.strip() and not l.strip().startswith("#")]
+for x in publicado:
+    if not os.path.exists(x):
+        mal("publicación", "tools/publicar.txt", f"no existe {x}")
+    if x in ("docs", "tools", ".github", "README.md"):
+        mal("publicación", "tools/publicar.txt", f"{x} es interno y no se publica")
+def se_publica(ruta):
+    return os.path.normpath(ruta).split(os.sep)[0] in publicado
+
 autores = [l.strip() for l in open("tools/autores.txt", encoding="utf-8")
            if l.strip() and not l.startswith("#")]
 re_autores = re.compile(r"\b(" + "|".join(map(re.escape, autores)) + r")\b")
@@ -57,6 +69,8 @@ for f in sorted(archivos(".html")):
             destino = os.path.join(destino, "index.html")
         if not os.path.exists(destino):
             mal("link roto", f, u)
+        elif se_publica(f) and not se_publica(destino):
+            mal("link a algo no publicado", f, u)
     visible = texto_visible(s)
     for m in set(re_prohibidas.findall(visible)):
         mal("palabra prohibida", f, m)

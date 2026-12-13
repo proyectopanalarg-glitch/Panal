@@ -1,0 +1,17 @@
+# Lo que se publica en github.io (uno por línea: archivo o carpeta de la raíz del repo).
+# Todo lo que no figure acá queda en el repo pero NO se publica en el sitio.
+# Al crear una carpeta nueva del sitio, sumala acá; las carpetas internas (docs/, tools/) no van.
+.nojekyll
+index.html
+panal.css
+nombres.js
+fuentes.md
+assets
+campus
+eslabones
+la-mano-escondida
+og
+probar
+ruta
+temas
+test

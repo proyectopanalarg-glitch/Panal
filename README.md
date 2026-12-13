@@ -6,7 +6,7 @@ El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main`
 ## Estado
 
 - **Repositorio:** público. Estuvo privado del 7 al 13 de diciembre de 2026; en ese tiempo el sitio no estuvo publicado.
-- **GitHub Pages:** encendido, rama `main`, carpeta `/ (root)` (Settings → Pages).
+- **GitHub Pages:** encendido. Publica un proceso automático (`.github/workflows/publicar.yml`) que copia solo lo que figura en `tools/publicar.txt` (Settings → Pages → Source: "GitHub Actions").
 - **Netlify:** dado de baja el 13-dic-2026. Todo se trabaja y se publica en GitHub.
 - **Regla:** toda actualización se publica desde GitHub Pages, y los links y metadatos para compartir apuntan a `proyectopanalarg-glitch.github.io/Panal/`. `tools/revisar.py` marca cualquier referencia a Netlify.
 
@@ -60,13 +60,16 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 
 ## Publicar
 
-Alcanza con que el cambio entre en `main`: GitHub Pages lo publica en uno o dos minutos. No hay paso de compilación.
+Alcanza con que el cambio entre en `main`. El proceso `publicar.yml` corre la revisión y, si pasa, publica en uno o dos minutos.
 
+Solo se publica lo que figura en `tools/publicar.txt`. Todo lo demás queda en el repo pero fuera de github.io.
+**Al crear una carpeta nueva del sitio, hay que sumarla a esa lista**; si no, la revisión marca los links que apuntan a ella.
 Las rutas internas son relativas, así que el sitio también funciona en local.
 
 ## Documentos internos
 
-No están enlazados desde el sitio, pero con el repo público cualquiera puede leerlos en GitHub, y GitHub Pages también los sirve por su dirección.
+No se publican en github.io porque no figuran en `tools/publicar.txt`. Como el repo es público, sí se pueden leer en github.com.
+Lo que no deba verse en ningún lado tiene que guardarse fuera del repo (o en un repo privado aparte).
 
 - `docs/classroom/`: copias en texto de las guías del aula de IA y la plantilla de la entrega M0, tal como están en Google Docs.
 - `docs/diseno/las-seis-areas.md`: diseño del recorrido "Las seis áreas de tu empresa".
