@@ -7,8 +7,8 @@ El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main`
 
 - **Repositorio:** público. Estuvo privado del 7 al 13 de diciembre de 2026; en ese tiempo el sitio no estuvo publicado.
 - **GitHub Pages:** encendido, rama `main`, carpeta `/ (root)` (Settings → Pages).
-- **Netlify:** <https://proyectopanal.netlify.app/> quedó con una versión vieja (22-nov-2026) y no se actualiza sola.
-- **Pendiente:** los metadatos para compartir (`og:url` y `og:image`) apuntan a Netlify. Si la publicación queda en GitHub Pages, hay que cambiarlos por la dirección de github.io.
+- **Netlify:** no se usa. Quedó con una versión vieja (22-nov-2026) y no se actualiza.
+- **Regla:** toda actualización se publica desde GitHub Pages, y los links y metadatos para compartir apuntan a `proyectopanalarg-glitch.github.io/Panal/`. `tools/revisar.py` marca cualquier referencia a Netlify.
 
 ## Qué hay en cada carpeta
 
@@ -60,14 +60,13 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 
 ## Publicar
 
-- **GitHub Pages (publicación actual):** alcanza con que el cambio entre en `main`. No hay paso de compilación.
-- **Netlify (alternativa):** `netlify.toml` arma la carpeta `_sitio` con `tools/armar-sitio.sh`, que deja afuera `docs/`, `tools/` y el README. El sitio de Netlify no está conectado al repo: para actualizarlo hay que subir esa carpeta a mano.
+Alcanza con que el cambio entre en `main`: GitHub Pages lo publica en uno o dos minutos. No hay paso de compilación.
 
-Las rutas internas son relativas, así que el mismo código funciona en GitHub Pages, en Netlify y en local.
+`netlify.toml` y `tools/armar-sitio.sh` quedan solo como respaldo, sin uso. Las rutas internas son relativas, así que el sitio también funciona en local.
 
 ## Documentos internos
 
-No están enlazados desde el sitio, pero con el repo público cualquiera puede leerlos en GitHub, y GitHub Pages también los sirve por su dirección. Netlify los deja afuera (`tools/armar-sitio.sh` no los copia).
+No están enlazados desde el sitio, pero con el repo público cualquiera puede leerlos en GitHub, y GitHub Pages también los sirve por su dirección.
 
 - `docs/classroom/`: copias en texto de las guías del aula de IA y la plantilla de la entrega M0, tal como están en Google Docs.
 - `docs/diseno/las-seis-areas.md`: diseño del recorrido "Las seis áreas de tu empresa".

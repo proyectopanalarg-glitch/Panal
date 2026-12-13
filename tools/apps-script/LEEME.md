@@ -12,8 +12,6 @@ Copia de respaldo del proyecto de Apps Script **"Campus Panal → Classroom (scr
 | `campus-panal-classroom.gs` | "Campus Panal → Classroom". | Arma los cursos, temas y materiales de Classroom |
 | `rutas-7-y-8.gs` | RUTAS 7 y 8 | Rutas 7 y 8 del campus y utilidades de paginado |
 
-## Pendiente
-
-`ajustes.gs` todavía apunta a `proyectopanalarg-glitch.github.io` en las constantes `AULA`, `HEX` y en `IA_NIVELES`. Mientras el repo esté privado, esos links no abren. Si el sitio pasa a Netlify, hay que cambiarlos por `proyectopanal.netlify.app` en Apps Script.
+## Notas
 
 Los otros scripts del repo (`tools/devolucion-foda-classroom.gs` y `tools/medicion-apps-script.gs`) todavía no están instalados en este proyecto.

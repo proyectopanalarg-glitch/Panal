@@ -67,8 +67,8 @@ for f in sorted(archivos(".html")):
             mal("dependencia externa", f, dom)
     if re.search(r"cjc=[a-z0-9]+", s):
         mal("código de Classroom", f, "hay un link con código de invitación (cjc=)")
-    if "github.io" in s:
-        mal("Publicación", f, "referencia a la publicación vieja en GitHub Pages")
+    if "netlify.app" in s:
+        mal("Publicación", f, "referencia a Netlify: la publicación es GitHub Pages (github.io)")
 
 for f in sorted(archivos(".js")):
     s = open(f, encoding="utf-8").read()
