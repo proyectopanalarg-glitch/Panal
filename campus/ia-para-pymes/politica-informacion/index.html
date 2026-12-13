@@ -1,0 +1,324 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-t="Panal · {campus} · Política de gestión de la información">Panal · Campus · Política de gestión de la información</title><meta name="description" content="Guía y plantilla para que una Pyme arme su política de gestión de la información y de uso de IA, con lo que pide la Ley 25.326.">
+<link rel="stylesheet" href="../../../assets/fuentes/fuentes.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../../panal.css"><style>
+.toc a[aria-current="page"]{color:var(--ink);background:var(--sunk)}
+.sec ol,.sec ul{padding-left:1.3em;display:grid;gap:6px}
+.plantilla{white-space:pre-wrap;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--honey);border-radius:12px;padding:18px 20px;font-family:var(--font-data);font-size:.84rem;line-height:1.55;overflow-x:auto}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font:700 1rem inherit;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:11px 18px;background:var(--ink);color:var(--surface)}
+.nota{font-size:.88rem;color:var(--muted)}
+@media print{.brandbar,.acciones,#volver{display:none!important}}
+</style>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
+<meta property="og:title" content="Panal · Política de gestión de la información para tu Pyme"><meta property="og:description" content="Guía y plantilla de una página: información, riesgos, Ley 25.326 y uso de IA.">
+<meta property="og:url" content="https://proyectopanal.netlify.app/campus/ia-para-pymes/politica-informacion/"><meta property="og:image" content="https://proyectopanal.netlify.app/og/panal-hexagono.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3EBDD">
+<script src="../../../nombres.js" defer></script>
+<script src="../../../assets/volver.js" defer></script></head><body>
+<div class="brandbar"><div class="in"><a class="logo" href="../../../" style="text-decoration:none;color:inherit" aria-label="Panal, inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z" fill="var(--honey)"/><path d="M7.4 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M16.6 10.4l4.2 2.4v4.8l-4.2 2.4-4.2-2.4v-4.8z" fill="none" stroke="var(--ink)" stroke-width="1.6"/></svg>Panal</a><nav class="toc" aria-label="Secciones"><a href="../../../eslabones/" data-n="eslabones">Eslabones</a><a href="../../../la-mano-escondida/" data-n="manoEscondida">La Mano Escondida</a><a href="../../../campus/" data-n="campus" aria-current="page">Campus</a></nav></div></div>
+<div class="wrap">
+
+<header class="hero"><span class="serie">Panal · <a href="../../../campus/" data-n="campus" style="color:inherit">Campus</a> · <a href="../" style="color:inherit">IA para tu Pyme</a> · Recurso</span><h1>Política de gestión de la información para tu Pyme</h1>
+<p class="lede">Qué información cuida tu Pyme, de qué riesgos, quién responde y cómo usar la IA sin exponer datos. Una guía en cinco pasos y una plantilla de una página para completar y firmar.</p></header>
+
+<section class="sec"><div class="sec-h"><span class="secn">Empezar</span><h2>Para qué sirve</h2></div>
+<p>Una política de gestión de la información dice, en una página, qué información cuida tu Pyme, de qué riesgos y quién responde. No es un trámite: es lo que te permite contestar rápido cuando un cliente, un banco o un proveedor grande te pregunta cómo protegés sus datos.</p>
+<p>Esta guía toma como referencia la estructura de la <a href="https://dinatech.com.ar/politicas-de-dinatech/#gestioninformacion" target="_blank" rel="noopener">política del sistema de gestión de la información de Dinatech</a>, pensada para una empresa grande con norma ISO, y la baja a la escala de una Pyme de 5 a 50 personas.</p>
+<p>Cómo usarla:</p>
+<ol>
+<li>Leé los cinco compromisos y marcá cuáles ya cumplís.</li>
+<li>Completá el inventario de información y riesgos.</li>
+<li>Revisá qué te pide la Ley 25.326 si manejás datos de personas.</li>
+<li>Definí tus reglas para usar inteligencia artificial.</li>
+<li>Completá la plantilla final, firmala y compartila con el equipo.</li>
+</ol>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Compromisos</span><h2>Los cinco compromisos, a escala Pyme</h2></div>
+<p>La política de una empresa grande se apoya en cinco compromisos de la dirección. En una Pyme valen los mismos, con acciones que entran en una semana de trabajo.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Compromiso</th>
+<th>Qué significa en tu Pyme</th>
+<th>Primera acción concreta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conocer el contexto</td>
+<td>Saber quién espera algo de tu información: clientes, empleados, bancos, AFIP/ARCA, proveedores</td>
+<td>Listar a quién le debés confidencialidad o entrega de datos, por contrato o por ley</td>
+</tr>
+<tr>
+<td>Gestionar los riesgos</td>
+<td>Pensar qué pasaría si la información se filtra (confidencialidad), se altera (integridad) o no está cuando la necesitás (disponibilidad)</td>
+<td>Completar el inventario de la sección siguiente y marcar los tres riesgos más graves</td>
+</tr>
+<tr>
+<td>Proteger los activos</td>
+<td>Cuidar tanto lo físico (notebooks, celulares, papeles) como lo lógico (contraseñas, cuentas, archivos en la nube)</td>
+<td>Activar verificación en dos pasos en el mail y en el banco; definir quién tiene acceso a qué</td>
+</tr>
+<tr>
+<td>Cumplir la ley y los contratos</td>
+<td>Respetar la Ley 25.326 de datos personales y lo que firmaste con clientes</td>
+<td>Revisar la sección de Ley 25.326 y los contratos con cláusula de confidencialidad</td>
+</tr>
+<tr>
+<td>Mejorar de forma continua</td>
+<td>Revisar la política cuando algo cambia o falla, no solo cuando alguien la pide</td>
+<td>Fijar una fecha anual de revisión y anotar cada incidente, aunque sea chico</td>
+</tr>
+</tbody>
+</table></div>
+<p>Una diferencia importante con la empresa grande: en una Pyme no hay un área de sistemas que se ocupe. Si nadie tiene nombre y apellido como responsable, la política queda en papel.</p>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Inventario</span><h2>Inventario de información y riesgos</h2></div>
+<p>No se puede proteger lo que no está listado. Completá una fila por cada tipo de información importante; las tres primeras son ejemplos para reemplazar.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Información</th>
+<th>Dónde está</th>
+<th>Quién accede</th>
+<th>Qué pasa si se pierde o se filtra</th>
+<th>Medida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base de clientes (nombre, teléfono, mail)</td>
+<td>Planilla en Google Drive</td>
+<td>Dueño y 2 vendedores</td>
+<td>Fuga a la competencia; incumplimiento de Ley 25.326</td>
+<td>Acceso solo con cuentas de la empresa; quitar acceso a quien se va</td>
+</tr>
+<tr>
+<td>Facturación y datos bancarios</td>
+<td>Sistema contable y home banking</td>
+<td>Dueño y contador</td>
+<td>Fraude o pérdida de dinero</td>
+<td>Verificación en dos pasos; nadie comparte claves</td>
+</tr>
+<tr>
+<td>Legajos del personal</td>
+<td>Carpeta física y PDFs</td>
+<td>Dueño</td>
+<td>Exposición de datos sensibles (salud, DNI)</td>
+<td>Armario con llave; carpeta digital restringida</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Para priorizar, preguntate de cada fila: ¿cuánto me costaría un día sin esta información?, y ¿quién se perjudica si sale de la empresa? Las filas con respuesta "mucho" en las dos preguntas van primero.</p>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Ley 25.326</span><h2>Datos personales: lo que pide la Ley 25.326</h2></div>
+<p>Si tu Pyme guarda datos de personas (clientes, empleados, proveedores particulares), la Ley 25.326 te alcanza, aunque sea una planilla. La ley sigue vigente: los proyectos para reemplazarla todavía no generan obligaciones (<a href="https://lexlatin.com/entrevistas/ley-datos-personales-argentina-nuevo-proyecto-ley-estandar-rgpd" target="_blank" rel="noopener">LexLatin, julio 2026</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obligación</th>
+<th>Artículo</th>
+<th>Qué hacer en tu Pyme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pedir solo lo necesario y para un fin claro</td>
+<td>4</td>
+<td>No pedir DNI, fecha de nacimiento o domicilio si no los usás</td>
+</tr>
+<tr>
+<td>Consentimiento libre, expreso e informado</td>
+<td>5</td>
+<td>Casilla de aceptación en formularios; no tildada de antemano</td>
+</tr>
+<tr>
+<td>Informar para qué se usan los datos y quién los guarda</td>
+<td>6</td>
+<td>Un aviso corto en el formulario o el contrato, con un contacto</td>
+</tr>
+<tr>
+<td>Cuidado especial con datos sensibles (salud, religión, afiliación sindical)</td>
+<td>7</td>
+<td>No pedirlos salvo obligación legal; si los tenés, acceso mínimo</td>
+</tr>
+<tr>
+<td>Medidas de seguridad</td>
+<td>9</td>
+<td>Las del inventario: claves, accesos, copias de respaldo</td>
+</tr>
+<tr>
+<td>Deber de confidencialidad de quien trata los datos</td>
+<td>10</td>
+<td>Cláusula en contratos de empleados y proveedores</td>
+</tr>
+<tr>
+<td>Transferencias a otros países</td>
+<td>12</td>
+<td>Si usás servicios en la nube de EE.UU. (Google, Microsoft, herramientas de IA), informarlo y pedir consentimiento expreso</td>
+</tr>
+<tr>
+<td>Derecho de acceso</td>
+<td>14</td>
+<td>Responder sin costo dentro de los 10 días corridos</td>
+</tr>
+<tr>
+<td>Rectificación y supresión</td>
+<td>16</td>
+<td>Corregir o borrar dentro de los 5 días hábiles</td>
+</tr>
+<tr>
+<td>Inscripción de la base de datos</td>
+<td>21</td>
+<td>Registrar la base ante la Agencia de Acceso a la Información Pública (AAIP)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Esto es una orientación general, no asesoramiento legal: ante una duda concreta, consultá con un abogado o con la AAIP.</p>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">IA</span><h2>Uso de inteligencia artificial</h2></div>
+<p>Cada vez que alguien pega información de la empresa en una herramienta de IA, esa información sale de la empresa. Por eso el uso de IA entra en esta política.</p>
+<h3 style="margin-top:8px">Antes de incorporar IA: ¿tu empresa está lista?</h3>
+<p>En el primer episodio del podcast Dina→Next, Alejandra Pirozzo (B2B Account Manager de Dinatech) plantea si cualquier empresa puede implementar IA (<a href="https://www.instagram.com/reel/DcByM2lSpsz/" target="_blank" rel="noopener">reel en Instagram</a>). Su criterio: la primera pregunta es cómo generar valor con IA, y recién después cómo implementarla en términos de infraestructura. Para una Pyme, eso ordena la decisión en tres pasos:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Pregunta para tu Pyme</th>
+<th>Señal de que todavía no</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Valor</td>
+<td>¿Qué tarea concreta querés mejorar, para quién, y cómo vas a medir si mejoró?</td>
+<td>"Queremos usar IA" sin un problema definido ni una forma de medir el resultado</td>
+</tr>
+<tr>
+<td>2. Datos</td>
+<td>¿La información que esa tarea necesita está ordenada, en un lugar y con permisos claros?</td>
+<td>Planillas duplicadas, datos en celulares personales, nadie sabe cuál es la versión buena</td>
+</tr>
+<tr>
+<td>3. Infraestructura</td>
+<td>¿Tenés cuentas de la empresa, conexión estable y alguien que administre los accesos?</td>
+<td>Todo depende de cuentas personales o de una sola persona</td>
+</tr>
+</tbody>
+</table></div>
+<p>El orden importa: si la respuesta al paso 1 es "no sé", no conviene invertir en los pasos 2 y 3. Comprar herramientas o servicios en la nube antes de saber qué valor se busca es gastar en infraestructura sin destino.</p>
+<p>Reglas mínimas para cualquier Pyme:</p>
+<ol>
+<li><strong>Datos que no se pegan.</strong> Nunca cargar en herramientas de IA datos personales de clientes o empleados, claves, datos bancarios ni información con cláusula de confidencialidad, salvo que la herramienta esté aprobada para eso.</li>
+<li><strong>Herramientas aprobadas.</strong> Llevar una lista corta de herramientas permitidas, con la cuenta de la empresa, y revisar si usan lo que les cargás para entrenar sus modelos.</li>
+<li><strong>Revisión humana.</strong> Todo lo que genera la IA y sale de la empresa (un presupuesto, un mail a un cliente, un contrato) lo revisa una persona antes de enviarlo.</li>
+<li><strong>Decisiones sobre personas.</strong> La IA no decide sola sobre contrataciones, créditos o reclamos: puede ayudar a ordenar, pero la decisión y la responsabilidad son de una persona.</li>
+<li><strong>Transparencia.</strong> Si usás IA para atender clientes, que el cliente lo sepa.</li>
+<li><strong>Registro.</strong> Anotar para qué tareas se usa IA, para poder revisar en la próxima actualización de la política qué funcionó y qué no.</li>
+</ol>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Roles</span><h2>Roles y responsabilidades</h2></div>
+<p>En una empresa grande, la dirección responde por la política y provee capacitación y recursos. En una Pyme eso se resuelve con tres roles, que pueden recaer en dos personas.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Quién suele ser</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Responsable de la política</td>
+<td>Dueño o gerente</td>
+<td>Firma la política, aprueba herramientas de IA y responde ante clientes y la AAIP</td>
+</tr>
+<tr>
+<td>Referente operativo</td>
+<td>Administración o quien maneja las cuentas</td>
+<td>Da y quita accesos, mantiene el inventario, anota incidentes</td>
+</tr>
+<tr>
+<td>Cada integrante del equipo</td>
+<td>Todos</td>
+<td>Conoce la política, cuida sus claves y avisa si algo falla</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tres prácticas que sostienen los roles:</p>
+<ul>
+<li><strong>Capacitación de 30 minutos</strong> al ingresar y una vez por año: la política, las reglas de IA y a quién avisar.</li>
+<li><strong>Baja el mismo día:</strong> cuando alguien se va, se le quitan los accesos ese día.</li>
+<li><strong>Revisión anual</strong> de la política, o antes si hay un incidente, un cambio de sistema o una herramienta nueva.</li>
+</ul>
+<p>La política tiene que estar disponible para quien la pida: clientes, empleados o proveedores.</p>
+</section>
+
+<section class="sec"><div class="sec-h"><span class="secn">Plantilla</span><h2>Plantilla: política de una página</h2></div>
+<p>Copiá este texto, completá los corchetes y compartilo con el equipo.</p>
+<pre class="plantilla" id="plantilla"><code>POLÍTICA DE GESTIÓN DE LA INFORMACIÓN — [NOMBRE DE LA EMPRESA]
+Versión [1] · Vigente desde [fecha] · Próxima revisión [fecha]
+
+1. Propósito
+[Nombre de la empresa] protege la información de sus clientes, de su equipo
+y propia para que sea confidencial, correcta y esté disponible cuando se necesita.
+
+2. Compromisos
+- Conocemos quién espera algo de nuestra información y qué nos exige la ley.
+- Identificamos los riesgos sobre nuestra información y los reducimos.
+- Protegemos equipos, cuentas y archivos.
+- Cumplimos la Ley 25.326 y los contratos firmados.
+- Revisamos esta política cada año y después de cada incidente.
+
+3. Datos personales
+Pedimos solo los datos necesarios, informamos para qué los usamos y
+respondemos pedidos de acceso, corrección o baja en: [mail de contacto].
+
+4. Inteligencia artificial
+Usamos solo estas herramientas aprobadas: [lista].
+No cargamos en ellas datos personales, claves ni información confidencial.
+Todo lo que genera la IA y sale de la empresa lo revisa una persona.
+
+5. Responsables
+Responsable de la política: [nombre y cargo]
+Referente operativo: [nombre y cargo]
+Cada integrante del equipo cuida sus claves y avisa ante cualquier problema a: [contacto].
+
+Firma: ____________________   Aclaración: [nombre]   Fecha: [fecha]
+</code></pre>
+<div class="acciones"><button class="btn" id="copiar" type="button">Copiar la plantilla</button></div>
+</section>
+
+<p class="nota">Versión del 10/12/2026. Orientación general: no reemplaza asesoramiento legal o profesional.</p>
+<footer><span><b>Panal</b> · <span data-n="campus">Campus</span> · IA para tu Pyme · Política de gestión de la información.</span></footer>
+
+</div>
+<script>
+document.getElementById("copiar").addEventListener("click",function(){var b=this,t=document.getElementById("plantilla").innerText;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent="Copiada"},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("plantilla"));var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Seleccionada: copiala con Ctrl+C"});
+setTimeout(function(){b.textContent="Copiar la plantilla"},2500)});
+</script>
+</body></html>

@@ -65,3 +65,13 @@ El canal de contacto de Panal es <proyectopanalarg@gmail.com>. Es el que figura 
 ## Publicar
 
 El sitio se publica en Netlify con un despliegue manual de la raíz del repo (no hay paso de compilación). Las rutas internas son relativas, así que el mismo código funciona en la raíz de Netlify y en local.
+
+## Documentos internos
+
+No se publican en el sitio (`tools/armar-sitio.sh` no los copia):
+
+- `docs/classroom/`: copias en texto de las guías del aula de IA y la plantilla de la entrega M0, tal como están en Google Docs.
+- `docs/diseno/las-seis-areas.md`: diseño del recorrido "Las seis áreas de tu empresa".
+- `tools/apps-script/`: respaldo del código del proyecto de Apps Script "Campus Panal → Classroom".
+
+Las versiones que se usan son las de Google Docs, Classroom y Apps Script: si se cambia algo acá, hay que pasarlo allá.
