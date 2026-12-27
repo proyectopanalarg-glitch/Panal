@@ -12,6 +12,7 @@
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.grid3{grid-template-columns:1fr}}
 .areas{display:flex;flex-wrap:wrap;gap:6px}.areas span{font-family:var(--font-data);font-size:.76rem;background:var(--sunk);border-radius:999px;padding:3px 10px}
+.card.juego{border-left:6px solid var(--honey);padding:20px 22px}.card.juego h3{font-size:1.35rem}.card.juego .go{font-weight:700}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
 <meta property="og:title" content="Panal · La Mano Escondida"><meta property="og:description" content="Juegos para aprender decidiendo, ligados a los temas de Panal.">
@@ -25,6 +26,11 @@
 
 <header class="hero"><span class="serie">Panal · <span data-n="manoEscondida">La Mano Escondida</span></span><h1>Aprender decidiendo</h1>
 <p class="lede">Escenarios para probar decisiones sin poner en riesgo tu plata ni tu proyecto. Antes de mirar apostás qué va a pasar; después comparás y probás qué podés hacer.</p></header>
+<section class="sec destacado" aria-labelledby="dest-t"><div class="sec-h"><span class="secn">Nuevo</span><h2 id="dest-t">Elegí tu propia aventura</h2></div>
+<a class="card juego" href="tu-rubro/"><span class="tag">Juego</span><h3>Un año en tu rubro</h3>
+<p>Un año de tu comercio, tu rotisería o tu taller, contado en cuatro capítulos. Cada decisión abre otro camino, los caminos se cruzan y hay varios finales posibles. Cada capítulo trae un dato real de cámaras empresariales y organismos oficiales.</p>
+<div class="areas"><span>Comercio</span><span>Gastronomía</span><span>Taller</span><span>10 minutos</span></div><span class="go">Empezar a jugar →</span></a>
+</section>
 <section class="sec" id="empeza"><div class="sec-h"><span class="secn">Empezá por acá</span><h2 id="empeza-t">Tres para arrancar</h2></div>
 <p class="lede" id="empeza-p" style="margin-bottom:14px">Si todavía no hiciste el test del hexágono, empezá por alguno de estos. Si lo hiciste, te recomendamos los de tus dos áreas.</p>
 <div class="grid" id="empeza-g"><a class="card" href="atraso-cliente/"><span class="tag">Recomendado</span><h3>Tu cliente grande te paga tarde</h3><p>Te sigue comprando, pero te paga un mes después. ¿En qué semana se te pone roja la caja?</p><span class="go">Jugar →</span></a><a class="card" href="aguinaldo/"><span class="tag">Recomendado</span><h3>¿Llegás con el aguinaldo?</h3><p>El aguinaldo, las cargas del mes siguiente y la cobranza floja, todo junto.</p><span class="go">Jugar →</span></a><a class="card" href="vender-mas/"><span class="tag">Recomendado</span><h3>Vendés más y te quedás sin caja</h3><p>Ganás más plata y tenés menos. El crecimiento se paga antes de cobrarse.</p><span class="go">Jugar →</span></a><a class="card" href="../eslabones/test/" id="empeza-test"><span class="serie">5 minutos</span><h3>El hexágono de tu PyME</h3><p>12 situaciones. Ves cómo está tu empresa en seis frentes y cuáles son tus dos áreas para trabajar primero.</p><span class="go">Hacer el test →</span></a></div></section>
@@ -38,9 +44,6 @@
 <div class="grid"><a class="card" href="alguien-clave/"><span class="tag">Prototipo</span><h3>Se va alguien clave</h3><p>Lo caro no es reemplazarla: es lo que se pierde mientras tanto.</p><div class="areas"><span>Equipo</span></div><span class="go">Jugar →</span></a></div>
 <h3 style="margin:18px 0 10px">Cómo se decide <span class="eyebrow" style="font-weight:400">· Lo que no aparece en los números</span></h3>
 <div class="grid"><a class="card" href="temor-al-error/"><span class="tag">Prototipo</span><h3>El error que nadie quiere contar</h3><p>Lo caro no es el error: es enterarte tarde.</p><div class="areas"><span>Aprendizaje</span><span>Equipo</span></div><span class="go">Jugar →</span></a><a class="card" href="inconstancia/"><span class="tag">Prototipo</span><h3>El plan que se cae en marzo</h3><p>Lo urgente grita; lo importante espera hasta que es tarde.</p><div class="areas"><span>Rumbo</span></div><span class="go">Jugar →</span></a><a class="card" href="objetivos/"><span class="tag">Prototipo</span><h3>Cada uno tira para su lado</h3><p>Trabajar mucho no es lo mismo que ir al mismo lado.</p><div class="areas"><span>Rumbo</span><span>Equipo</span></div><span class="go">Jugar →</span></a><a class="card" href="comunicacion-clientes/"><span class="tag">Prototipo</span><h3>Tus clientes no saben lo que hacés</h3><p>Lo que no se comunica bien, para el cliente no existe.</p><div class="areas"><span>Mercado</span></div><span class="go">Jugar →</span></a><a class="card" href="clima/"><span class="tag">Prototipo</span><h3>El clima que no aparece en el balance</h3><p>El clima no se ve en los números hasta que se ve en todos.</p><div class="areas"><span>Equipo</span></div><span class="go">Jugar →</span></a></div>
-</section>
-<section class="sec"><div class="sec-h"><span class="secn">Juego con ramas</span><h2>Un año de tu empresa</h2></div>
-<div class="grid"><a class="card" href="tu-rubro/"><span class="tag">Prototipo</span><h3>Un año en tu rubro</h3><p>Elegí tu propia aventura: un año de tu comercio, rotisería o taller en cuatro capítulos. Cada decisión abre otro camino y hay varios finales. Con datos reales de cámaras y organismos oficiales.</p><div class="areas"><span>Las seis áreas</span></div><span class="go">Jugar →</span></a></div>
 </section>
 <section class="sec"><div class="sec-h"><span class="secn">En el taller</span><h2>El juego grande que viene</h2></div>
 <div class="grid"><div class="card off"><span class="tag">En construcción</span><h3 data-n="maquinaCaja">La Máquina de Caja</h3><p>Un año entero de un taller metalúrgico en 20 minutos: cotizás, fijás precios, comprás, cobrás y tratás de que la caja aguante mes a mes. Al final ves dónde se escapó la plata.</p><p class="muted">Los escenarios de arriba son el entrenamiento: cada uno es una de las cosas que te van a pasar en el taller.</p></div></div></section>
