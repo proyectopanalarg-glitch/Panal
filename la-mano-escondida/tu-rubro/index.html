@@ -170,9 +170,9 @@ Panal.juegoRamas({
    agotado:{titulo:"El almacén que depende de una sola persona",bajada:"El almacén está bien; vos, no",tono:"mal",texto:["Las ventas aguantaron, pero terminaste el año agotado. Todo pasa por vos: los pedidos, las compras, la caja. Una gripe más y el almacén se para. El próximo paso no es vender más: es que otros puedan hacer lo que hoy hacés vos."]}
   }},
  gastronomia:{
-  nombre:"Gastronomía",desc:"Una rotisería con delivery y cinco personas en la cocina.",
+  nombre:"Gastronomía",desc:"Una rotisería con delivery y tres personas trabajando.",
   titulo:"La rotisería",
-  presentacion:["Tu rotisería tiene fama en el barrio por las milanesas y el pollo al spiedo. En la cocina están Facundo, el cocinero que sabe todas las recetas, y cuatro personas más.","Los fines de semana no das abasto; de lunes a miércoles, la cocina está casi parada."],
+  presentacion:["Tu rotisería tiene fama en el barrio por las milanesas y el pollo al spiedo. Trabajan tres personas: Facundo, el cocinero que sabe todas las recetas; Joaquín, que lo ayuda en la cocina, y Brenda, que atiende el mostrador y el teléfono.","Los fines de semana no das abasto; de lunes a miércoles, la cocina está casi parada."],
   contextos:[
    {texto:"el año empieza con buena demanda y la carne con precios bastante quietos.",efectos:{}},
    {texto:"la carne sube casi todas las semanas durante el verano.",efectos:{caja:-1}}],
@@ -196,7 +196,7 @@ Panal.juegoRamas({
     dato:D.apps_dependencia,
     opciones:[
      {txt:"Aguantar con el equipo actual y apurar a todos",efectos:{equipo:-1,clientes:-1},area:"Equipo",ir:"g3ramon",
-      resultado:["Se sale del paso, pero el clima en la cocina se pone tenso. Uno de los ayudantes empieza a faltar los sábados."],
+      resultado:["Se sale del paso, pero el clima en la cocina se pone tenso. Joaquín empieza a faltar los sábados."],
       eco:{texto:"Facundo te avisó que lo llamaron de otra rotisería. Todavía no decidió.",efectos:{equipo:-1},en:1}},
      {txt:"Pausar la aplicación en las horas pico",efectos:{clientes:-1,equipo:1},area:"Rumbo",ir:"g3carne",
       resultado:["Perdés ventas del sábado a la noche, pero lo que sale, sale bien. La cocina respira y las reseñas mejoran."]}]},

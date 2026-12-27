@@ -58,8 +58,12 @@ ${pie()}`;
   function aplicar(ef){for(const k in (ef||{}))est[k]=Math.max(0,Math.min(4,est[k]+ef[k]));}
   function sumar(lista){const c={};lista.forEach(e=>{aplicar(e.efectos);for(const k in (e.efectos||{}))c[k]=(c[k]||0)+e.efectos[k]});return c;}
   function dibujarTablero(cambios){
+    // Semáforo sobre una escala de cinco puntos (tipo Likert): 1 rojo, 2 naranja, 3 amarillo, 4 verde claro, 5 verde.
     $("tablero").innerHTML=IND.map(([k,n,lab])=>{const v=est[k],d=cambios&&cambios[k]||0;
-      return `<div class="ind${d<0?" baja":d>0?" sube":""}"><span class="n">${n}</span><span class="puntos" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=v?"on":""}"></i>`).join("")}</span><span class="v">${lab[v]}${d?` <span class="flecha">${d>0?"▲":"▼"}</span>`:""}</span></div>`}).join("");
+      return `<div class="ind s${v}${d<0?" baja":d>0?" sube":""}" role="img" aria-label="${n}: ${lab[v]}, ${v+1} de 5${d?(d>0?", subió":", bajó"):""}"><span class="n">${n}</span>`+
+        `<span class="escala" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=v?"on":""}"></i>`).join("")}</span>`+
+        `<span class="v"><b>${lab[v]}</b> <span class="nivel">${v+1} de 5</span>${d?` <span class="flecha">${d>0?"▲":"▼"}</span>`:""}</span></div>`}).join("")+
+      `<p class="leyenda" aria-hidden="true">${["Crítico","Bajo","Medio","Bueno","Muy bueno"].map((t,i)=>`<span><i class="s${i}"></i>${i+1} ${t}</span>`).join("")}</p>`;
   }
   function datoHtml(d){
     if(!d)return"";if(!datos.some(x=>x.u===d.u&&x.t===d.t))datos.push(d);
