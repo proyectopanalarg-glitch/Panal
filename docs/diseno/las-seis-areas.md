@@ -144,7 +144,7 @@ Pedir el mail para sincronizar el avance es tratar datos personales y exige cons
 
 ## Pendientes
 
-Hay cuatro decisiones y cuatro tareas antes de empezar a construir; la primera decisión bloquea el pedido de mail. Las cuatro decisiones estaban en la agenda de la reunión del 13/12 con Federico: marcarlas a medida que queden resueltas. La Máquina de Caja se dio de baja el 27/12; el área Caja se apoya ahora en los escenarios de caja de La Mano Escondida y en el juego “Un año en tu rubro”.
+Hay cuatro decisiones y cuatro tareas antes de empezar a construir; la primera decisión bloquea el pedido de mail. Las cuatro decisiones estaban en la agenda de la reunión del 13/12 con Federico: marcarlas a medida que queden resueltas. El área Caja se apoya en los escenarios de caja de La Mano Escondida y en el juego “Un año en tu rubro”.
 
 **Decisiones**
 
