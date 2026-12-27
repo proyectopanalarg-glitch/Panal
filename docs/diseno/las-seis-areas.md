@@ -157,5 +157,5 @@ Hay cuatro decisiones y cuatro tareas antes de empezar a construir; la primera d
 
 - [ ] Limpiar las citas en los materiales del Classroom "Campus Panal": 12 documentos todavía nombran autores o usan la palabra prohibida (módulo 5 de análisis transaccional, 4.1, 6.3 y los kits 8.6). Los generó el script que pasa el Campus a Classroom.
 - [ ] Construir el motor único de cursos y montar este recorrido como su primer curso. Hoy “Las seis áreas” es una página aparte que no usa el motor del Campus.
-- [ ] Sumar el juego “Un año en tu rubro” al recorrido: la página de Las seis áreas enlaza los escenarios de cada área, pero todavía no el juego.
+- [x] Sumar el juego “Un año en tu rubro” al recorrido. Hecho el 27/12: el juego quedó enlazado en el área Caja y en «Y después».
 - [ ] Hacer revisar “Un año en tu rubro” por alguien de cada rubro (comercio, gastronomía y taller) y actualizar sus datos cuando salgan informes nuevos de CAME, ADIMRA, INDEC y BCRA.
