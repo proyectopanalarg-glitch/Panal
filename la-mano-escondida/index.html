@@ -13,7 +13,7 @@
 @media (max-width:760px){.grid3{grid-template-columns:1fr}}
 .areas{display:flex;flex-wrap:wrap;gap:6px}.areas span{font-family:var(--font-data);font-size:.76rem;background:var(--sunk);border-radius:999px;padding:3px 10px}
 .card.juego{border-left:6px solid var(--honey);padding:20px 22px}.card.juego h3{font-size:1.35rem}.card.juego .go{font-weight:700}
-#empeza-g{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#empeza-g .card{padding:12px 14px;gap:5px;border-radius:12px}#empeza-g .card h3{font-size:1rem;line-height:1.25}#empeza-g .card p{font-size:.84rem;line-height:1.4}#empeza-g .tag,#empeza-g .serie{font-size:.64rem}#empeza-g .go{font-size:.8rem}#empeza .lede{font-size:1rem}@media (max-width:900px){#empeza-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 #escenarios .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}#escenarios .card{padding:12px 14px;gap:5px;border-radius:12px}#escenarios .card h3{font-size:1rem;line-height:1.25}#escenarios .card p{font-size:.84rem;line-height:1.4}#escenarios .tag{font-size:.64rem}#escenarios .areas span{font-size:.68rem;padding:2px 8px}#escenarios .go{font-size:.8rem}#escenarios .lede{font-size:1rem}#escenarios h3[style]{margin:14px 0 8px!important;font-size:1.05rem}@media (max-width:900px){#escenarios .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
@@ -33,9 +33,6 @@
 <p>Elegís el rubro de tu empresa (comercio, gastronomía o taller) y atravesás un año contado en cuatro capítulos. Cada decisión abre otro camino, los caminos se cruzan y hay varios finales posibles. Cada capítulo trae un dato real de cámaras empresariales y organismos oficiales.</p>
 <span class="go">Te lleva menos de 10 minutos →</span></a>
 </section>
-<section class="sec" id="empeza"><div class="sec-h"><span class="secn">Empezá por acá</span><h2 id="empeza-t">Tres para arrancar</h2></div>
-<p class="lede" id="empeza-p" style="margin-bottom:14px">Si todavía no hiciste el test del hexágono, empezá por alguno de estos. Si lo hiciste, te recomendamos los de tus dos áreas.</p>
-<div class="grid" id="empeza-g"><a class="card" href="atraso-cliente/"><span class="tag">Recomendado</span><h3>Tu cliente grande te paga tarde</h3><p>Te sigue comprando, pero te paga un mes después. ¿En qué semana se te pone roja la caja?</p><span class="go">Jugar →</span></a><a class="card" href="aguinaldo/"><span class="tag">Recomendado</span><h3>¿Llegás con el aguinaldo?</h3><p>El aguinaldo, las cargas del mes siguiente y la cobranza floja, todo junto.</p><span class="go">Jugar →</span></a><a class="card" href="vender-mas/"><span class="tag">Recomendado</span><h3>Vendés más y te quedás sin caja</h3><p>Ganás más plata y tenés menos. El crecimiento se paga antes de cobrarse.</p><span class="go">Jugar →</span></a><a class="card" href="../eslabones/test/" id="empeza-test"><span class="serie">5 minutos</span><h3>El hexágono de tu PyME</h3><p>12 situaciones. Ves cómo está tu empresa en seis frentes y cuáles son tus dos áreas para trabajar primero.</p><span class="go">Hacer el test →</span></a></div></section>
 <section class="sec" id="escenarios"><div class="sec-h"><span class="secn">Escenarios</span><h2>Probá con tus números</h2></div>
 <p class="lede" style="margin-bottom:14px">Situaciones que cualquier PyME vive tarde o temprano. Cargás tus números o te describís, apostás qué va a pasar antes de mirar, y después probás qué podés hacer. Todo queda en tu navegador.</p>
 <h3 style="margin:18px 0 10px">Caja <span class="eyebrow" style="font-weight:400">· Que la plata alcance</span></h3>
@@ -49,23 +46,4 @@
 </section>
 <footer><span><b>Panal</b> · <span data-n="manoEscondida">La Mano Escondida</span>. Simulaciones educativas con números aproximados.</span></footer>
 
-</div><script>
-/* Si el test del hexágono se hizo en este navegador, recomienda los escenarios de las dos áreas. Solo lee: no guarda ni envía nada. */
-(function(){
- var NOM=["Rumbo","Caja","Mercado","Equipo","Aprendizaje","Contexto"];
- var REC=[["inconstancia","El plan que se cae en marzo","Lo urgente grita; lo importante espera hasta que es tarde."],
-  ["atraso-cliente","Tu cliente grande te paga tarde","Te sigue comprando, pero te paga un mes después. ¿En qué semana se te pone roja la caja?"],
-  ["mejor-cliente","Se va tu mejor cliente","Ya no es un atraso: se fue. ¿Cuánto aguanta tu estructura sin él?"],
-  ["alguien-clave","Se va alguien clave","Lo caro no es reemplazarla: es lo que se pierde mientras tanto."],
-  ["temor-al-error","El error que nadie quiere contar","Lo caro no es el error: es enterarte tarde."],
-  ["inflacion-lista","La inflación con tu lista quieta","Cuánto de tu ganancia se pierde entre una actualización y la siguiente."]];
- var H=null;try{H=JSON.parse(localStorage.getItem("panal_hexagono_resultado_v1")||"null")}catch(e){}
- if(!H||!Array.isArray(H.low)||H.low.length!==2)return;
- document.getElementById("empeza-t").textContent="Para tus dos áreas: "+NOM[H.low[0]]+" y "+NOM[H.low[1]];
- document.getElementById("empeza-p").innerHTML="Según tu test del hexágono, estos son los escenarios para empezar. Para trabajar cada área completa, seguí <a href=\"../campus/seis-areas/\">Las seis áreas de tu empresa</a>.";
- var g=document.getElementById("empeza-g");
- g.innerHTML=H.low.map(function(i){var r=REC[i];return '<a class="card" href="'+r[0]+'/"><span class="tag">'+NOM[i]+'</span><h3>'+r[1]+'</h3><p>'+r[2]+'</p><span class="go">Jugar →</span></a>'}).join("")+
-  '<a class="card" href="../campus/seis-areas/"><span class="serie">Recorrido</span><h3>Las seis áreas de tu empresa</h3><p>Cada área con su pregunta, un ejercicio con tus números y lo que podés jugar, leer y estudiar.</p><span class="go">Ir al recorrido →</span></a>';
-})();
-</script>
-</body></html>
+</div></body></html>
