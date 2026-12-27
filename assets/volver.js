@@ -13,6 +13,9 @@
   // Raíz del sitio = carpeta que contiene /assets/ (sirve igual en GitHub Pages y en local).
   var RAIZ = (function () { try { return new URL("../", document.currentScript.src).href; } catch (e) { return null; } })();
 
+  // Menú desplegable del logo (assets/menu.js), en todas las páginas que cargan este archivo.
+  if (RAIZ && !window.__panalMenu) { var m = document.createElement("script"); m.src = RAIZ + "assets/menu.js"; m.defer = true; document.head.appendChild(m); }
+
   function vieneDePanal() {
     var r = document.referrer;
     return !!(RAIZ && r && history.length > 1 && r.indexOf(RAIZ) === 0 && r !== location.href);
