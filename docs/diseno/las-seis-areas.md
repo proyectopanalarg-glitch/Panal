@@ -30,7 +30,7 @@ Las 16 causas quedan repartidas en cinco áreas y una transversal; Equipo tiene 
 | Área | Causas (uso interno) | Qué implica para el diseño |
 | --- | --- | --- |
 | Rumbo | Inconstancia de la dirección · objetivos poco claros · planeamiento inadecuado o inexistente | Ejercicio de prioridades: qué se abandonó en el último año y por qué |
-| Caja | Buenos márgenes que tapan ineficiencias · falta de controles · falta de información del negocio · financiación inadecuada | Se apoya en La Máquina de Caja y en números del propio participante |
+| Caja | Buenos márgenes que tapan ineficiencias · falta de controles · falta de información del negocio · financiación inadecuada | Se apoya en los escenarios de caja de La Mano Escondida y en números del propio participante |
 | Mercado | Mala lectura del mercado · mala comunicación con los clientes · oportunidades perdidas cuando todo va bien | La comunicación de esta área es hacia afuera, con clientes, no dentro del equipo |
 | Equipo | Clima interno | La lista se queda corta: la estación se arma con evidencia propia (sección Equipo) |
 | Aprendizaje | Recetas obsoletas · temor a reconocer errores · confundir lo subjetivo con lo objetivo · falta de asesoramiento externo | Conecta con el módulo 4 de IA (verificar y decidir) |
