@@ -1,4 +1,4 @@
-<!-- Documento interno de diseño, no se publica en el sitio. Copia del Claude Doc "Las seis áreas de tu empresa: diseño del recorrido" (https://claude.ai/artifact/EQmRMy7nVfF8guieJx1RTQ), exportada el 13/12/2026. El diagrama de estructura no se exporta como texto. -->
+<!-- Documento interno de diseño, no se publica en el sitio. Copia del Claude Doc "Las seis áreas de tu empresa: diseño del recorrido" (https://claude.ai/artifact/EQmRMy7nVfF8guieJx1RTQ), exportada el 27/12/2026. El diagrama de estructura no se exporta como texto. -->
 
 # Las seis áreas de tu empresa: diseño del recorrido
 
@@ -19,7 +19,14 @@ Versión del 7/12/2026 · Matías
 
 El participante empieza imaginando que su empresa cerró, ubica esas causas en el hexágono y las compara con lo que dijo su test. Las estaciones se recorren en el orden que marca esa brecha, empezando por el área con más distancia.
 
-*(Diagrama: estructura del recorrido · 5 pasos, 6 estaciones. Se ve en el documento original.)*
+*Diagram: La brecha entre el pre-mortem y el test ordena el recorrido (estructura del recorrido · 5 pasos, 6 estaciones)*
+
+1\. Pre-mortem · Es 2028 y la empresa cerró\
+2\. Ubicar en el hexágono · Cada causa va a un área\
+3\. Comparar con el test · La brecha es el diagnóstico\
+4\. Seis estaciones, en el orden que marca la brecha · Rumbo · Caja · Mercado · Equipo · Aprendizaje · Contexto · vacía a propósito: consigna de escritura\
+5\. Cierre · Pre-mortem de nuevo y plan de tres prioridades\
+se compara con el pre-mortem inicial
 
 El pre-mortem de entrada no muestra la lista de causas del libro de referencia: el participante escribe las suyas y después las asigna a un área. La comparación necesita el resultado del test, que hoy se guarda en el navegador con la clave del hexágono; por eso el recorrido vive en el mismo sitio y lee esa clave. Si el participante cambió de computadora, el recorrido le pide rehacer el test.
 
@@ -137,7 +144,7 @@ Pedir el mail para sincronizar el avance es tratar datos personales y exige cons
 
 ## Pendientes
 
-Hay cuatro decisiones y tres tareas antes de empezar a construir; la primera decisión bloquea el pedido de mail.
+Hay cuatro decisiones y cuatro tareas antes de empezar a construir; la primera decisión bloquea el pedido de mail. Las cuatro decisiones estaban en la agenda de la reunión del 13/12 con Federico: marcarlas a medida que queden resueltas. La Máquina de Caja se dio de baja el 27/12; el área Caja se apoya ahora en los escenarios de caja de La Mano Escondida y en el juego “Un año en tu rubro”.
 
 **Decisiones**
 
@@ -149,4 +156,6 @@ Hay cuatro decisiones y tres tareas antes de empezar a construir; la primera dec
 **Tareas**
 
 - [ ] Limpiar las citas en los materiales del Classroom "Campus Panal": 12 documentos todavía nombran autores o usan la palabra prohibida (módulo 5 de análisis transaccional, 4.1, 6.3 y los kits 8.6). Los generó el script que pasa el Campus a Classroom.
-- [ ] Construir el motor único de cursos y montar este recorrido como su primer curso.
+- [ ] Construir el motor único de cursos y montar este recorrido como su primer curso. Hoy “Las seis áreas” es una página aparte que no usa el motor del Campus.
+- [ ] Sumar el juego “Un año en tu rubro” al recorrido: la página de Las seis áreas enlaza los escenarios de cada área, pero todavía no el juego.
+- [ ] Hacer revisar “Un año en tu rubro” por alguien de cada rubro (comercio, gastronomía y taller) y actualizar sus datos cuando salgan informes nuevos de CAME, ADIMRA, INDEC y BCRA.
