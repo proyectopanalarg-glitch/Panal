@@ -12,6 +12,17 @@
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.grid3{grid-template-columns:1fr}}
 .areas{display:flex;flex-wrap:wrap;gap:6px}.areas span{font-family:var(--font-data);font-size:.76rem;background:var(--sunk);border-radius:999px;padding:3px 10px}
+.pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;counter-reset:p}
+.pasos a{display:grid;gap:4px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink);counter-increment:p}
+.pasos a:hover{border-color:var(--honey)}
+.pasos a::before{content:counter(p);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--honey);color:var(--surface);font-family:var(--font-data);font-weight:700;font-size:.85rem}
+.pasos b{font-family:var(--font-display);font-size:1rem}.pasos span{font-size:.85rem;color:var(--muted)}
+.recorridos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.recorridos .card{border-top:4px solid var(--honey);padding:14px 16px;gap:6px;display:flex;flex-direction:column}.recorridos .card .go{margin-top:auto;padding-top:4px}
+.recorridos .card h3{font-size:1.1rem;line-height:1.25}.recorridos .card p{font-size:.9rem}
+.meta{font-family:var(--font-data);font-size:.72rem;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.recorridos .areas span{font-size:.68rem;padding:2px 8px}
+@media (max-width:860px){.pasos,.recorridos{grid-template-columns:1fr}}
 </style>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
 <meta property="og:title" content="Panal · Campus"><meta property="og:description" content="Recorridos de capacitación para aprender a tu ritmo.">
@@ -24,15 +35,24 @@
 <div class="wrap">
 
 <header class="hero"><span class="serie">Panal · <span data-n="campus">Campus</span></span><h1>Recorridos para aprender a tu ritmo</h1>
-<p class="lede">Cada recorrido junta lo que se trabaja en las celdas de Panal en un orden pensado para avanzar paso a paso.</p></header>
-<section class="sec"><div class="sec-h"><span class="secn">Recorridos</span><h2>Recorridos disponibles</h2></div>
-<a class="card" href="../campus/ia-para-pymes/"><span class="tag" style="color:var(--honey);border-color:var(--honey)">Disponible</span><h3>IA para tu Pyme</h3><p>Tres niveles de 20 horas, a tu ritmo, para usar la IA con criterio en tu empresa y llegar a un asistente propio que corre en tu computadora.</p>
-<div class="areas"><span>Inicial</span><span>Intermedio</span><span>Avanzado</span></div><span class="go">Ver el recorrido →</span></a>
-<a class="card" href="../campus/habilidades/"><span class="tag" style="color:var(--honey);border-color:var(--honey)">Disponible</span><h3>Habilidades para tu equipo</h3><p>Lecciones de 5 a 7 minutos para todo el equipo: cultura y onboarding, comunicación, liderazgo, autogestión, análisis transaccional en la empresa familiar y una ruta para dueños sobre cómo profesionalizar la gestión.</p>
-<div class="areas"><span>Cultura</span><span>Comunicación</span><span>Liderazgo</span><span>Autogestión</span><span>Empresa familiar</span></div><span class="go">Empezar ahora →</span></a>
-<a class="card" href="seis-areas/"><span class="tag" style="color:var(--honey);border-color:var(--honey)">Disponible</span><h3>Las seis áreas de tu empresa</h3><p>Un recorrido por los seis frentes del hexágono, uno por vez, con ejercicios para hacer con los números de tu empresa.</p>
+<p class="lede">Tres recorridos para dueños, gerentes y equipos de PyMEs. Arrancás por donde más te hace falta y avanzás cuando tenés tiempo.</p></header>
+
+<section class="sec" aria-labelledby="t-empezar"><div class="sec-h"><span class="secn">Por dónde empezar</span><h2 id="t-empezar">Tres pasos</h2></div>
+<div class="pasos">
+<a href="../eslabones/test/"><b>Hacé el test del hexágono</b><span>5 minutos, sin registrarte. Te dice cuáles son tus dos áreas a trabajar primero.</span></a>
+<a href="seis-areas/"><b>Trabajá tus dos áreas</b><span>En Las seis áreas de tu empresa, con ejercicios sobre tus propios números.</span></a>
+<a href="habilidades/"><b>Sumá a tu equipo y a la IA</b><span>Lecciones cortas para todo el equipo y tres niveles para usar la IA con criterio.</span></a>
+</div></section>
+
+<section class="sec" aria-labelledby="t-rec"><div class="sec-h"><span class="secn">Recorridos</span><h2 id="t-rec">Los tres recorridos</h2></div>
+<div class="recorridos">
+<a class="card" href="seis-areas/"><span class="meta">Dueños · 6 áreas</span><h3>Las seis áreas de tu empresa</h3><p>Los seis frentes del hexágono, uno por vez y a tu ritmo, con ejercicios para hacer con los números de tu empresa.</p>
 <div class="areas"><span>Rumbo</span><span>Caja</span><span>Mercado</span><span>Equipo</span><span>Aprendizaje</span><span>Contexto</span></div><span class="go">Empezar el recorrido →</span></a>
-<p>Para arrancar ya, <a href="../eslabones/test/">hacé el test del hexágono</a>: te dice cuáles son tus dos áreas a trabajar primero.</p></section>
+<a class="card" href="habilidades/"><span class="meta">Todo el equipo · 5 a 7 min</span><h3>Habilidades para tu equipo</h3><p>Lecciones de 5 a 7 minutos: cultura y onboarding, comunicación, liderazgo, autogestión, empresa familiar y una ruta para dueños sobre cómo profesionalizar la gestión.</p>
+<div class="areas"><span>Cultura</span><span>Comunicación</span><span>Liderazgo</span><span>Autogestión</span><span>Empresa familiar</span></div><span class="go">Empezar ahora →</span></a>
+<a class="card" href="ia-para-pymes/"><span class="meta">Dueños y gerentes · 3 niveles</span><h3>IA para tu Pyme</h3><p>Tres niveles de 20 horas para usar la IA con criterio en tu empresa, cuidando los datos, hasta llegar a un asistente propio que corre en tu computadora.</p>
+<div class="areas"><span>Inicial</span><span>Intermedio</span><span>Avanzado</span></div><span class="go">Ver el recorrido →</span></a>
+</div></section>
 <footer><span><b>Panal</b> · <span data-n="campus">Campus</span>.</span></footer>
 
 </div></body></html>
