@@ -150,4 +150,3 @@ Hay cuatro decisiones y tres tareas antes de empezar a construir; la primera dec
 
 - [ ] Limpiar las citas en los materiales del Classroom "Campus Panal": 12 documentos todavía nombran autores o usan la palabra prohibida (módulo 5 de análisis transaccional, 4.1, 6.3 y los kits 8.6). Los generó el script que pasa el Campus a Classroom.
 - [ ] Construir el motor único de cursos y montar este recorrido como su primer curso.
-- [ ] Agregar la consigna de pre-mortem a La Máquina de Caja después de probarla en este recorrido.

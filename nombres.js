@@ -4,8 +4,7 @@
 window.PANAL_NOMBRES = {
   eslabones: "Eslabones",
   manoEscondida: "La Mano Escondida",
-  campus: "Campus",
-  maquinaCaja: "La Máquina de Caja"
+  campus: "Campus"
 };
 (function () {
   var N = window.PANAL_NOMBRES;
