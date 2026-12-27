@@ -1,9 +1,9 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panal · La Mano Escondida · ¿Llegás con el aguinaldo?</title>
-<meta name="description" content="Simulá cómo te queda la caja con el aguinaldo, las cargas sociales y la cobranza floja de las fiestas. Todo se calcula en tu navegador.">
+<meta name="description" content="Simulá cómo te queda la caja con el aguinaldo, las cargas sociales y una cobranza más floja. Todo se calcula en tu navegador.">
 <link rel="stylesheet" href="../../assets/fuentes/fuentes.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l4.2 2.4v4.8L12 12.1 7.8 9.7V4.9z' fill='%23b87503'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.69 9.87 15.69 14.13 12.00 16.27 8.31 14.13 8.31 9.87 12.00 7.73z' fill='%23b87503'/%3E%3Cpath d='M23.60 9.87 23.60 14.13 19.91 16.27 16.21 14.13 16.21 9.87 19.91 7.73zM19.65 16.71 19.65 20.98 15.95 23.11 12.26 20.98 12.26 16.71 15.95 14.58zM11.74 16.71 11.74 20.98 8.05 23.11 4.35 20.98 4.35 16.71 8.05 14.58zM7.79 9.87 7.79 14.13 4.09 16.27 0.40 14.13 0.40 9.87 4.09 7.73zM11.74 3.02 11.74 7.29 8.05 9.42 4.35 7.29 4.35 3.02 8.05 0.89zM19.65 3.02 19.65 7.29 15.95 9.42 12.26 7.29 12.26 3.02 15.95 0.89z' fill='%232b1d14'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../../panal.css">
 <link rel="stylesheet" href="../motor/motor.css">
 <script src="../../assets/volver.js" defer></script></head><body>
@@ -100,14 +100,14 @@ Panal.escenario({
       `<p>Apostaste a que quedaba ${CTXT[+ap]} y queda ${CTXT[c]}. ${msj}</p>`},
   kpis:(d,r)=>[[money(r.neto),`de aguinaldo neto, el ${largo(CAL.sac)}`],[money(r.cargas),`de cargas, alrededor del ${largo(CAL.cargas)}`],[money(r.perdidos),"que cobrás más tarde por el período flojo"]],
   porque:(d,r)=>{const w=CAL.sem[r.iMin],P=[];
-    if(r.iMin>CAL.iSac)P.push(`<p><b>La semana más dura no es la del aguinaldo.</b> Es la del ${largo(w.ini)}: para entonces ya pagaste el aguinaldo, te vienen las cargas y llevás varias semanas cobrando menos. La mayoría mira el ${largo(CAL.sac)} y se olvida del mes siguiente.</p>`);
+    if(r.iMin>CAL.iSac)P.push(`<p><b>La semana más dura no es la del aguinaldo.</b> Es la del ${largo(w.ini)}: para entonces ya pagaste el aguinaldo${r.iMin>=CAL.iCar?" y las cargas":" y todavía te faltan las cargas"}${r.perdidos>0?", y llevás varias semanas cobrando menos":""}. La mayoría mira el ${largo(CAL.sac)} y se olvida del mes siguiente.</p>`);
     else P.push(`<p><b>La semana más dura es la del aguinaldo.</b> Ahí se junta el pago con la cobranza normal de la semana, sin colchón.</p>`);
     P.push(`<p>Para el próximo aguinaldo, apartar ${money(r.bruto*(1+d.contrib)/6)} por mes alcanza para cubrirlo entero, cargas incluidas. No es plata extra: es la misma, pagada de a poco.</p>`);
     return P.join("")},
   tabla:{columnas:["Semana del","Tu caja","Sin aguinaldo"],fila:i=>{const s=CAL.sem[i];return `${cortoF(s.ini)}${i===CAL.iSac?" · aguinaldo":""}${i===CAL.iCar?" · cargas":""}${s.flojo?" · flojo":""}`}},
   introPalancas:"Pagar el aguinaldo fuera de fecha no es una opción: es una obligación con fecha fija. Lo que sí podés mover es todo lo demás.",
   palancas:[
-    {id:"l1",titulo:"Ofrecer descuento por pronto pago",desc:"Parte de los clientes que te iban a pagar después de las fiestas te pagan en fecha, a cambio de un descuento.",opt:"Acepta {adel} de esos cobros, con {dto} de descuento",opts:[{id:"adel",valor:40},{id:"dto",valor:5}]},
+    {id:"l1",titulo:"Ofrecer descuento por pronto pago",desc:`Parte de los clientes que te iban a pagar ${CAL.dic?"después de las fiestas":"más tarde"} te pagan en fecha, a cambio de un descuento.`,opt:"Acepta {adel} de esos cobros, con {dto} de descuento",opts:[{id:"adel",valor:40},{id:"dto",valor:5}]},
     {id:"l2",titulo:"Postergar compras de mercadería",desc:"Comprás menos durante el período flojo y reponés después. Sirve si tenés stock; si no, te quedás sin qué vender.",opt:"Parte de tus pagos que son compras {comp}, recortadas a la mitad",opts:[{id:"comp",valor:40}]},
     {id:"l3",titulo:"Usar el descubierto del banco",desc:"Cubrís el rojo con el acuerdo de giro en descubierto. Es caro, pero dura pocas semanas.",opt:"Tasa {tasa} por mes",opts:[{id:"tasa",valor:5}]}
   ],
@@ -116,10 +116,11 @@ Panal.escenario({
     :pal.descubierto?`<span class="big">Cubrís el rojo con el descubierto.</span><p>Necesitás un acuerdo de al menos ${money(-r.min)} y te cuesta unos ${money(r.intereses)} de intereses.</p>`
     :`<span class="big neg">Igual te faltan ${money(-r.min)} en la semana del ${largo(CAL.sem[r.iMin].ini)}.</span>`,
   lectura:(d,r,pal)=>{const L=[];
-    if(pal.adelanto)L.push(`<p><b>El pronto pago</b> te cuesta ${money(r.costoDto)}. Sale caro si lo comparás con tu margen, pero barato si lo comparás con el descubierto. Funciona solo con clientes que tienen la plata y quieren usarla.</p>`);
-    if(pal.compras)L.push(`<p><b>Postergar compras</b> te da ${money(r.ahorro)} de aire en el período flojo, pero los tenés que reponer apenas termina. Si te quedás sin stock en enero, perdés ventas.</p>`);
+    if(pal.adelanto&&!(r.perdidos>0))L.push(`<p><b>El pronto pago</b> no cambia nada acá: cargaste que tu cobranza no baja, así que no hay cobros para adelantar.</p>`);
+    else if(pal.adelanto)L.push(`<p><b>El pronto pago</b> te cuesta ${money(r.costoDto)}. Sale caro si lo comparás con tu margen, pero barato si lo comparás con el descubierto. Funciona solo con clientes que tienen la plata y quieren usarla.</p>`);
+    if(pal.compras)L.push(`<p><b>Postergar compras</b> te da ${money(r.ahorro)} de aire en el período flojo, pero los tenés que reponer apenas termina. Si te quedás sin stock${CAL.dic?" en enero":""}, perdés ventas.</p>`);
     if(pal.descubierto)L.push(`<p><b>El descubierto</b> es la palanca más cara, pero la más rápida. Sirve para pocas semanas. Si lo necesitás todos los años en la misma fecha, el problema no es financiero: es que no se apartó la plata durante el semestre.</p>`);
-    L.push(`<p><b>La pregunta de fondo:</b> el aguinaldo tiene fecha fija desde hace décadas. Si cada diciembre es una sorpresa, lo que falta no es plata sino un flujo de fondos que mire más allá del mes.</p>`);
+    L.push(`<p><b>La pregunta de fondo:</b> el aguinaldo tiene fecha fija desde hace décadas. Si cada ${CAL.dic?"diciembre":"junio"} es una sorpresa, lo que falta no es plata sino un flujo de fondos que mire más allá del mes.</p>`);
     return L.join("")},
   enlaces:[["../atraso-cliente/","Escenario 1: tu cliente grande te paga tarde"]],
   pie:"Simulación educativa con números aproximados: no reemplaza un flujo de fondos con los datos reales de tu empresa ni la liquidación de tu estudio contable.",
