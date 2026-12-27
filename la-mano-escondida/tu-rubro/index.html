@@ -1,0 +1,208 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Panal · La Mano Escondida · Un año en tu rubro</title>
+<meta name="description" content="Elegís el rubro de tu empresa y tomás tres decisiones encadenadas a lo largo de un año. Cada elección abre otro camino. Todo queda en tu navegador.">
+<link rel="stylesheet" href="../../assets/fuentes/fuentes.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.69 9.87 15.69 14.13 12.00 16.27 8.31 14.13 8.31 9.87 12.00 7.73z' fill='%23b87503'/%3E%3Cpath d='M23.60 9.87 23.60 14.13 19.91 16.27 16.21 14.13 16.21 9.87 19.91 7.73zM19.65 16.71 19.65 20.98 15.95 23.11 12.26 20.98 12.26 16.71 15.95 14.58zM11.74 16.71 11.74 20.98 8.05 23.11 4.35 20.98 4.35 16.71 8.05 14.58zM7.79 9.87 7.79 14.13 4.09 16.27 0.40 14.13 0.40 9.87 4.09 7.73zM11.74 3.02 11.74 7.29 8.05 9.42 4.35 7.29 4.35 3.02 8.05 0.89zM19.65 3.02 19.65 7.29 15.95 9.42 12.26 7.29 12.26 3.02 15.95 0.89z' fill='%232b1d14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../panal.css">
+<link rel="stylesheet" href="../motor/motor.css">
+<link rel="stylesheet" href="../motor/decision.css">
+<link rel="stylesheet" href="../motor/ramas.css">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Panal">
+<meta property="og:title" content="Panal · Un año en tu rubro"><meta property="og:description" content="Tres decisiones encadenadas en un año de tu empresa. Cada elección abre otro camino.">
+<meta property="og:url" content="https://proyectopanalarg-glitch.github.io/Panal/la-mano-escondida/tu-rubro/"><meta property="og:image" content="https://proyectopanalarg-glitch.github.io/Panal/og/panal-hexagono.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#F3EBDD">
+<script src="../../assets/volver.js" defer></script></head><body>
+<div class="wrap" id="app"><noscript><p style="padding:24px 0">Este juego necesita JavaScript activado en el navegador.</p></noscript></div>
+<script src="../motor/ramas.js"></script>
+<script>
+(function(){
+"use strict";
+/* Contenido del juego. Reglas: consecuencias cualitativas (sin cifras ni porcentajes inventados),
+   ninguna opción sugiere incumplir obligaciones legales, sin autores ni palabras prohibidas.
+   efectos: cambian los indicadores caja, clientes, equipo y tiempo (de -2 a +2).
+   eco: una consecuencia que aparece más adelante (en: cuántas decisiones después; fin: al cierre). */
+Panal.juegoRamas({
+ serie:"Juego con ramas",
+ titulo:"Un año en tu rubro",
+ lede:"Elegís el rubro de tu empresa y atravesás un año con tres decisiones. Cada elección abre otro camino, y algunas cosas que hacés hoy vuelven más adelante.",
+ introRubros:"Elegí el que más se parezca al tuyo. Las situaciones son las de cualquier PyME del rubro; los nombres son inventados.",
+ decisiones:3,
+ lectura:"Ninguna decisión es buena o mala sola: depende de lo que viene después. Fijate qué indicador cuidaste y cuál dejaste para más adelante. Si jugás otro camino vas a ver que lo que cuesta hoy a veces es lo que te salva en el cierre.",
+ rubros:{
+
+ comercio:{
+  nombre:"Comercio",desc:"Un almacén de barrio con dos personas atendiendo.",
+  titulo:"El almacén de la esquina",
+  presentacion:"Tenés un almacén de barrio con dos empleadas, Marta y Luciana. Clientes de años, buena ubicación y la caja siempre un poco justa.",
+  contextos:[
+   {texto:"Arranca el año con ventas parejas y proveedores que mantienen los plazos de pago.",efectos:{}},
+   {texto:"Arranca el año con los proveedores acortando plazos: ahora quieren cobrar antes.",efectos:{caja:-1}}],
+  inicio:"c1",
+  cierres:{caja:"Revisá en qué semanas del mes se te junta todo: ahí está la palanca.",clientes:"Los clientes no se van de golpe: dejan de venir de a uno.",equipo:"Cuando el equipo se cansa, lo primero que se nota es la atención.",tiempo:"Si todo pasa por vos, no queda tiempo para pensar el próximo paso."},
+  escenas:{
+   c1:{titulo:"Abre una cadena a tres cuadras",texto:"Una cadena de supermercados abre una sucursal cerca, con precios más bajos en lo básico. Algunos clientes ya te lo comentaron.",
+    opciones:[
+     {txt:"Bajar precios en lo básico para no perder clientes",efectos:{caja:-1,clientes:1},area:"Mercado",ir:"c2a",
+      resultado:"Los clientes de siempre se quedan, pero cada venta deja menos. La cadena puede sostener esos precios más tiempo que vos.",
+      eco:{texto:"Parte de los clientes que vinieron por precio se fueron con la primera oferta de la cadena.",efectos:{clientes:-1},en:2}},
+     {txt:"Diferenciarte: pedidos por WhatsApp y envío en el barrio",efectos:{clientes:1,tiempo:-1},area:"Mercado",ir:"c2b",
+      resultado:"A los clientes les encanta: la cadena no te trae el pedido a la puerta. Pero alguien tiene que contestar los mensajes."}]},
+   c2a:{titulo:"Aumenta el proveedor principal",texto:"Tu proveedor principal te avisa un aumento para el mes que viene. Con los precios que bajaste, el margen ya venía apretado.",
+    opciones:[
+     {txt:"Absorberlo unas semanas más, para no espantar a nadie",efectos:{caja:-1},area:"Caja",ir:"c3a1",
+      resultado:"Nadie nota nada en el mostrador. En la caja sí: cada semana hay un poco menos para reponer."},
+     {txt:"Trasladarlo y explicarles a los clientes por qué",efectos:{caja:1,clientes:-1},area:"Contexto",ir:"c3a2",
+      resultado:"Algunos se quejan y un par compra en la cadena. La mayoría entiende: te conocen hace años."}]},
+   c2b:{titulo:"El WhatsApp no para",texto:"Los pedidos por WhatsApp funcionan tan bien que contestás mensajes hasta las once de la noche. Marta te ofreció ayudar.",
+    opciones:[
+     {txt:"Seguir haciéndolo vos: nadie conoce a los clientes como vos",efectos:{tiempo:-1,clientes:1},area:"Rumbo",ir:"c3b1",
+      resultado:"Los pedidos salen perfectos. Vos dormís menos y dejaste de mirar los números del mes.",
+      eco:{texto:"Un fin de semana te enfermaste y nadie supo cómo tomar los pedidos: varios clientes se quedaron sin respuesta.",efectos:{clientes:-1},en:2}},
+     {txt:"Enseñarle a Marta a tomar pedidos y armar un horario de atención",efectos:{equipo:1,tiempo:1},area:"Equipo",ir:"c3b2",
+      resultado:"Las primeras semanas Marta se equivoca en algún pedido. Después lo hace sola, y vos recuperás las noches."}]},
+   c3a1:{titulo:"Llega fin de mes con la caja justa",texto:"Se vienen los sueldos y el pago a proveedores la misma semana. La caja no alcanza para todo.",
+    opciones:[
+     {txt:"Usar el descubierto del banco para pasar el mes",efectos:{caja:1,tiempo:-1},area:"Caja",ir:null,
+      resultado:"Pagás todo en fecha. El descubierto cuesta caro y, si el mes que viene es igual, el agujero es más grande.",
+      eco:{texto:"Los intereses del descubierto se comieron buena parte de lo que dejó la temporada.",efectos:{caja:-1},fin:true}},
+     {txt:"Mirar qué productos dejan margen y achicar lo que no rota",efectos:{caja:1,clientes:-1},area:"Aprendizaje",ir:null,
+      resultado:"Te cuesta una tarde de números. Liberás plata parada en la góndola, aunque algún cliente extraña un producto."}]},
+   c3a2:{titulo:"Un cliente grande te pide cuenta corriente",texto:"El comedor del club del barrio te quiere comprar todos los meses, pero pagando a fin de mes.",
+    opciones:[
+     {txt:"Aceptar: es volumen asegurado",efectos:{clientes:1,caja:-1},area:"Caja",ir:null,
+      resultado:"Vendés más, pero ponés la plata vos durante un mes entero. Si se atrasa, el problema es tuyo.",
+      eco:{texto:"El club se atrasó dos semanas con el pago y tuviste que pedirles plazo a tus proveedores.",efectos:{caja:-1},fin:true}},
+     {txt:"Aceptar con condiciones: pago quincenal y un tope de deuda",efectos:{clientes:1},area:"Caja",ir:null,
+      resultado:"El club acepta después de negociar. Vendés más sin quedarte sin aire."}]},
+   c3b1:{titulo:"Te ofrecen sumar una segunda sucursal",texto:"El dueño del local de enfrente se jubila y te ofrece alquilarlo. Con los envíos andando bien, parece el momento.",
+    opciones:[
+     {txt:"Tomarlo ya: las oportunidades no esperan",efectos:{clientes:1,caja:-1,tiempo:-1},area:"Rumbo",ir:null,
+      resultado:"Ahora tenés dos locales y seguís siendo la única persona que conoce todo. El año se hace largo."},
+     {txt:"Esperar: primero ordenar cómo funciona el primero sin vos",efectos:{tiempo:1},area:"Rumbo",ir:null,
+      resultado:"Dejás pasar el local. A cambio, empezás a escribir cómo se hace cada cosa en el almacén."}]},
+   c3b2:{titulo:"Te ofrecen sumar una segunda sucursal",texto:"El dueño del local de enfrente se jubila y te ofrece alquilarlo. Marta ya maneja los pedidos sola.",
+    opciones:[
+     {txt:"Tomarlo y poner a Marta a cargo de los envíos de los dos locales",efectos:{clientes:1,equipo:1,caja:-1},area:"Equipo",ir:null,
+      resultado:"Marta está entusiasmada con la responsabilidad. El arranque cuesta plata, pero no todo depende de vos."},
+     {txt:"Esperar un semestre para juntar caja antes de crecer",efectos:{caja:1},area:"Caja",ir:null,
+      resultado:"Dejás pasar el local, pero llegás al próximo año con un colchón y el equipo armado."}]}
+  }},
+
+ gastronomia:{
+  nombre:"Gastronomía",desc:"Una rotisería con delivery y cinco personas en la cocina.",
+  titulo:"La rotisería",
+  presentacion:"Tenés una rotisería con delivery. Cinco personas en la cocina, mucha demanda los fines de semana y semanas flojas en el medio.",
+  contextos:[
+   {texto:"Arranca el año con buena demanda y los precios de la carne bastante quietos.",efectos:{}},
+   {texto:"Arranca el año con la carne y el aceite subiendo casi todas las semanas.",efectos:{caja:-1}}],
+  inicio:"g1",
+  cierres:{caja:"En gastronomía la caja se va en la mercadería que se tira: medí el desperdicio.",clientes:"Un plato que sale distinto cada día es un cliente que no vuelve.",equipo:"La cocina aguanta un pico, no un año entero de picos.",tiempo:"Si estás en la plancha todo el día, nadie está mirando el negocio."},
+  escenas:{
+   g1:{titulo:"Una aplicación de delivery te ofrece sumarte",texto:"Una aplicación grande de delivery te ofrece aparecer en su listado. Cobra una comisión por pedido, pero te promete muchos clientes nuevos.",
+    opciones:[
+     {txt:"Sumarte con los mismos precios del mostrador",efectos:{clientes:1,caja:-1},area:"Mercado",ir:"g2a",
+      resultado:"Entran muchos pedidos nuevos. Con la comisión, cada uno deja bastante menos que uno del mostrador."},
+     {txt:"No sumarte y armar tu propio canal de pedidos por WhatsApp",efectos:{tiempo:-1},area:"Mercado",ir:"g2b",
+      resultado:"Te quedás con todo el margen, pero los clientes nuevos llegan de a poco y hay que salir a buscarlos.",
+      eco:{texto:"El boca en boca del barrio empezó a funcionar: muchos pedidos ya son de clientes recomendados.",efectos:{clientes:1},en:2}}]},
+   g2a:{titulo:"Sábado a la noche desbordado",texto:"Entre la aplicación y el mostrador, los sábados la cocina no da abasto. Los pedidos salen tarde y llegan los primeros reclamos.",
+    opciones:[
+     {txt:"Aguantar con el equipo actual y apurar a todos",efectos:{equipo:-1,clientes:-1},area:"Equipo",ir:"g3a1",
+      resultado:"Se sale del paso, pero el clima en la cocina se pone tenso. Uno de los cocineros empieza a faltar.",
+      eco:{texto:"Tu mejor cocinero renunció: dijo que los sábados se habían vuelto imposibles.",efectos:{equipo:-1,clientes:-1},en:2}},
+     {txt:"Limitar los pedidos de la aplicación en las horas pico",efectos:{clientes:-1,equipo:1},area:"Rumbo",ir:"g3a2",
+      resultado:"Perdés algunas ventas del sábado, pero lo que sale, sale bien y la cocina respira."}]},
+   g2b:{titulo:"Los martes no entra nadie",texto:"Los fines de semana andan bien, pero de lunes a miércoles la cocina está casi parada y la mercadería se pasa.",
+    opciones:[
+     {txt:"Lanzar un menú del día barato para llenar la semana",efectos:{clientes:1,caja:-1},area:"Mercado",ir:"g3b1",
+      resultado:"Entra más gente en la semana. Si el menú no está bien calculado, cocinás mucho para ganar poco."},
+     {txt:"Achicar la producción de la semana y planificar las compras",efectos:{caja:1,tiempo:-1},area:"Aprendizaje",ir:"g3b2",
+      resultado:"Se tira mucha menos mercadería. Te lleva un rato cada semana hacer la cuenta, pero se nota en la caja."}]},
+   g3a1:{titulo:"Se acerca diciembre",texto:"Las fiestas son el mejor mes del año. Tenés que decidir cómo encararlo con la cocina como está.",
+    opciones:[
+     {txt:"Tomar todos los pedidos que entren",efectos:{caja:1,equipo:-1,clientes:-1},area:"Caja",ir:null,
+      resultado:"Entra mucha plata y salen muchos pedidos tarde. Enero arranca con el equipo agotado."},
+     {txt:"Armar un menú de fiestas cerrado, con pedidos anticipados",efectos:{caja:1,equipo:1},area:"Rumbo",ir:null,
+      resultado:"Sabés de antemano qué cocinar y cuánto comprar. Diciembre sale ordenado."}]},
+   g3a2:{titulo:"Se acerca diciembre",texto:"Las fiestas son el mejor mes del año. La cocina viene trabajando a un ritmo razonable.",
+    opciones:[
+     {txt:"Sumar a alguien temporario para la temporada, registrado",efectos:{equipo:1,caja:-1,clientes:1},area:"Equipo",ir:null,
+      resultado:"Cuesta más, pero la cocina llega entera y los pedidos salen en hora. Algunos clientes nuevos de las fiestas se quedan."},
+     {txt:"Armar un menú de fiestas cerrado, con pedidos anticipados",efectos:{caja:1,tiempo:1},area:"Rumbo",ir:null,
+      resultado:"Con los pedidos adelantados comprás justo lo necesario. Por primera vez, diciembre no te pasa por arriba."}]},
+   g3b1:{titulo:"El menú del día se volvió el plato más vendido",texto:"El menú barato funciona: la gente viene por él. Pero cuando hacés la cuenta, casi no deja ganancia.",
+    opciones:[
+     {txt:"Mantenerlo igual: es lo que trae gente",efectos:{clientes:1,caja:-1},area:"Mercado",ir:null,
+      resultado:"El local está lleno toda la semana. La caja, no tanto: trabajás más para ganar casi lo mismo."},
+     {txt:"Recalcularlo y subirlo un poco, con una porción bien pensada",efectos:{caja:1},area:"Caja",ir:null,
+      resultado:"Se van algunos clientes que venían solo por el precio. Los demás siguen viniendo y ahora cada plato deja algo."}]},
+   g3b2:{titulo:"Un evento te pide comida para doscientas personas",texto:"Una empresa del barrio te ofrece el catering de su fiesta de fin de año. Es mucho trabajo concentrado en un día.",
+    opciones:[
+     {txt:"Aceptar sin seña para no perder el trabajo",efectos:{caja:-1,equipo:-1},area:"Caja",ir:null,
+      resultado:"Comprás toda la mercadería con tu plata. Sale bien, pero la empresa paga a treinta días.",
+      eco:{texto:"La empresa del catering te pagó un mes y medio después: diciembre lo financiaste vos.",efectos:{caja:-1},fin:true}},
+     {txt:"Aceptar con seña para comprar la mercadería",efectos:{caja:1,clientes:1},area:"Caja",ir:null,
+      resultado:"La empresa acepta la seña sin problema. Hacés el evento sin poner tu plata y ganás un cliente para el año que viene."}]}
+  }},
+
+ taller:{
+  nombre:"Taller",desc:"Un taller metalúrgico chico que trabaja a pedido para otras empresas.",
+  titulo:"El taller metalúrgico",
+  presentacion:"Tenés un taller metalúrgico con seis personas. Trabajás a pedido para otras empresas y hay un cliente grande que te da buena parte del trabajo.",
+  contextos:[
+   {texto:"Arranca el año con trabajo para los próximos dos meses y el acero estable.",efectos:{}},
+   {texto:"Arranca el año con tu cliente grande pidiendo plazos de pago más largos.",efectos:{caja:-1}}],
+  inicio:"t1",
+  cierres:{caja:"En un taller la caja se va en el tiempo entre que comprás el material y cobrás el trabajo.",clientes:"Depender de un solo cliente es depender de sus decisiones.",equipo:"El oficio está en las manos de tu gente: cuidarlas es cuidar el taller.",tiempo:"Si cotizás, comprás y soldás vos, el taller no puede crecer más que tus horas."},
+  escenas:{
+   t1:{titulo:"Tu cliente grande quiere más volumen",texto:"Tu cliente principal te ofrece duplicar los pedidos, con una condición: un precio más bajo por pieza.",
+    opciones:[
+     {txt:"Aceptar: más trabajo asegurado",efectos:{clientes:1,caja:-1,equipo:-1},area:"Mercado",ir:"t2a",
+      resultado:"El taller trabaja a pleno, pero cada pieza deja menos y ahora dependés todavía más de un solo cliente.",
+      eco:{texto:"El cliente grande cambió de responsable de compras y el nuevo frenó los pedidos un mes entero.",efectos:{caja:-1,clientes:-1},en:2}},
+     {txt:"Aceptar una parte y usar la capacidad que queda para buscar otros clientes",efectos:{tiempo:-1},area:"Mercado",ir:"t2b",
+      resultado:"El cliente no queda del todo conforme, pero acepta. Te toca salir a buscar trabajo nuevo, algo que hace años no hacías."}]},
+   t2a:{titulo:"Se rompe la plegadora",texto:"En plena época de más pedidos, se rompe la plegadora. Solo Roberto, el más antiguo, sabe repararla y él está de vacaciones.",
+    opciones:[
+     {txt:"Llamarlo para que vuelva antes",efectos:{equipo:-1,clientes:1},area:"Equipo",ir:"t3a1",
+      resultado:"Roberto vuelve y la arregla en un día. Cumplís con el pedido, pero él quedó molesto."},
+     {txt:"Llamar a un técnico externo y pedirle a Roberto que después enseñe cómo se arregla",efectos:{caja:-1,equipo:1},area:"Aprendizaje",ir:"t3a2",
+      resultado:"El técnico tarda dos días y cuesta caro. Cuando Roberto vuelve, arma con dos compañeros una guía de la máquina."}]},
+   t2b:{titulo:"Aparecen dos clientes nuevos",texto:"Conseguiste dos clientes nuevos, más chicos. Uno quiere todo urgente; el otro paga muy bien pero tarda en decidir.",
+    opciones:[
+     {txt:"Priorizar al urgente: el que apura es el que compra",efectos:{clientes:1,tiempo:-1},area:"Rumbo",ir:"t3b1",
+      resultado:"Le cumplís en tiempo récord y queda contento. El taller se desordena para hacerle lugar."},
+     {txt:"Armar una forma fija de cotizar y planificar para todos",efectos:{tiempo:1,equipo:1},area:"Rumbo",ir:"t3b2",
+      resultado:"Te lleva unas semanas armarla. Después, cotizar deja de ser algo que hacés de noche."}]},
+   t3a1:{titulo:"El acero sube de golpe",texto:"El proveedor te avisa un aumento fuerte del acero. Tenés pedidos tomados con el precio viejo.",
+    opciones:[
+     {txt:"Cumplir los pedidos con el precio pactado",efectos:{caja:-1,clientes:1},area:"Contexto",ir:null,
+      resultado:"Cumplís tu palabra y el cliente lo valora. Esos trabajos te dejan casi sin ganancia."},
+     {txt:"Hablar con el cliente y renegociar los pedidos que no empezaste",efectos:{caja:1},area:"Contexto",ir:null,
+      resultado:"No es una charla cómoda. El cliente acepta ajustar los pedidos nuevos y desde entonces cotizás con validez de pocos días."}]},
+   t3a2:{titulo:"El acero sube de golpe",texto:"El proveedor te avisa un aumento fuerte del acero. Esta vez Roberto y otro compañero te ayudan a revisar los presupuestos.",
+    opciones:[
+     {txt:"Comprar acero por adelantado para los próximos meses",efectos:{caja:-1,clientes:1},area:"Caja",ir:null,
+      resultado:"Te cubrís de los próximos aumentos, pero inmovilizás mucha plata en el depósito."},
+     {txt:"Renegociar los pedidos que no empezaste y cotizar con validez corta",efectos:{caja:1,equipo:1},area:"Contexto",ir:null,
+      resultado:"Con el equipo mirando los números con vos, la charla con los clientes sale mejor. Ahora todos saben cuánto cuesta una pieza."}]},
+   t3b1:{titulo:"Cierre de año con el taller desbordado",texto:"Entre el cliente grande y los nuevos, el taller llega a diciembre con más trabajo del que puede hacer.",
+    opciones:[
+     {txt:"Hacer horas extra todo diciembre, pagadas como corresponde",efectos:{caja:1,equipo:-1},area:"Equipo",ir:null,
+      resultado:"Se entrega todo. El equipo llega a fin de año muy cansado y alguno ya piensa en irse."},
+     {txt:"Ordenar las entregas y avisar a cada cliente una fecha realista",efectos:{clientes:-1,equipo:1,tiempo:1},area:"Rumbo",ir:null,
+      resultado:"Un cliente se molesta por la espera. Los demás agradecen saber cuándo les llega."}]},
+   t3b2:{titulo:"Cierre de año con un taller más ordenado",texto:"Con la forma de cotizar armada, tenés tiempo de mirar hacia adelante por primera vez en años.",
+    opciones:[
+     {txt:"Capacitar a alguien del equipo para que cotice con vos",efectos:{equipo:1,tiempo:1},area:"Equipo",ir:null,
+      resultado:"Ya no sos la única persona que sabe cuánto cuesta una pieza. Eso vale más que cualquier máquina nueva."},
+     {txt:"Invertir los ahorros en una máquina nueva",efectos:{caja:-1,clientes:1},area:"Rumbo",ir:null,
+      resultado:"La máquina te permite tomar trabajos que antes rechazabas. La caja queda finita durante unos meses."}]}
+  }}
+ }
+});
+})();
+</script>
+</body></html>

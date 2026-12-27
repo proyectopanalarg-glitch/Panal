@@ -32,6 +32,18 @@ Las causas que no se miden en pesos (temor al error, inconstancia, objetivos, co
 
 Para sumar uno, copiá `temor-al-error/` y cambiá la configuración. Las consecuencias tienen que ser cualitativas: sin porcentajes ni cifras inventadas. Cada escenario enlaza a la lección del Campus que trabaja el tema.
 
+## Juego con ramas (`ramas.js`)
+
+`tu-rubro/` usa un tercer motor, `ramas.js` con `ramas.css`. La persona elige el rubro de su empresa y toma decisiones encadenadas durante un año:
+
+- **Escenas:** cada rubro tiene un grafo de escenas (`escenas`), empieza en `inicio` y cada opción dice a qué escena va (`ir`, o `null` para terminar). Hoy son tres decisiones por camino y ocho caminos por rubro.
+- **Indicadores:** caja, clientes, equipo y tu tiempo, de 0 a 4 (arrancan en 2). Se muestran con palabras, sin cifras. Cada opción los mueve con `efectos`.
+- **Consecuencias diferidas:** `eco` es algo que vuelve más adelante (`en`: cuántas decisiones después; `fin: true`: al cierre del año).
+- **Contexto:** cada rubro tiene dos o más `contextos`. Al volver a jugar en la misma visita cambia el contexto, así el mismo camino no siempre termina igual. Se cuenta en memoria, no se guarda.
+- **Cierre:** compara con los 8 puntos del inicio. Un indicador en cero no deja cerrar "más firme". Enlaza a los escenarios de cada área que tocó la persona.
+
+Para sumar un rubro, copiá uno de los existentes dentro de `rubros` en `tu-rubro/index.html` y cambiá textos, efectos y escenas. Antes de publicar, jugá todos los caminos: que ninguno quede sin final y que no todos terminen igual.
+
 ## Reglas
 
 - Todo se calcula en el navegador. No se envía, no se guarda y no se usa `localStorage`.
