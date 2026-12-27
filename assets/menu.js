@@ -1,6 +1,6 @@
 /* Panal · menú de secciones (botón de tres líneas).
    Las secciones (Eslabones, La Mano Escondida, Campus) dejan de verse al costado del logo:
-   se abren en un panel desde el botón de tres líneas, a la derecha; el logo vuelve a llevar al inicio. Sin JavaScript, la barra queda como siempre.
+   se abren en un panel desde el botón de tres líneas, al lado del logo; el logo vuelve a llevar al inicio. Sin JavaScript, la barra queda como siempre.
    Lo cargan volver.js (páginas internas) y la home. */
 (function () {
   if (window.__panalMenu) return; window.__panalMenu = true;
@@ -13,8 +13,8 @@
 
   var css =
     ".brandbar.menu-js .toc{display:none}" +
-    ".brandbar.menu-js .in{position:relative}" +
-    ".menu-boton{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;" +
+    ".brandbar.menu-js .in{position:relative;justify-content:flex-start!important}" +
+    ".menu-boton{margin-left:-6px;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;" +
     "border:1px solid transparent;border-radius:10px;background:none;color:var(--ink,#1d1f1c);cursor:pointer;padding:0}" +
     ".menu-boton:hover,.menu-boton[aria-expanded=true]{background:var(--sunk,rgba(0,0,0,.06));border-color:var(--line,#ddd)}" +
     ".menu-boton:focus-visible{outline:2px solid var(--honey,#b87503);outline-offset:2px}" +
@@ -23,7 +23,7 @@
     ".menu-boton[aria-expanded=true] .l1{transform:translateY(6px) rotate(45deg)}" +
     ".menu-boton[aria-expanded=true] .l2{opacity:0}" +
     ".menu-boton[aria-expanded=true] .l3{transform:translateY(-6px) rotate(-45deg)}" +
-    ".menu-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:50;width:min(340px,calc(100vw - 24px));" +
+    ".menu-panel{position:absolute;top:calc(100% + 8px);left:0;z-index:50;width:min(340px,calc(100vw - 24px));" +
     "background:var(--surface,#fff);border:1px solid var(--line,#ddd);border-radius:14px;padding:8px;" +
     "box-shadow:0 12px 32px rgba(0,0,0,.14);display:grid;gap:2px}" +
     ".menu-panel[hidden]{display:none}" +
@@ -53,7 +53,7 @@
     boton.setAttribute("aria-controls", "menu-panal");
     boton.setAttribute("aria-label", "Abrir el menú de secciones");
     boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="l1" d="M4 6h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 18h16"/></svg>';
-    inn.appendChild(boton);
+    logo.insertAdjacentElement("afterend", boton);
 
     var panel = document.createElement("div");
     panel.id = "menu-panal"; panel.className = "menu-panel"; panel.hidden = true;
