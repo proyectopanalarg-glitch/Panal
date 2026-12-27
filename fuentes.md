@@ -13,6 +13,7 @@ Todas las fuentes citadas en las cuatro piezas, agrupadas por tema y sección. L
 - China Daily: reforma de la ley del Banco Popular de China (jun-2026): <http://subsites.chinadaily.com.cn/npc/2026-06/24/c_1192696.htm>
 
 ### 2 · Conceptos — Seis conceptos para entender las reglas del crédito
+- Banco Mundial, Access to finance and job growth: firm-level evidence across developing countries (Policy Research Working Paper 7604, 2016): <https://openknowledge.worldbank.org/handle/10986/24146>
 - BCRA, marco normativo del sistema financiero: <https://www.bcra.gob.ar/archivos/Pdfs/SistemasFinancierosYdePagos/marco%20normativo.pdf>
 
 ### 3 · Datos — Las leyes lado a lado y lo que muestran los números
