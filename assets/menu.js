@@ -37,7 +37,8 @@
     var bar = document.querySelector(".brandbar");
     if (!bar || bar.classList.contains("menu-js")) return !!bar;
     var inn = bar.querySelector(".in"), logo = bar.querySelector(".logo"), toc = bar.querySelector(".toc");
-    if (!inn || !logo || !toc) return false;
+    if (!inn || !logo) return false;
+    if (!toc) { toc = document.createElement("nav"); toc.className = "toc"; }
 
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     bar.classList.add("menu-js");
