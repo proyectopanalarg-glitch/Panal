@@ -15,12 +15,12 @@ El repositorio es público desde el 13-dic-2026. Cada cambio que entra en `main`
 | Carpeta | Qué es |
 |---|---|
 | `index.html` | Inicio: las tres puertas de Panal. |
-| `eslabones/` | Economía para PyMEs. Cuatro temas (`temas/`), el test del hexágono (`test/`) y la ruta que arma según el resultado (`ruta/`). |
-| `la-mano-escondida/` | Escenarios para probar decisiones: 11 con números y 5 de conducta. Cada uno en su carpeta. |
-| `la-mano-escondida/motor/` | Motores de los escenarios: `motor.js` (con números) y `decision.js` (de conducta). Cómo sumar uno nuevo: `LEEME.md`. |
-| `campus/` | Recorridos: Habilidades para tu equipo (`habilidades/`), IA para tu Pyme (`ia-para-pymes/`, con tres niveles) y Las seis áreas de tu empresa (`seis-areas/`). |
+| `eslabones/` | Economía para PyMEs. Un tema publicado (`temas/4-bancos.html`, crédito) y tres en revisión, fuera de la portada y sin indexar (`temas/1-emision`, `2-deficit`, `3-desigualdad`), el test del hexágono (`test/`) y la ruta que arma según el resultado (`ruta/`). |
+| `la-mano-escondida/` | Escenarios para probar decisiones: 11 con números y 5 de conducta, cada uno en su carpeta. Arriba de todo, el juego "Un año en tu rubro" (`tu-rubro/`), en formato elige tu propia aventura, con datos de cámaras y organismos oficiales. |
+| `la-mano-escondida/motor/` | Motores de los escenarios: `motor.js` (con números), `decision.js` (de conducta) y `ramas.js` + `ramas.css` (el juego por capítulos, con indicadores en semáforo). Cómo sumar uno nuevo: `LEEME.md`. |
+| `campus/` | Recorridos: Habilidades para tu equipo (`habilidades/`), IA para tu Pyme (`ia-para-pymes/`, con tres niveles y la guía de política de información, `politica-informacion/`) y Las seis áreas de tu empresa (`seis-areas/`). |
 | `campus/motor/` | Motor compartido de los cursos (`campus.js` y `campus.css`). Cada curso solo trae sus datos: rutas, lecciones, tests y el objeto `SITE`. |
-| `assets/` | Fuentes tipográficas y la librería de gráficos, alojadas en el propio sitio. |
+| `assets/` | Fuentes tipográficas y la librería de gráficos, alojadas en el propio sitio. También `volver.js` (botón "← Volver") y `menu.js` (menú de secciones: botón de tres líneas al lado del logo, que abre Eslabones, La Mano Escondida y Campus, y el índice del tema cuando lo hay). Sin JavaScript, la barra muestra las secciones como antes. |
 | `panal.css`, `nombres.js` | Estilos comunes y nombres de las celdas (el único lugar donde se cambian). |
 | `probar/` | Página para compartir con dueños: test, escenario y recorrido de las seis áreas. Su imagen para compartir es `og/panal-probar.png`. |
 | `fuentes.md` | Todas las fuentes de datos citadas en Eslabones. |
