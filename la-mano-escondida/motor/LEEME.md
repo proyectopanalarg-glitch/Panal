@@ -34,15 +34,15 @@ Para sumar uno, copiá `temor-al-error/` y cambiá la configuración. Las consec
 
 ## Juego con ramas (`ramas.js`)
 
-`tu-rubro/` usa un tercer motor, `ramas.js` con `ramas.css`. La persona elige el rubro de su empresa y toma decisiones encadenadas durante un año:
+`tu-rubro/` usa un tercer motor, `ramas.js` con `ramas.css`, con formato de "elegí tu propia aventura": la persona elige el rubro y atraviesa un año en capítulos.
 
-- **Escenas:** cada rubro tiene un grafo de escenas (`escenas`), empieza en `inicio` y cada opción dice a qué escena va (`ir`, o `null` para terminar). Hoy son tres decisiones por camino y ocho caminos por rubro.
-- **Indicadores:** caja, clientes, equipo y tu tiempo, de 0 a 4 (arrancan en 2). Se muestran con palabras, sin cifras. Cada opción los mueve con `efectos`.
-- **Consecuencias diferidas:** `eco` es algo que vuelve más adelante (`en`: cuántas decisiones después; `fin: true`: al cierre del año).
-- **Contexto:** cada rubro tiene dos o más `contextos`. Al volver a jugar en la misma visita cambia el contexto, así el mismo camino no siempre termina igual. Se cuenta en memoria, no se guarda.
-- **Cierre:** compara con los 8 puntos del inicio. Un indicador en cero no deja cerrar "más firme". Enlaza a los escenarios de cada área que tocó la persona.
+- **Capítulos:** cada rubro tiene un grafo de escenas (`escenas`) que empieza en `inicio`. Cada escena tiene `cuando`, `titulo`, `texto` (uno o más párrafos), `dato` y `opciones`. Los caminos se separan y se vuelven a cruzar; hoy cada partida tiene cuatro capítulos.
+- **Opciones:** `ir` lleva al capítulo siguiente; en el último, `fin` dice a qué final lleva. `efectos` mueve los indicadores (caja, clientes, equipo y tu tiempo, de 0 a 4, sin cifras). `requiere` bloquea la opción si un indicador no llega al mínimo, y muestra por qué. `eco` es algo que vuelve más adelante (`en`: capítulos después; `fin: true`: al cierre).
+- **Finales:** cada rubro tiene cinco o seis `finales` con nombre. `finalesForzados` reemplaza el final elegido cuando la empresa termina sin caja o sin tiempo, salvo que el final elegido ya sea uno malo (`tono: "mal"`). Se cuentan los finales descubiertos en la visita (en memoria, no se guardan).
+- **Datos reales:** la constante `D` de `tu-rubro/index.html` reúne los datos de contexto, cada uno con texto, fuente y link. Solo cámaras empresariales y organismos oficiales (o notas que los citan, aclarado en la fuente). Las situaciones y los nombres son inventados; los datos no.
+- **Contexto:** al volver a jugar el mismo rubro en la visita, el año arranca distinto.
 
-Para sumar un rubro, copiá uno de los existentes dentro de `rubros` en `tu-rubro/index.html` y cambiá textos, efectos y escenas. Antes de publicar, jugá todos los caminos: que ninguno quede sin final y que no todos terminen igual.
+Para sumar o cambiar un camino: editá `rubros` en `tu-rubro/index.html` y después recorré todos los caminos. Que ninguno quede sin final, que todos los finales tengan al menos un camino y que no termine casi todo en el mismo final. Los datos viejos se reemplazan por los del último informe de cada fuente.
 
 ## Reglas
 

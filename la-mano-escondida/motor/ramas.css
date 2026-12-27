@@ -22,3 +22,9 @@
 .camino{margin:0;padding-left:1.3em;display:grid;gap:10px}
 .camino li{display:grid;gap:2px}
 .camino .q{font-weight:700}
+.dato{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--honey);border-radius:10px;padding:10px 14px;display:grid;gap:4px;font-size:.93rem}
+.dato .fuente{font-size:.82rem;color:var(--muted)}
+.opciones button[disabled]{opacity:.55;cursor:not-allowed}
+.opciones .bloqueo{display:block;font-size:.8rem;color:var(--neg);margin-top:4px;font-weight:400}
+.descubiertos{font-family:var(--font-data);font-size:.88rem}
+.fuentes-lista{font-size:.88rem}.fuentes-lista ul{padding-left:1.2em;display:grid;gap:6px;margin-top:8px}
